@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".activity_registro">
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="15dp">
+
+            <ImageView
+                android:id="@+id/imgRegistro"
+                android:layout_width="95dp"
+                android:layout_height="95dp"
+                android:layout_marginTop="10dp"
+                android:contentDescription="Logo de veterinaria"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/logoveterinaria"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblTituloRegistro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="REGISTRO DE USUARIOS"
+                android:textSize="18sp"
+                android:textColor="#000000"
+                android:fontFamily="serif"
+                app:layout_constraintTop_toBottomOf="@id/imgRegistro"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblNombre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginStart="30dp"
+                android:text="Nombre:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblTituloRegistro"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtNombre"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="textPersonName"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblNombre"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblApellidos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="30dp"
+                android:text="Apellidos:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/txtNombre"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtApellidos"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="textPersonName"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblApellidos"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblDireccion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="30dp"
+                android:text="Dirección:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/txtApellidos"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtDireccion"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="textPostalAddress"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblDireccion"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblTelefono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="30dp"
+                android:text="Teléfono:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/txtDireccion"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtTelefono"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="phone"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblTelefono"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblCorreo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="30dp"
+                android:text="Correo:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/txtTelefono"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtCorreo"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="textEmailAddress"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblCorreo"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblUsuarioRegistro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="30dp"
+                android:text="Usuario:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/txtCorreo"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtUsuarioRegistro"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="text"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblUsuarioRegistro"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblContrasenaRegistro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="30dp"
+                android:text="Contraseña:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/txtUsuarioRegistro"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtContrasenaRegistro"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="textPassword"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblContrasenaRegistro"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblRepetirContrasena"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:layout_marginStart="30dp"
+                android:text="Repetir Contraseña:"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/txtContrasenaRegistro"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <EditText
+                android:id="@+id/txtRepetirContrasena"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="3dp"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:background="#D9D9D9"
+                android:inputType="textPassword"
+                android:padding="8dp"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                app:layout_constraintTop_toBottomOf="@id/lblRepetirContrasena"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <Button
+                android:id="@+id/btnRegistrar"
+                android:layout_width="190dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#262626"
+                android:text="REGISTRAR"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                app:layout_constraintTop_toBottomOf="@id/txtRepetirContrasena"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
