@@ -1,38 +1,20 @@
-
 package com.example.clinicaveterinaria
 
-import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class activity_login : AppCompatActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        enableEdgeToEdge()
         setContentView(R.layout.activity_login)
-
-        val btnIngresar = findViewById<Button>(R.id.btnIngresar)
-
-        val lblCrearCuenta = findViewById<TextView>(R.id.lblCrearCuenta)
-
-        val lblOlvideContrasena = findViewById<TextView>(R.id.lblOlvideContrasena)
-
-        btnIngresar.setOnClickListener {
-            val intent = Intent(this, activity_inicio::class.java)
-            startActivity(intent)
-        }
-
-        lblCrearCuenta.setOnClickListener {
-            val intent = Intent(this, activity_registro::class.java)
-            startActivity(intent)
-        }
-
-        lblOlvideContrasena.setOnClickListener {
-            val intent = Intent(this, activity_recuperar_contrasena::class.java)
-            startActivity(intent)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
     }
 }
