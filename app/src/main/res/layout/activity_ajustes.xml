@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".activity_ajustes">
+    <ImageView
+        android:id="@+id/imgLogoVeterinaria"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/logoveterinaria"
+        android:contentDescription="@string/ui_img_logo_veterinaria_contentdescription"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/lblClinica"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:text="@string/ui_lbl_clinica_text"
+        android:textColor="#000000"
+        android:textSize="22sp"
+        android:fontFamily="serif"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        app:autoSizeTextType="uniform"
+        app:autoSizeMinTextSize="14sp"
+        app:autoSizeMaxTextSize="22sp"
+        app:autoSizeStepGranularity="1sp"
+        app:layout_constraintStart_toEndOf="@id/imgLogoVeterinaria"
+        app:layout_constraintEnd_toStartOf="@id/btnMenu"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/btnMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text="@string/ui_btn_menu_text"
+        android:textColor="#000000"
+        android:textSize="26sp"
+        android:fontFamily="serif"
+        android:gravity="center"
+        android:contentDescription="@string/ui_btn_menu_contentdescription"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:id="@+id/lineaInferior"
+        android:layout_width="0dp"
+        android:layout_height="2dp"
+        android:background="#262626"
+        android:layout_marginBottom="64dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnClientes"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_clientes"
+        app:tint="#000000"
+        android:padding="8dp"
+        android:contentDescription="@string/ui_btn_clientes_contentdescription"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.105" />
+
+    <TextView
+        android:id="@+id/lblClientesNav"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ui_btn_clientes_contentdescription"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        android:fontFamily="serif"
+        app:layout_constraintTop_toBottomOf="@id/btnClientes"
+        app:layout_constraintStart_toStartOf="@id/btnClientes"
+        app:layout_constraintEnd_toEndOf="@id/btnClientes" />
+
+    <ImageView
+        android:id="@+id/btnMascotas"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_mascotas"
+        app:tint="#000000"
+        android:padding="8dp"
+        android:contentDescription="@string/ui_btn_mascotas_contentdescription"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.365" />
+
+    <TextView
+        android:id="@+id/lblMascotasNav"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ui_btn_mascotas_contentdescription"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        android:fontFamily="serif"
+        app:layout_constraintTop_toBottomOf="@id/btnMascotas"
+        app:layout_constraintStart_toStartOf="@id/btnMascotas"
+        app:layout_constraintEnd_toEndOf="@id/btnMascotas" />
+
+    <ImageView
+        android:id="@+id/btnDiagnosticos"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_diagnosticos"
+        app:tint="#000000"
+        android:padding="8dp"
+        android:contentDescription="@string/ui_btn_diagnosticos_contentdescription"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.635" />
+
+    <TextView
+        android:id="@+id/lblDiagnosticosNav"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ui_btn_diagnosticos_contentdescription"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        android:fontFamily="serif"
+        app:layout_constraintTop_toBottomOf="@id/btnDiagnosticos"
+        app:layout_constraintStart_toStartOf="@id/btnDiagnosticos"
+        app:layout_constraintEnd_toEndOf="@id/btnDiagnosticos" />
+
+    <ImageView
+        android:id="@+id/btnAjustes"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_ajustes"
+        app:tint="#007FA3"
+        android:padding="8dp"
+        android:contentDescription="@string/ui_btn_ajustes_contentdescription"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.895" />
+
+    <TextView
+        android:id="@+id/lblAjustesNav"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ui_btn_ajustes_contentdescription"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        android:fontFamily="serif"
+        app:layout_constraintTop_toBottomOf="@id/btnAjustes"
+        app:layout_constraintStart_toStartOf="@id/btnAjustes"
+        app:layout_constraintEnd_toEndOf="@id/btnAjustes" />
+
+    <TextView
+        android:id="@+id/tituloPantalla"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ui_btn_ajustes_contentdescription"
+        android:textColor="#000000"
+        android:textSize="22sp"
+        android:fontFamily="serif"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/btnMenu"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnCerrarSesion"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:text="@string/ui_btn_cerrar_sesion_text"
+        android:textColor="#000000"
+        android:textSize="13sp"
+        android:fontFamily="serif"
+        android:textAllCaps="false"
+        android:background="@drawable/bg_boton"
+        android:backgroundTint="#D9D9D9"
+        android:padding="0dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toTopOf="@id/lineaInferior" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnGuardar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:text="@string/ui_btn_guardar_text"
+        android:textColor="#000000"
+        android:textSize="13sp"
+        android:fontFamily="serif"
+        android:textAllCaps="false"
+        android:background="@drawable/bg_boton"
+        android:backgroundTint="#D9D9D9"
+        android:padding="0dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/btnCerrarSesion" />
+
+    <ScrollView
+        android:id="@+id/contenido"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tituloPantalla"
+        app:layout_constraintBottom_toTopOf="@id/btnGuardar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <TextView
+                android:id="@+id/lblNombreAjustes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_nombre_ajustes_text"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtNombreAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <EditText
+                android:id="@+id/txtNombreAjustes"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="text"
+                android:singleLine="true"
+                android:text="@string/ui_txt_nombre_ajustes_text"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#000000"
+                android:textSize="13sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblNombreAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblApellidosAjustes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_apellidos_ajustes_text"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtApellidosAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtNombreAjustes" />
+
+            <EditText
+                android:id="@+id/txtApellidosAjustes"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="text"
+                android:singleLine="true"
+                android:text="@string/ui_txt_apellidos_ajustes_text"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#000000"
+                android:textSize="13sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblApellidosAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblCorreoAjustes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_correo_ajustes_text"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtCorreoAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtApellidosAjustes" />
+
+            <EditText
+                android:id="@+id/txtCorreoAjustes"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="textEmailAddress"
+                android:singleLine="true"
+                android:text="@string/ui_txt_correo_ajustes_text"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#000000"
+                android:textSize="13sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblCorreoAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblUsuarioAjustes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_usuario_ajustes_text"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtUsuarioAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtCorreoAjustes" />
+
+            <EditText
+                android:id="@+id/txtUsuarioAjustes"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="text"
+                android:singleLine="true"
+                android:text="@string/ui_txt_usuario_ajustes_text"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#000000"
+                android:textSize="13sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblUsuarioAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblContrasenaActual"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_contrasena_actual_text"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtContrasenaActual"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtUsuarioAjustes" />
+
+            <EditText
+                android:id="@+id/txtContrasenaActual"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:text="@string/ui_txt_contrasena_actual_text"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#000000"
+                android:textSize="13sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblContrasenaActual"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblNuevaContrasena"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_nueva_contrasena_text"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtNuevaContrasena"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtContrasenaActual" />
+
+            <EditText
+                android:id="@+id/txtNuevaContrasena"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:text="@string/ui_txt_contrasena_actual_text"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#000000"
+                android:textSize="13sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblNuevaContrasena"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblConfirmarContrasena"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_confirmar_contrasena_text"
+                android:textColor="#000000"
+                android:textSize="14sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtConfirmarContrasena"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtNuevaContrasena" />
+
+            <EditText
+                android:id="@+id/txtConfirmarContrasena"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="textPassword"
+                android:singleLine="true"
+                android:text="@string/ui_txt_contrasena_actual_text"
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#000000"
+                android:textSize="13sp"
+                android:fontFamily="serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblConfirmarContrasena"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <Space
+                android:layout_width="1dp"
+                android:layout_height="8dp"
+                app:layout_constraintTop_toBottomOf="@id/txtConfirmarContrasena"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/menuOpciones"
+        android:layout_width="150dp"
+        android:layout_height="192dp"
+        android:background="@drawable/bg_panel"
+        android:elevation="12dp"
+        android:visibility="gone"
+        android:layout_marginEnd="10dp"
+        app:layout_constraintTop_toBottomOf="@id/btnMenu"
+        app:layout_constraintEnd_toEndOf="parent">
+        <TextView
+            android:id="@+id/menuNuevoCliente"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_menu_nuevo_cliente_text"
+            android:textColor="#000000"
+            android:textSize="14sp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/menuNuevaMascota"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_menu_nueva_mascota_text"
+            android:textColor="#000000"
+            android:textSize="14sp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="48dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/menuNuevoDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_menu_nuevo_diagnostico_text"
+            android:textColor="#000000"
+            android:textSize="14sp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="96dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/menuAjustes"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_btn_ajustes_contentdescription"
+            android:textColor="#000000"
+            android:textSize="14sp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="144dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

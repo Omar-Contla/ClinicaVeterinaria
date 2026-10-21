@@ -5,12 +5,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="#FFFFFF"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".activity_registro">
     <TextView
         android:id="@+id/tituloRegistro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="REGISTRO DE USUARIOS"
+        android:text="@string/ui_titulo_registro_text"
         android:textColor="#000000"
         android:textSize="23sp"
         android:fontFamily="serif"
@@ -18,11 +20,12 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnRegistrar"
         android:layout_width="0dp"
-        android:layout_height="44dp"
-        android:text="Registrar"
+        android:layout_height="48dp"
+        android:text="@string/ui_btn_registrar_text"
         android:textColor="#FFFFFF"
         android:textSize="13sp"
         android:fontFamily="serif"
@@ -38,6 +41,7 @@
         android:layout_marginEnd="30dp"
         android:layout_marginBottom="26dp"
         app:layout_constraintBottom_toBottomOf="parent" />
+
     <ScrollView
         android:id="@+id/contenido"
         android:layout_width="0dp"
@@ -60,7 +64,7 @@
                 android:id="@+id/lblNombre"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nombre:"
+                android:text="@string/ui_lbl_nombre_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -68,10 +72,11 @@
                 android:labelFor="@id/txtNombre"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
+
             <EditText
                 android:id="@+id/txtNombre"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="text"
                 android:singleLine="true"
                 android:text=""
@@ -88,11 +93,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblNombre"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblApellidos"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Apellidos:"
+                android:text="@string/ui_lbl_apellidos_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -100,10 +106,11 @@
                 android:labelFor="@id/txtApellidos"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtNombre" />
+
             <EditText
                 android:id="@+id/txtApellidos"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="text"
                 android:singleLine="true"
                 android:text=""
@@ -120,11 +127,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblApellidos"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblDireccion"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dirección:"
+                android:text="@string/ui_lbl_direccion_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -132,10 +140,11 @@
                 android:labelFor="@id/txtDireccion"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtApellidos" />
+
             <EditText
                 android:id="@+id/txtDireccion"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="textPostalAddress"
                 android:singleLine="true"
                 android:text=""
@@ -152,11 +161,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblDireccion"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblTelefono"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Teléfono:"
+                android:text="@string/ui_lbl_telefono_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -164,10 +174,11 @@
                 android:labelFor="@id/txtTelefono"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtDireccion" />
+
             <EditText
                 android:id="@+id/txtTelefono"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="phone"
                 android:singleLine="true"
                 android:text=""
@@ -184,11 +195,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblTelefono"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblCorreo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Correo:"
+                android:text="@string/ui_lbl_correo_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -196,10 +208,11 @@
                 android:labelFor="@id/txtCorreo"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtTelefono" />
+
             <EditText
                 android:id="@+id/txtCorreo"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="textEmailAddress"
                 android:singleLine="true"
                 android:text=""
@@ -216,11 +229,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblCorreo"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblUsuarioRegistro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Usuario:"
+                android:text="@string/ui_lbl_usuario_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -228,10 +242,11 @@
                 android:labelFor="@id/txtUsuarioRegistro"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtCorreo" />
+
             <EditText
                 android:id="@+id/txtUsuarioRegistro"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="text"
                 android:singleLine="true"
                 android:text=""
@@ -248,11 +263,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblUsuarioRegistro"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblContrasenaRegistro"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Contraseña:"
+                android:text="@string/ui_lbl_contrasena_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -260,10 +276,11 @@
                 android:labelFor="@id/txtContrasenaRegistro"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtUsuarioRegistro" />
+
             <EditText
                 android:id="@+id/txtContrasenaRegistro"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="textPassword"
                 android:singleLine="true"
                 android:text=""
@@ -280,11 +297,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblContrasenaRegistro"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblRepetirContrasena"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Repetir Contraseña:"
+                android:text="@string/ui_lbl_repetir_contrasena_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -292,10 +310,11 @@
                 android:labelFor="@id/txtRepetirContrasena"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtContrasenaRegistro" />
+
             <EditText
                 android:id="@+id/txtRepetirContrasena"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="48dp"
                 android:inputType="textPassword"
                 android:singleLine="true"
                 android:text=""
@@ -312,11 +331,12 @@
                 app:layout_constraintTop_toBottomOf="@id/lblRepetirContrasena"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <TextView
                 android:id="@+id/lblTipoPersonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tipo personal:"
+                android:text="@string/ui_lbl_tipo_personal_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -324,11 +344,12 @@
                 android:labelFor="@id/txtTipoPersonal"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtRepetirContrasena" />
+
             <TextView
                 android:id="@+id/txtTipoPersonal"
                 android:layout_width="0dp"
                 android:layout_height="38dp"
-                android:text=" ▾"
+                android:text="@string/ui_txt_tipo_personal_text"
                 android:textColor="#000000"
                 android:textSize="14sp"
                 android:fontFamily="serif"
@@ -342,6 +363,7 @@
                 app:layout_constraintTop_toBottomOf="@id/lblTipoPersonal"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
             <Space
                 android:layout_width="1dp"
                 android:layout_height="8dp"
