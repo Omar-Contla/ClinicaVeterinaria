@@ -1,6 +1,9 @@
 package com.example.clinicaveterinaria
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,6 +14,20 @@ class activity_recuperar_contrasena : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_recuperar_contrasena)
+
+        val recuperar = findViewById<Button>(R.id.btnRecuperar)
+        val regresar = findViewById<TextView>(R.id.lblRegresarInicio)
+
+        recuperar.setOnClickListener {
+            val activityLogin = Intent(this, activity_login::class.java)
+            startActivity(activityLogin)
+        }
+
+        regresar.setOnClickListener {
+            val activityLogin = Intent(this, activity_login::class.java)
+            startActivity(activityLogin)
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
