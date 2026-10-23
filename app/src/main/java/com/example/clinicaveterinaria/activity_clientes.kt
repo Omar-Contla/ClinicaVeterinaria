@@ -17,6 +17,8 @@ class activity_clientes : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_clientes)
 
+        val clientes = findViewById<ImageView>(R.id.btnClientes)
+
         val mascotas = findViewById<ImageView>(R.id.btnMascotas)
         val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
         val ajustes = findViewById<ImageView>(R.id.btnAjustes)
@@ -38,7 +40,7 @@ class activity_clientes : AppCompatActivity() {
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
 
         mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
+            val activityMascotas = Intent(this, activity_buscar_mascota::class.java)
             startActivity(activityMascotas)
         }
 
@@ -82,8 +84,10 @@ class activity_clientes : AppCompatActivity() {
         }
 
         editar1.setOnClickListener {
-            val activityNuevoCliente = Intent(this, activity_nuevo_cliente::class.java)
-            startActivity(activityNuevoCliente)
+            val activityEditar = Intent(this, activity_editar_cliente::class.java)
+            activityEditar.putExtra("txtNombreCliente", "Ricardo")
+            activityEditar.putExtra("txtApellidosCliente", "Luna Santos")
+            startActivity(activityEditar)
         }
 
         eliminar1.setOnClickListener {
@@ -97,8 +101,10 @@ class activity_clientes : AppCompatActivity() {
         }
 
         editar2.setOnClickListener {
-            val activityNuevoCliente = Intent(this, activity_nuevo_cliente::class.java)
-            startActivity(activityNuevoCliente)
+            val activityEditar = Intent(this, activity_editar_cliente::class.java)
+            activityEditar.putExtra("txtNombreCliente", "Ricardo")
+            activityEditar.putExtra("txtApellidosCliente", "Luna Santos")
+            startActivity(activityEditar)
         }
 
         eliminar2.setOnClickListener {
@@ -112,8 +118,10 @@ class activity_clientes : AppCompatActivity() {
         }
 
         editar3.setOnClickListener {
-            val activityNuevoCliente = Intent(this, activity_nuevo_cliente::class.java)
-            startActivity(activityNuevoCliente)
+            val activityEditar = Intent(this, activity_editar_cliente::class.java)
+            activityEditar.putExtra("txtNombreCliente", "Ricardo")
+            activityEditar.putExtra("txtApellidosCliente", "Luna Santos")
+            startActivity(activityEditar)
         }
 
         eliminar3.setOnClickListener {
@@ -128,6 +136,11 @@ class activity_clientes : AppCompatActivity() {
 
         abrirMenu.setOnClickListener {
             menuOpciones.visibility = if (menuOpciones.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
+
+        clientes.setOnClickListener {
+            val activityBuscarCliente = Intent(this, activity_buscar_cliente::class.java)
+            startActivity(activityBuscarCliente)
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

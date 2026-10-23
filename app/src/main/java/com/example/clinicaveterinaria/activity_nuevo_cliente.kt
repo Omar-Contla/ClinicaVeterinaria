@@ -32,12 +32,12 @@ class activity_nuevo_cliente : AppCompatActivity() {
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)
 
         clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_clientes::class.java)
+            val activityClientes = Intent(this, activity_buscar_cliente::class.java)
             startActivity(activityClientes)
         }
 
         mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
+            val activityMascotas = Intent(this, activity_buscar_mascota::class.java)
             startActivity(activityMascotas)
         }
 

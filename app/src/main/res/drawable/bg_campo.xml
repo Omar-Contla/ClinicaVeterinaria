@@ -1,1 +1,4 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#D9D9D9"/><corners android:radius="8dp"/></shape>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:drawable="@drawable/bg_campo_foco" />
+    <item android:drawable="@drawable/bg_campo_normal" />
+</selector>

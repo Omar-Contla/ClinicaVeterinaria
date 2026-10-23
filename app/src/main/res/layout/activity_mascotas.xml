@@ -2,12 +2,32 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@drawable/bg_pantalla"
     tools:context=".activity_mascotas">
+    <View
+        android:layout_width="0dp"
+        android:layout_height="66dp"
+        android:background="@drawable/bg_navegacion"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:layout_width="300dp"
+        android:layout_height="360dp"
+        android:src="@drawable/ilustracion_inicio"
+        android:alpha="0.10"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
+        android:layout_marginBottom="90dp"
+        android:layout_marginEnd="-35dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <ImageView
         android:id="@+id/imgLogoVeterinaria"
         android:layout_width="36dp"
@@ -24,14 +44,14 @@
         android:layout_width="0dp"
         android:layout_height="44dp"
         android:text="@string/ui_lbl_clinica_text"
-        android:textColor="#000000"
+        android:textColor="#163F3B"
         android:textSize="22sp"
-        android:fontFamily="serif"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center_vertical"
         android:maxLines="1"
         app:autoSizeTextType="uniform"
         app:autoSizeMinTextSize="14sp"
-        app:autoSizeMaxTextSize="22sp"
+        app:autoSizeMaxTextSize="20sp"
         app:autoSizeStepGranularity="1sp"
         app:layout_constraintStart_toEndOf="@id/imgLogoVeterinaria"
         app:layout_constraintEnd_toStartOf="@id/btnMenu"
@@ -42,9 +62,9 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:text="@string/ui_btn_menu_text"
-        android:textColor="#000000"
+        android:textColor="#315851"
         android:textSize="26sp"
-        android:fontFamily="serif"
+        android:fontFamily="sans-serif"
         android:gravity="center"
         android:contentDescription="@string/ui_btn_menu_contentdescription"
         android:clickable="true"
@@ -60,12 +80,12 @@
         android:hint="@string/ui_txt_buscar_hint"
         android:inputType="text"
         android:singleLine="true"
-        android:textColor="#000000"
-        android:textColorHint="#000000"
-        android:fontFamily="serif"
+        android:textColor="#163F3B"
+        android:textColorHint="#4F716A"
+        android:fontFamily="sans-serif"
         android:textSize="20sp"
         android:paddingStart="44dp"
-        android:paddingEnd="12dp"
+        android:paddingEnd="14dp"
         android:layout_marginStart="30dp"
         android:layout_marginEnd="30dp"
         android:layout_marginTop="4dp"
@@ -89,7 +109,7 @@
         android:id="@+id/lineaInferior"
         android:layout_width="0dp"
         android:layout_height="2dp"
-        android:background="#262626"
+        android:background="#CBE6DB"
         android:layout_marginBottom="64dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -100,7 +120,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:src="@drawable/ic_clientes"
-        app:tint="#000000"
+        app:tint="#52766D"
         android:padding="8dp"
         android:contentDescription="@string/ui_btn_clientes_contentdescription"
         android:clickable="true"
@@ -115,9 +135,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/ui_btn_clientes_contentdescription"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:fontFamily="serif"
+        android:textColor="#315851"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif-medium"
         app:layout_constraintTop_toBottomOf="@id/btnClientes"
         app:layout_constraintStart_toStartOf="@id/btnClientes"
         app:layout_constraintEnd_toEndOf="@id/btnClientes" />
@@ -127,7 +147,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:src="@drawable/ic_mascotas"
-        app:tint="#007FA3"
+        app:tint="#00796B"
         android:padding="8dp"
         android:contentDescription="@string/ui_btn_mascotas_contentdescription"
         android:clickable="true"
@@ -135,16 +155,17 @@
         app:layout_constraintTop_toBottomOf="@id/lineaInferior"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.365" />
+        app:layout_constraintHorizontal_bias="0.365"
+        android:background="@drawable/bg_nav_activo" />
 
     <TextView
         android:id="@+id/lblMascotasNav"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/ui_btn_mascotas_contentdescription"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:fontFamily="serif"
+        android:textColor="#315851"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif-medium"
         app:layout_constraintTop_toBottomOf="@id/btnMascotas"
         app:layout_constraintStart_toStartOf="@id/btnMascotas"
         app:layout_constraintEnd_toEndOf="@id/btnMascotas" />
@@ -154,7 +175,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:src="@drawable/ic_diagnosticos"
-        app:tint="#000000"
+        app:tint="#52766D"
         android:padding="8dp"
         android:contentDescription="@string/ui_btn_diagnosticos_contentdescription"
         android:clickable="true"
@@ -169,9 +190,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/ui_btn_diagnosticos_contentdescription"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:fontFamily="serif"
+        android:textColor="#315851"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif-medium"
         app:layout_constraintTop_toBottomOf="@id/btnDiagnosticos"
         app:layout_constraintStart_toStartOf="@id/btnDiagnosticos"
         app:layout_constraintEnd_toEndOf="@id/btnDiagnosticos" />
@@ -181,7 +202,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:src="@drawable/ic_ajustes"
-        app:tint="#000000"
+        app:tint="#52766D"
         android:padding="8dp"
         android:contentDescription="@string/ui_btn_ajustes_contentdescription"
         android:clickable="true"
@@ -196,9 +217,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/ui_btn_ajustes_contentdescription"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:fontFamily="serif"
+        android:textColor="#315851"
+        android:textSize="11sp"
+        android:fontFamily="sans-serif-medium"
         app:layout_constraintTop_toBottomOf="@id/btnAjustes"
         app:layout_constraintStart_toStartOf="@id/btnAjustes"
         app:layout_constraintEnd_toEndOf="@id/btnAjustes" />
@@ -230,13 +251,14 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toTopOf="parent"
+                android:elevation="2dp">
                 <TextView
                     android:id="@+id/textoRegistro1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="@string/ui_texto_registro1_text_4"
-                    android:textColor="#000000"
+                    android:textColor="#315851"
                     android:textSize="13sp"
                     android:fontFamily="sans-serif"
                     android:lineSpacingExtra="9dp"
@@ -279,7 +301,6 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/tarjeta2"
                 android:layout_width="match_parent"
@@ -289,13 +310,14 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tarjeta1">
+                app:layout_constraintTop_toBottomOf="@id/tarjeta1"
+                android:elevation="2dp">
                 <TextView
                     android:id="@+id/textoRegistro2"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="@string/ui_texto_registro2_text"
-                    android:textColor="#000000"
+                    android:textColor="#315851"
                     android:textSize="13sp"
                     android:fontFamily="sans-serif"
                     android:lineSpacingExtra="9dp"
@@ -338,7 +360,6 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/tarjeta3"
                 android:layout_width="match_parent"
@@ -348,13 +369,14 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tarjeta2">
+                app:layout_constraintTop_toBottomOf="@id/tarjeta2"
+                android:elevation="2dp">
                 <TextView
                     android:id="@+id/textoRegistro3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="@string/ui_texto_registro3_text"
-                    android:textColor="#000000"
+                    android:textColor="#315851"
                     android:textSize="13sp"
                     android:fontFamily="sans-serif"
                     android:lineSpacingExtra="9dp"
@@ -397,7 +419,6 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/tarjeta4"
                 android:layout_width="match_parent"
@@ -407,13 +428,14 @@
                 android:clickable="true"
                 android:focusable="true"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tarjeta3">
+                app:layout_constraintTop_toBottomOf="@id/tarjeta3"
+                android:elevation="2dp">
                 <TextView
                     android:id="@+id/textoRegistro4"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text="@string/ui_texto_registro4_text"
-                    android:textColor="#000000"
+                    android:textColor="#315851"
                     android:textSize="13sp"
                     android:fontFamily="sans-serif"
                     android:lineSpacingExtra="9dp"
@@ -456,7 +478,6 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
             <Space
                 android:layout_width="1dp"
                 android:layout_height="8dp"
@@ -465,7 +486,6 @@
                 app:layout_constraintStart_toStartOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/menuOpciones"
         android:layout_width="150dp"
@@ -481,9 +501,9 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:text="@string/ui_menu_nuevo_cliente_text"
-            android:textColor="#000000"
+            android:textColor="#315851"
             android:textSize="14sp"
-            android:fontFamily="serif"
+            android:fontFamily="sans-serif"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
@@ -496,9 +516,9 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:text="@string/ui_menu_nueva_mascota_text"
-            android:textColor="#000000"
+            android:textColor="#315851"
             android:textSize="14sp"
-            android:fontFamily="serif"
+            android:fontFamily="sans-serif"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
@@ -511,9 +531,9 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:text="@string/ui_menu_nuevo_diagnostico_text"
-            android:textColor="#000000"
+            android:textColor="#315851"
             android:textSize="14sp"
-            android:fontFamily="serif"
+            android:fontFamily="sans-serif"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
@@ -526,9 +546,9 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:text="@string/ui_btn_ajustes_contentdescription"
-            android:textColor="#000000"
+            android:textColor="#315851"
             android:textSize="14sp"
-            android:fontFamily="serif"
+            android:fontFamily="sans-serif"
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"

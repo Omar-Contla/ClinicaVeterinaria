@@ -17,6 +17,8 @@ class activity_mascotas : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_mascotas)
 
+        val mascotas = findViewById<ImageView>(R.id.btnMascotas)
+
         val clientes = findViewById<ImageView>(R.id.btnClientes)
         val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
         val ajustes = findViewById<ImageView>(R.id.btnAjustes)
@@ -41,7 +43,7 @@ class activity_mascotas : AppCompatActivity() {
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
 
         clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_clientes::class.java)
+            val activityClientes = Intent(this, activity_buscar_cliente::class.java)
             startActivity(activityClientes)
         }
 
@@ -85,8 +87,9 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         editar1.setOnClickListener {
-            val activityNuevaMascota = Intent(this, activity_nueva_mascota::class.java)
-            startActivity(activityNuevaMascota)
+            val activityEditar = Intent(this, activity_editar_mascota::class.java)
+            activityEditar.putExtra("txtNombreMascota", "Manchas")
+            startActivity(activityEditar)
         }
 
         eliminar1.setOnClickListener {
@@ -100,8 +103,9 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         editar2.setOnClickListener {
-            val activityNuevaMascota = Intent(this, activity_nueva_mascota::class.java)
-            startActivity(activityNuevaMascota)
+            val activityEditar = Intent(this, activity_editar_mascota::class.java)
+            activityEditar.putExtra("txtNombreMascota", "Luna")
+            startActivity(activityEditar)
         }
 
         eliminar2.setOnClickListener {
@@ -115,8 +119,9 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         editar3.setOnClickListener {
-            val activityNuevaMascota = Intent(this, activity_nueva_mascota::class.java)
-            startActivity(activityNuevaMascota)
+            val activityEditar = Intent(this, activity_editar_mascota::class.java)
+            activityEditar.putExtra("txtNombreMascota", "Rocky")
+            startActivity(activityEditar)
         }
 
         eliminar3.setOnClickListener {
@@ -130,8 +135,9 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         editar4.setOnClickListener {
-            val activityNuevaMascota = Intent(this, activity_nueva_mascota::class.java)
-            startActivity(activityNuevaMascota)
+            val activityEditar = Intent(this, activity_editar_mascota::class.java)
+            activityEditar.putExtra("txtNombreMascota", "Milo")
+            startActivity(activityEditar)
         }
 
         eliminar4.setOnClickListener {
@@ -146,6 +152,11 @@ class activity_mascotas : AppCompatActivity() {
 
         abrirMenu.setOnClickListener {
             menuOpciones.visibility = if (menuOpciones.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
+
+        mascotas.setOnClickListener {
+            val activityBuscarMascota = Intent(this, activity_buscar_mascota::class.java)
+            startActivity(activityBuscarMascota)
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

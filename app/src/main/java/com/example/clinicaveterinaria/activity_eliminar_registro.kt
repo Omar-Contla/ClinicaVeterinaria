@@ -33,12 +33,12 @@ class activity_eliminar_registro : AppCompatActivity() {
         val confirmar = findViewById<Button>(R.id.btnConfirmar)
 
         clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_clientes::class.java)
+            val activityClientes = Intent(this, activity_buscar_cliente::class.java)
             startActivity(activityClientes)
         }
 
         mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
+            val activityMascotas = Intent(this, activity_buscar_mascota::class.java)
             startActivity(activityMascotas)
         }
 

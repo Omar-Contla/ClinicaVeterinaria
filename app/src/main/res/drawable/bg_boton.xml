@@ -1,1 +1,8 @@
-<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#262626"/><corners android:radius="9dp"/></shape>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape><solid android:color="#00685F" /><corners android:radius="16dp" /></shape>
+    </item>
+    <item>
+        <shape><gradient android:angle="0" android:startColor="#007E73" android:endColor="#12A58B" /><corners android:radius="16dp" /></shape>
+    </item>
+</selector>

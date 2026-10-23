@@ -44,12 +44,12 @@ class activity_diagnosticos : AppCompatActivity() {
         }
 
         clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_clientes::class.java)
+            val activityClientes = Intent(this, activity_buscar_cliente::class.java)
             startActivity(activityClientes)
         }
 
         mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
+            val activityMascotas = Intent(this, activity_buscar_mascota::class.java)
             startActivity(activityMascotas)
         }
 
@@ -88,8 +88,15 @@ class activity_diagnosticos : AppCompatActivity() {
         }
 
         editar1.setOnClickListener {
-            val activityNuevoDiagnostico = Intent(this, activity_nuevo_diagnostico::class.java)
-            startActivity(activityNuevoDiagnostico)
+            val activityEditar = Intent(this, activity_editar_diagnostico::class.java)
+            activityEditar.putExtra("txtTipoDiagnostico", "Presuntivo")
+            activityEditar.putExtra("txtSintomas", "Pequeños ácaros en las eses")
+            activityEditar.putExtra("txtTemperatura", "25")
+            activityEditar.putExtra("txtPeso", "2.6")
+            activityEditar.putExtra("txtDiagnostico", "Paracitos")
+            activityEditar.putExtra("txtGravedad", "Leve")
+            activityEditar.putExtra("txtFecha", "2026-08-12")
+            startActivity(activityEditar)
         }
 
         eliminar1.setOnClickListener {
@@ -103,8 +110,15 @@ class activity_diagnosticos : AppCompatActivity() {
         }
 
         editar2.setOnClickListener {
-            val activityNuevoDiagnostico = Intent(this, activity_nuevo_diagnostico::class.java)
-            startActivity(activityNuevoDiagnostico)
+            val activityEditar = Intent(this, activity_editar_diagnostico::class.java)
+            activityEditar.putExtra("txtTipoDiagnostico", "Presuntivo")
+            activityEditar.putExtra("txtSintomas", "Pequeños ácaros en las eses")
+            activityEditar.putExtra("txtTemperatura", "25")
+            activityEditar.putExtra("txtPeso", "2.6")
+            activityEditar.putExtra("txtDiagnostico", "Paracitos")
+            activityEditar.putExtra("txtGravedad", "Leve")
+            activityEditar.putExtra("txtFecha", "2026-08-12")
+            startActivity(activityEditar)
         }
 
         eliminar2.setOnClickListener {
@@ -118,8 +132,15 @@ class activity_diagnosticos : AppCompatActivity() {
         }
 
         editar3.setOnClickListener {
-            val activityNuevoDiagnostico = Intent(this, activity_nuevo_diagnostico::class.java)
-            startActivity(activityNuevoDiagnostico)
+            val activityEditar = Intent(this, activity_editar_diagnostico::class.java)
+            activityEditar.putExtra("txtTipoDiagnostico", "Presuntivo")
+            activityEditar.putExtra("txtSintomas", "Pequeños ácaros en las eses")
+            activityEditar.putExtra("txtTemperatura", "25")
+            activityEditar.putExtra("txtPeso", "2.6")
+            activityEditar.putExtra("txtDiagnostico", "Paracitos")
+            activityEditar.putExtra("txtGravedad", "Leve")
+            activityEditar.putExtra("txtFecha", "2026-08-12")
+            startActivity(activityEditar)
         }
 
         eliminar3.setOnClickListener {

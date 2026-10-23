@@ -20,7 +20,7 @@
         <activity
             android:name=".activity_login"
             android:exported="true"
-            android:label="Clínica del Tío Randy"
+            android:label="@string/app_name"
             android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -83,6 +83,26 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_buscar_diagnostico"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity_buscar_cliente"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity_buscar_mascota"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity_editar_cliente"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity_editar_mascota"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity_editar_diagnostico"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

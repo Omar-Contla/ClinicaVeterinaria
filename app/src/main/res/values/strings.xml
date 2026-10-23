@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ClinicaVeterinaria</string>
+    <string name="app_name">Clínica Dixbox</string>
     <string name="ui_img_logo_veterinaria_contentdescription">Logo de la veterinaria</string>
-    <string name="ui_lbl_clinica_text">CLINICA DEL TIO RANDY</string>
+    <string name="ui_lbl_clinica_text">CLÍNICA DIXBOX</string>
     <string name="ui_btn_menu_text">⋮</string>
     <string name="ui_btn_menu_contentdescription">Abrir menú</string>
     <string name="ui_btn_clientes_contentdescription">Clientes</string>
@@ -97,4 +97,13 @@
     <string name="buscar_diagnostico_hint">Buscar diagnóstico</string>
     <string name="buscar_diagnostico_boton">Buscar</string>
     <string name="buscar_diagnostico_indicacion">Pulsa Buscar para ver los diagnósticos.</string>
+    <string name="buscar_cliente_hint">Buscar cliente</string>
+    <string name="buscar_cliente_indicacion">Pulsa Buscar para ver los clientes.</string>
+    <string name="buscar_mascota_hint">Buscar mascota</string>
+    <string name="buscar_mascota_indicacion">Pulsa Buscar para ver las mascotas.</string>
+    <string name="edicion_guardar">Guardar cambios</string>
+    <string name="edicion_cancelar">Cancelar</string>
+    <string name="titulo_editar_cliente">Editar cliente</string>
+    <string name="titulo_editar_mascota">Editar mascota</string>
+    <string name="titulo_editar_diagnostico">Editar diagnóstico</string>
 </resources>
