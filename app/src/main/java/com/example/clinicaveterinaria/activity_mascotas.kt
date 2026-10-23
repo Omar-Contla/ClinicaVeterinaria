@@ -46,7 +46,7 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 
@@ -95,7 +95,7 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         tarjeta1.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 
@@ -110,7 +110,7 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         tarjeta2.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 
@@ -125,7 +125,7 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         tarjeta3.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 
@@ -140,7 +140,7 @@ class activity_mascotas : AppCompatActivity() {
         }
 
         tarjeta4.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 

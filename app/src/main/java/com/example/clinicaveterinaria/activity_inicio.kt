@@ -39,7 +39,7 @@ class activity_inicio : AppCompatActivity() {
         }
 
         diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 

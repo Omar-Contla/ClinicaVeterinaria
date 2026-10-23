@@ -17,6 +17,7 @@ class activity_diagnosticos : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_diagnosticos)
 
+        val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
         val clientes = findViewById<ImageView>(R.id.btnClientes)
         val mascotas = findViewById<ImageView>(R.id.btnMascotas)
         val ajustes = findViewById<ImageView>(R.id.btnAjustes)
@@ -36,6 +37,11 @@ class activity_diagnosticos : AppCompatActivity() {
         val eliminar3 = findViewById<ImageView>(R.id.btnEliminar3)
         val tarjeta3 = findViewById<ConstraintLayout>(R.id.tarjeta3)
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
+
+        diagnosticos.setOnClickListener {
+            val activityBuscarDiagnostico = Intent(this, activity_buscar_diagnostico::class.java)
+            startActivity(activityBuscarDiagnostico)
+        }
 
         clientes.setOnClickListener {
             val activityClientes = Intent(this, activity_clientes::class.java)

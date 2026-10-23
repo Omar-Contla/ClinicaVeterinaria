@@ -43,7 +43,7 @@ class activity_cerrar_sesion : AppCompatActivity() {
         }
 
         diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 

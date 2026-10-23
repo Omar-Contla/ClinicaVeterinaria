@@ -94,4 +94,7 @@
     <string name="ui_lbl_repetir_contrasena_text">Repetir Contraseña:</string>
     <string name="ui_lbl_tipo_personal_text">Tipo personal:</string>
     <string name="ui_txt_tipo_personal_text"> ▾</string>
+    <string name="buscar_diagnostico_hint">Buscar diagnóstico</string>
+    <string name="buscar_diagnostico_boton">Buscar</string>
+    <string name="buscar_diagnostico_indicacion">Pulsa Buscar para ver los diagnósticos.</string>
 </resources>

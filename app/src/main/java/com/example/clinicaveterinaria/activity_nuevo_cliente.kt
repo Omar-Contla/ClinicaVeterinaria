@@ -42,7 +42,7 @@ class activity_nuevo_cliente : AppCompatActivity() {
         }
 
         diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
+            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
             startActivity(activityDiagnosticos)
         }
 
