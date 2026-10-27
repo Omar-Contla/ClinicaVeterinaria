@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.ClinicaVeterinaria" parent="Theme.AppCompat.Light.NoActionBar" />
+    <style name="Theme.ClinicaVeterinaria" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_pantalla</item>
+        <item name="android:windowAnimationStyle">@style/AnimacionesClinica</item>
+    </style>
+
+    <style name="AnimacionesClinica">
+        <item name="android:activityOpenEnterAnimation">@null</item>
+        <item name="android:activityOpenExitAnimation">@null</item>
+        <item name="android:activityCloseEnterAnimation">@null</item>
+        <item name="android:activityCloseExitAnimation">@null</item>
+    </style>
 </resources>
