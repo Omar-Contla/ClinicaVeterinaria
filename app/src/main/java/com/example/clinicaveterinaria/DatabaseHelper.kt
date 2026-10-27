@@ -48,4 +48,17 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
             db.close()
         }
     }
+
+    fun checkUser(usuario: String, contrasena: String): Boolean{
+        val db = readableDatabase
+        val cursor = db.rawQuery("SELECT * FROM personal WHERE usuario = ? AND contrasena = ?", arrayOf(usuario, contrasena))
+        val resultado = cursor.count > 0
+        cursor.close()
+        db.close()
+        return resultado
+    }
+
+    fun validarUsuario(usuario: String, contrasena: String): Boolean {
+        return checkUser(usuario, contrasena)
+    }
 }

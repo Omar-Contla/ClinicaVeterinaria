@@ -12,13 +12,15 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class activity_login : AppCompatActivity() {
-    private var intentos = 0
-    private val maxIntentos = 3
+
+    private lateinit var dbHelper: DatabaseHelper
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_login)
+
+        dbHelper = DatabaseHelper(this)
 
         val usuario = findViewById<EditText>(R.id.txtUsuario)
         val contrasena = findViewById<EditText>(R.id.txtContrasena)
@@ -36,30 +38,21 @@ class activity_login : AppCompatActivity() {
             startActivity(activityRecuperarContrasena)
         }
 
-        intentos = savedInstanceState?.getInt("intentos") ?: 0
-
-        ingresar.isEnabled = intentos < maxIntentos
-        usuario.isEnabled = intentos < maxIntentos
-        contrasena.isEnabled = intentos < maxIntentos
-
         ingresar.setOnClickListener {
-            if (usuario.text.toString().isBlank() || contrasena.text.toString().isEmpty()) {
-                Toast.makeText(this, "Introduce Usuario Y Contraseña", Toast.LENGTH_SHORT).show()
-            } else if (usuario.text.toString() == "admin" && contrasena.text.toString() == "1234") {
-                intentos = 0
-                Toast.makeText(this, "Bienvenido al Sistema", Toast.LENGTH_SHORT).show()
-                val activityMenu = Intent(this, activity_inicio::class.java)
-                startActivity(activityMenu)
+            val usernameText = usuario.text.toString()
+            val passwordText = contrasena.text.toString()
+            if (usernameText.isEmpty() || passwordText.isEmpty()) {
+                Toast.makeText(this, "Por favor, ingrese un nombre de usuario y contraseña", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             } else {
-                intentos++
-                val intentosRestantes = maxIntentos - intentos
-                if (intentos >= maxIntentos) {
-                    ingresar.isEnabled = false
-                    usuario.isEnabled = false
-                    contrasena.isEnabled = false
-                    Toast.makeText(this, "Acceso bloqueado por superar los 3 intentos", Toast.LENGTH_LONG).show()
+                val isValidUser = dbHelper.validarUsuario(usernameText, passwordText)
+                if (isValidUser) {
+                    Toast.makeText(this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this, activity_inicio::class.java)
+                    startActivity(intent)
+                    finish()
                 } else {
-                    Toast.makeText(this, "Usuario o Contraseña Incorrectos. Te quedan $intentosRestantes intentos", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Nombre de usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -69,10 +62,5 @@ class activity_login : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt("intentos", intentos)
-        super.onSaveInstanceState(outState)
     }
 }
