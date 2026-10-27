@@ -106,4 +106,13 @@
     <string name="titulo_editar_cliente">Editar cliente</string>
     <string name="titulo_editar_mascota">Editar mascota</string>
     <string name="titulo_editar_diagnostico">Editar diagnóstico</string>
+    <string name="cliente_id_automatico">Se asigna automáticamente</string>
+    <string name="cliente_campo_requerido">Completa este campo</string>
+    <string name="cliente_correo_invalido">Introduce un correo válido</string>
+    <string name="cliente_registrado">Cliente registrado correctamente</string>
+    <string name="cliente_error_guardar">No se pudo registrar el cliente. Intenta de nuevo.</string>
+    <string name="cliente_error_consultar">No se pudieron cargar los clientes.</string>
+    <string name="cliente_lista_vacia">Aún no hay clientes. Agrega uno desde el menú.</string>
+    <string name="cliente_sin_resultados">No se encontraron clientes.</string>
+    <string name="cliente_datos">ID: %1$d\nNombre: %2$s %3$s\nDirección: %4$s\nTeléfono: %5$s\nCorreo: %6$s</string>
 </resources>

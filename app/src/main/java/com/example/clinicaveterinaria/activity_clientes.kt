@@ -3,6 +3,10 @@ package com.example.clinicaveterinaria
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -28,16 +32,11 @@ class activity_clientes : AppCompatActivity() {
         val menuNuevaMascota = findViewById<TextView>(R.id.menuNuevaMascota)
         val menuNuevoDiagnostico = findViewById<TextView>(R.id.menuNuevoDiagnostico)
         val menuAjustes = findViewById<TextView>(R.id.menuAjustes)
-        val editar1 = findViewById<ImageView>(R.id.btnEditar1)
-        val eliminar1 = findViewById<ImageView>(R.id.btnEliminar1)
-        val tarjeta1 = findViewById<ConstraintLayout>(R.id.tarjeta1)
-        val editar2 = findViewById<ImageView>(R.id.btnEditar2)
-        val eliminar2 = findViewById<ImageView>(R.id.btnEliminar2)
-        val tarjeta2 = findViewById<ConstraintLayout>(R.id.tarjeta2)
-        val editar3 = findViewById<ImageView>(R.id.btnEditar3)
-        val eliminar3 = findViewById<ImageView>(R.id.btnEliminar3)
-        val tarjeta3 = findViewById<ConstraintLayout>(R.id.tarjeta3)
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
+
+        val buscar = findViewById<EditText>(R.id.txtBuscar)
+        buscar.setText(intent.getStringExtra("busqueda") ?: "")
+        buscar.doAfterTextChanged { cargarClientes() }
 
         mascotas.setOnClickListener {
             val activityMascotas = Intent(this, activity_buscar_mascota::class.java)
@@ -83,57 +82,6 @@ class activity_clientes : AppCompatActivity() {
             startActivity(activityAjustes)
         }
 
-        editar1.setOnClickListener {
-            val activityEditar = Intent(this, activity_editar_cliente::class.java)
-            activityEditar.putExtra("txtNombreCliente", "Ricardo")
-            activityEditar.putExtra("txtApellidosCliente", "Luna Santos")
-            startActivity(activityEditar)
-        }
-
-        eliminar1.setOnClickListener {
-            val activityEliminarRegistro = Intent(this, activity_eliminar_registro::class.java)
-            startActivity(activityEliminarRegistro)
-        }
-
-        tarjeta1.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
-            startActivity(activityMascotas)
-        }
-
-        editar2.setOnClickListener {
-            val activityEditar = Intent(this, activity_editar_cliente::class.java)
-            activityEditar.putExtra("txtNombreCliente", "Ricardo")
-            activityEditar.putExtra("txtApellidosCliente", "Luna Santos")
-            startActivity(activityEditar)
-        }
-
-        eliminar2.setOnClickListener {
-            val activityEliminarRegistro = Intent(this, activity_eliminar_registro::class.java)
-            startActivity(activityEliminarRegistro)
-        }
-
-        tarjeta2.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
-            startActivity(activityMascotas)
-        }
-
-        editar3.setOnClickListener {
-            val activityEditar = Intent(this, activity_editar_cliente::class.java)
-            activityEditar.putExtra("txtNombreCliente", "Ricardo")
-            activityEditar.putExtra("txtApellidosCliente", "Luna Santos")
-            startActivity(activityEditar)
-        }
-
-        eliminar3.setOnClickListener {
-            val activityEliminarRegistro = Intent(this, activity_eliminar_registro::class.java)
-            startActivity(activityEliminarRegistro)
-        }
-
-        tarjeta3.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
-            startActivity(activityMascotas)
-        }
-
         abrirMenu.setOnClickListener {
             menuOpciones.visibility = if (menuOpciones.visibility == View.VISIBLE) View.GONE else View.VISIBLE
         }
@@ -147,6 +95,58 @@ class activity_clientes : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        cargarClientes()
+    }
+
+    private fun cargarClientes() {
+        val lista = findViewById<LinearLayout>(R.id.listaClientes)
+        val busqueda = findViewById<EditText>(R.id.txtBuscar).text.toString()
+        val db = DatabaseHelper(this)
+        val clientes = try {
+            db.consultarClientes(busqueda)
+        } catch (e: android.database.SQLException) {
+            Toast.makeText(this, R.string.cliente_error_consultar, Toast.LENGTH_LONG).show()
+            return
+        } finally {
+            db.close()
+        }
+        lista.removeAllViews()
+        if (clientes.isEmpty()) {
+            val mensaje = TextView(this)
+            mensaje.setText(if (busqueda.isBlank()) R.string.cliente_lista_vacia else R.string.cliente_sin_resultados)
+            mensaje.setTextColor(android.graphics.Color.parseColor("#315851"))
+            mensaje.setPadding(12, 24, 12, 24)
+            lista.addView(mensaje)
+        }
+        for (cliente in clientes) {
+            val tarjeta = layoutInflater.inflate(R.layout.item_cliente, lista, false)
+            tarjeta.findViewById<TextView>(R.id.textoRegistro1).text = getString(
+                R.string.cliente_datos, cliente.id, cliente.nombre, cliente.apellidos,
+                cliente.direccion, cliente.telefono, cliente.correo)
+            tarjeta.findViewById<ImageView>(R.id.btnEditar1).setOnClickListener {
+                val activityEditar = Intent(this, activity_editar_cliente::class.java)
+                activityEditar.putExtra("txtIdCliente", cliente.id.toString())
+                activityEditar.putExtra("txtNombreCliente", cliente.nombre)
+                activityEditar.putExtra("txtApellidosCliente", cliente.apellidos)
+                activityEditar.putExtra("txtDireccionCliente", cliente.direccion)
+                activityEditar.putExtra("txtTelefonoCliente", cliente.telefono)
+                activityEditar.putExtra("txtCorreoCliente", cliente.correo)
+                startActivity(activityEditar)
+            }
+            tarjeta.findViewById<ImageView>(R.id.btnEliminar1).setOnClickListener {
+                val activityEliminar = Intent(this, activity_eliminar_registro::class.java)
+                startActivity(activityEliminar)
+            }
+            tarjeta.setOnClickListener {
+                val activityMascotas = Intent(this, activity_mascotas::class.java)
+                startActivity(activityMascotas)
+            }
+            lista.addView(tarjeta)
         }
     }
 }

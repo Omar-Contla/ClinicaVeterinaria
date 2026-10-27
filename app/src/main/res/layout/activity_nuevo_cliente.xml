@@ -262,6 +262,8 @@
 
             <EditText
                 android:id="@+id/txtIdCliente"
+                android:enabled="false"
+                android:hint="@string/cliente_id_automatico"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
                 android:inputType="number"

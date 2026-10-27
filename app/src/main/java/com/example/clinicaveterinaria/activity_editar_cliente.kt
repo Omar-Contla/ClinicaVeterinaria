@@ -35,7 +35,19 @@ class activity_editar_cliente : AppCompatActivity() {
         val txtNombreCliente = findViewById<TextView>(R.id.txtNombreCliente)
         val txtApellidosCliente = findViewById<TextView>(R.id.txtApellidosCliente)
 
+        val txtIdCliente = findViewById<TextView>(R.id.txtIdCliente)
+
+        val txtDireccionCliente = findViewById<TextView>(R.id.txtDireccionCliente)
+
+        val txtTelefonoCliente = findViewById<TextView>(R.id.txtTelefonoCliente)
+
+        val txtCorreoCliente = findViewById<TextView>(R.id.txtCorreoCliente)
+
         if (savedInstanceState == null) {
+            txtCorreoCliente.text = intent.getStringExtra("txtCorreoCliente") ?: ""
+            txtTelefonoCliente.text = intent.getStringExtra("txtTelefonoCliente") ?: ""
+            txtDireccionCliente.text = intent.getStringExtra("txtDireccionCliente") ?: ""
+            txtIdCliente.text = intent.getStringExtra("txtIdCliente") ?: ""
             txtNombreCliente.text = intent.getStringExtra("txtNombreCliente") ?: ""
             txtApellidosCliente.text = intent.getStringExtra("txtApellidosCliente") ?: ""
         }

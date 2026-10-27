@@ -76,6 +76,7 @@ class activity_buscar_cliente : AppCompatActivity() {
 
         buscar.setOnClickListener {
             val activityClientes = Intent(this, activity_clientes::class.java)
+            activityClientes.putExtra("busqueda", findViewById<TextView>(R.id.txtBuscar).text.toString().trim())
             startActivity(activityClientes)
         }
 
