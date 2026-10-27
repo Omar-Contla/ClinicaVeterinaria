@@ -9,6 +9,7 @@
     android:background="@drawable/bg_pantalla"
     tools:context=".activity_nuevo_cliente">
     <View
+        android:id="@+id/fondoNavegacion"
         android:layout_width="0dp"
         android:layout_height="66dp"
         android:background="@drawable/bg_navegacion"
@@ -54,8 +55,24 @@
         app:autoSizeMaxTextSize="20sp"
         app:autoSizeStepGranularity="1sp"
         app:layout_constraintStart_toEndOf="@id/imgLogoVeterinaria"
-        app:layout_constraintEnd_toStartOf="@id/btnMenu"
+        app:layout_constraintEnd_toStartOf="@id/btnVolverInicio"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/btnVolverInicio"
+        android:layout_width="56dp"
+        android:layout_height="48dp"
+        android:text="@string/volver_inicio_boton"
+        android:contentDescription="@string/volver_inicio_descripcion"
+        android:textColor="#00796B"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnMenu" />
 
     <TextView
         android:id="@+id/btnMenu"

@@ -2,6 +2,7 @@ package com.example.clinicaveterinaria
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
@@ -94,8 +95,26 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
-    fun consultarClientes(busqueda: String = ""): List<Cliente> {
-        val clientes = mutableListOf<Cliente>()
+    fun actualizarCliente(id: Long, nombre: String, apellidos: String, direccion: String,
+                          telefono: String, correo: String): Boolean {
+        val valores = ContentValues()
+        valores.put("nombre", nombre)
+        valores.put("apellidos", apellidos)
+        valores.put("direccion", direccion)
+        valores.put("telefono", telefono)
+        valores.put("correo", correo)
+        return try {
+            writableDatabase.update("clientes", valores, "id_cliente = ?", arrayOf(id.toString())) == 1
+        } catch (e: android.database.SQLException) {
+            false
+        }
+    }
+
+    fun contarClientes(): Long {
+        return android.database.DatabaseUtils.queryNumEntries(readableDatabase, "clientes")
+    }
+
+    fun consultarClientes(busqueda: String = ""): Cursor {
         val texto = busqueda.trim()
         val sql = """
             SELECT * FROM clientes
@@ -104,18 +123,6 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
                 OR instr(telefono, ?) > 0 OR instr(lower(correo), lower(?)) > 0
             ORDER BY id_cliente DESC
         """.trimIndent()
-        readableDatabase.rawQuery(sql, arrayOf(texto, texto, texto, texto, texto)).use { cursor ->
-            while (cursor.moveToNext()) {
-                clientes.add(Cliente(
-                    cursor.getLong(cursor.getColumnIndexOrThrow("id_cliente")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("apellidos")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("telefono")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("correo"))
-                ))
-            }
-        }
-        return clientes
+        return readableDatabase.rawQuery(sql, arrayOf(texto, texto, texto, texto, texto))
     }
 }

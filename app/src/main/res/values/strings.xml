@@ -115,4 +115,23 @@
     <string name="cliente_lista_vacia">Aún no hay clientes. Agrega uno desde el menú.</string>
     <string name="cliente_sin_resultados">No se encontraron clientes.</string>
     <string name="cliente_datos">ID: %1$d\nNombre: %2$s %3$s\nDirección: %4$s\nTeléfono: %5$s\nCorreo: %6$s</string>
+    <string name="cliente_actualizado">Cambios guardados correctamente</string>
+    <string name="cliente_error_actualizar">No se pudo actualizar el cliente. Vuelve a abrirlo desde la lista.</string>
+    <string name="inicio_resumen">Resumen de la clínica</string>
+    <string name="inicio_clientes">Clientes registrados</string>
+    <string name="inicio_total_clientes">%1$d clientes guardados</string>
+    <string name="inicio_sin_clientes">Todavía no hay clientes registrados.</string>
+    <string name="inicio_error_clientes">No se pudo cargar el resumen de clientes.</string>
+    <string name="inicio_mascotas">Mascotas</string>
+    <string name="inicio_mascotas_detalle">Manchas · En tratamiento\nLuna · Revisión finalizada\nRocky · Atención pendiente</string>
+    <string name="inicio_diagnosticos">Diagnósticos</string>
+    <string name="inicio_diagnosticos_detalle">Consulta general\nMascota: Manchas\nEstado: En tratamiento</string>
+    <string name="inicio_aviso">Las tarjetas de mascotas y diagnósticos muestran datos de ejemplo.</string>
+    <string name="grafica_total">4 diagnósticos</string>
+    <string name="grafica_tratamiento">En tratamiento · 2 (50%)</string>
+    <string name="grafica_finalizados">Finalizados · 1 (25%)</string>
+    <string name="grafica_pendientes">Pendientes · 1 (25%)</string>
+    <string name="volver_inicio_boton">Inicio</string>
+    <string name="volver_inicio_descripcion">Volver al menú principal</string>
+    <string name="inicio_mascotas_compacto">Manchas · Luna · Rocky</string>
 </resources>

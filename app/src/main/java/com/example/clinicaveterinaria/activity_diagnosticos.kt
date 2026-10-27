@@ -17,6 +17,15 @@ class activity_diagnosticos : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_diagnosticos)
 
+        val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
+        volverInicio.setOnClickListener {
+            val activityInicio = Intent(this, activity_inicio::class.java)
+            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            startActivity(activityInicio)
+            finish()
+        }
+
+
         val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
         val clientes = findViewById<ImageView>(R.id.btnClientes)
         val mascotas = findViewById<ImageView>(R.id.btnMascotas)
@@ -44,12 +53,12 @@ class activity_diagnosticos : AppCompatActivity() {
         }
 
         clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_buscar_cliente::class.java)
+            val activityClientes = Intent(this, activity_clientes::class.java)
             startActivity(activityClientes)
         }
 
         mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_buscar_mascota::class.java)
+            val activityMascotas = Intent(this, activity_mascotas::class.java)
             startActivity(activityMascotas)
         }
 
@@ -89,13 +98,6 @@ class activity_diagnosticos : AppCompatActivity() {
 
         editar1.setOnClickListener {
             val activityEditar = Intent(this, activity_editar_diagnostico::class.java)
-            activityEditar.putExtra("txtTipoDiagnostico", "Presuntivo")
-            activityEditar.putExtra("txtSintomas", "Pequeños ácaros en las eses")
-            activityEditar.putExtra("txtTemperatura", "25")
-            activityEditar.putExtra("txtPeso", "2.6")
-            activityEditar.putExtra("txtDiagnostico", "Paracitos")
-            activityEditar.putExtra("txtGravedad", "Leve")
-            activityEditar.putExtra("txtFecha", "2026-08-12")
             startActivity(activityEditar)
         }
 
@@ -111,13 +113,6 @@ class activity_diagnosticos : AppCompatActivity() {
 
         editar2.setOnClickListener {
             val activityEditar = Intent(this, activity_editar_diagnostico::class.java)
-            activityEditar.putExtra("txtTipoDiagnostico", "Presuntivo")
-            activityEditar.putExtra("txtSintomas", "Pequeños ácaros en las eses")
-            activityEditar.putExtra("txtTemperatura", "25")
-            activityEditar.putExtra("txtPeso", "2.6")
-            activityEditar.putExtra("txtDiagnostico", "Paracitos")
-            activityEditar.putExtra("txtGravedad", "Leve")
-            activityEditar.putExtra("txtFecha", "2026-08-12")
             startActivity(activityEditar)
         }
 
@@ -133,13 +128,6 @@ class activity_diagnosticos : AppCompatActivity() {
 
         editar3.setOnClickListener {
             val activityEditar = Intent(this, activity_editar_diagnostico::class.java)
-            activityEditar.putExtra("txtTipoDiagnostico", "Presuntivo")
-            activityEditar.putExtra("txtSintomas", "Pequeños ácaros en las eses")
-            activityEditar.putExtra("txtTemperatura", "25")
-            activityEditar.putExtra("txtPeso", "2.6")
-            activityEditar.putExtra("txtDiagnostico", "Paracitos")
-            activityEditar.putExtra("txtGravedad", "Leve")
-            activityEditar.putExtra("txtFecha", "2026-08-12")
             startActivity(activityEditar)
         }
 
@@ -159,7 +147,21 @@ class activity_diagnosticos : AppCompatActivity() {
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            val densidad = resources.displayMetrics.density
+            val fondo = findViewById<View>(R.id.fondoNavegacion)
+            val fondoParametros = fondo.layoutParams
+            fondoParametros.height = (66 * densidad).toInt() + systemBars.bottom
+            if (fondo.height != fondoParametros.height) {
+                fondo.layoutParams = fondoParametros
+            }
+            val linea = findViewById<View>(R.id.lineaInferior)
+            val lineaParametros = linea.layoutParams as ConstraintLayout.LayoutParams
+            val margenInferior = (64 * densidad).toInt() + systemBars.bottom
+            if (lineaParametros.bottomMargin != margenInferior) {
+                lineaParametros.bottomMargin = margenInferior
+                linea.layoutParams = lineaParametros
+            }
             insets
         }
     }
