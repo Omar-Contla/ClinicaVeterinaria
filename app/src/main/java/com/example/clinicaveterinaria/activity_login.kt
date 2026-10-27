@@ -48,7 +48,7 @@ class activity_login : AppCompatActivity() {
                 val isValidUser = dbHelper.validarUsuario(usernameText, passwordText)
                 if (isValidUser) {
                     Toast.makeText(this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this, activity_inicio::class.java)
+                    val intent = Intent(this, MenuPrincipal::class.java)
                     startActivity(intent)
                     finish()
                 } else {
