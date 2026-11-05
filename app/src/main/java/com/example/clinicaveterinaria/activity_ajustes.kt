@@ -1,4 +1,4 @@
-package com.example.clinicaveterinaria
+﻿package com.example.clinicaveterinaria
 
 import android.content.Intent
 import android.os.Bundle
@@ -20,7 +20,7 @@ class activity_ajustes : AppCompatActivity() {
 
         val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
         volverInicio.setOnClickListener {
-            val activityInicio = Intent(this, activity_inicio::class.java)
+            val activityInicio = Intent(this, MenuPrincipal::class.java)
             activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(activityInicio)
             finish()
@@ -56,7 +56,7 @@ class activity_ajustes : AppCompatActivity() {
         }
 
         logo.setOnClickListener {
-            val activityInicio = Intent(this, activity_inicio::class.java)
+            val activityInicio = Intent(this, MenuPrincipal::class.java)
             startActivity(activityInicio)
         }
 
@@ -79,7 +79,7 @@ class activity_ajustes : AppCompatActivity() {
         }
 
         guardar.setOnClickListener {
-            val activityInicio = Intent(this, activity_inicio::class.java)
+            val activityInicio = Intent(this, MenuPrincipal::class.java)
             startActivity(activityInicio)
         }
 
@@ -117,3 +117,4 @@ class activity_ajustes : AppCompatActivity() {
         }
     }
 }
+

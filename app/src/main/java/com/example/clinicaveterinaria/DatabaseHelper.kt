@@ -1,4 +1,4 @@
-package com.example.clinicaveterinaria
+﻿package com.example.clinicaveterinaria
 
 import android.content.ContentValues
 import android.content.Context
@@ -126,3 +126,4 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         return readableDatabase.rawQuery(sql, arrayOf(texto, texto, texto, texto, texto))
     }
 }
+

@@ -1,4 +1,4 @@
-package com.example.clinicaveterinaria
+﻿package com.example.clinicaveterinaria
 
 import android.content.Intent
 import android.os.Bundle
@@ -42,17 +42,17 @@ class activity_login : AppCompatActivity() {
             val usernameText = usuario.text.toString()
             val passwordText = contrasena.text.toString()
             if (usernameText.isEmpty() || passwordText.isEmpty()) {
-                Toast.makeText(this, "Por favor, ingrese un nombre de usuario y contraseña", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Por favor, ingrese un nombre de usuario y contraseÃ±a", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             } else {
                 val isValidUser = dbHelper.validarUsuario(usernameText, passwordText)
                 if (isValidUser) {
-                    Toast.makeText(this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Inicio de sesiÃ³n exitoso", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, MenuPrincipal::class.java)
                     startActivity(intent)
                     finish()
                 } else {
-                    Toast.makeText(this, "Nombre de usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Nombre de usuario o contraseÃ±a incorrectos", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -64,3 +64,4 @@ class activity_login : AppCompatActivity() {
         }
     }
 }
+
