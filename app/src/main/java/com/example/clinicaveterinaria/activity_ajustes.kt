@@ -1,4 +1,4 @@
-﻿package com.example.clinicaveterinaria
+package com.example.clinicaveterinaria
 
 import android.content.Intent
 import android.os.Bundle
@@ -27,9 +27,39 @@ class activity_ajustes : AppCompatActivity() {
         }
 
 
-        val clientes = findViewById<ImageView>(R.id.btnClientes)
-        val mascotas = findViewById<ImageView>(R.id.btnMascotas)
-        val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
+        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+        bottomNav?.selectedItemId = R.id.nav_ajustes
+        bottomNav?.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    val intent = Intent(this, MenuPrincipal::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                R.id.nav_clientes -> {
+                    startActivity(Intent(this, activity_clientes::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_mascotas -> {
+                    startActivity(Intent(this, activity_mascotas::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_diagnosticos -> {
+                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_ajustes -> true
+                else -> false
+            }
+        }
+
+
+
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)
         val menuOpciones = findViewById<ConstraintLayout>(R.id.menuOpciones)
@@ -39,21 +69,6 @@ class activity_ajustes : AppCompatActivity() {
         val cerrarSesion = findViewById<Button>(R.id.btnCerrarSesion)
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
         val menuAjustes = findViewById<TextView>(R.id.menuAjustes)
-
-        clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_clientes::class.java)
-            startActivity(activityClientes)
-        }
-
-        mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
-            startActivity(activityMascotas)
-        }
-
-        diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
 
         logo.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
@@ -99,20 +114,6 @@ class activity_ajustes : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
-            val densidad = resources.displayMetrics.density
-            val fondo = findViewById<View>(R.id.fondoNavegacion)
-            val fondoParametros = fondo.layoutParams
-            fondoParametros.height = (66 * densidad).toInt() + systemBars.bottom
-            if (fondo.height != fondoParametros.height) {
-                fondo.layoutParams = fondoParametros
-            }
-            val linea = findViewById<View>(R.id.lineaInferior)
-            val lineaParametros = linea.layoutParams as ConstraintLayout.LayoutParams
-            val margenInferior = (64 * densidad).toInt() + systemBars.bottom
-            if (lineaParametros.bottomMargin != margenInferior) {
-                lineaParametros.bottomMargin = margenInferior
-                linea.layoutParams = lineaParametros
-            }
             insets
         }
     }

@@ -1,4 +1,4 @@
-﻿package com.example.clinicaveterinaria
+package com.example.clinicaveterinaria
 
 import android.content.Intent
 import android.os.Bundle
@@ -50,7 +50,7 @@ class activity_registro : AppCompatActivity() {
             }
 
             if (contrasena != repetirContrasena) {
-                Toast.makeText(this, "Las contraseÃ±as no coinciden", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 

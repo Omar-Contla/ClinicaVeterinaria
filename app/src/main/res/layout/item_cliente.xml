@@ -1,62 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/tarjetaCliente"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:background="@drawable/bg_tarjeta"
     android:layout_marginTop="12dp"
-    android:clickable="true"
-    android:focusable="true"
     android:elevation="2dp"
-    android:padding="8dp">
+    android:padding="12dp">
 
     <TextView
         android:id="@+id/textoRegistro1"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textColor="#315851"
         android:textSize="13sp"
         android:fontFamily="sans-serif"
-        android:lineSpacingExtra="6dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="4dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="6dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnEditar1" />
+        android:lineSpacingExtra="6dp"/>
 
-    <ImageView
-        android:id="@+id/btnEditar1"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_editar"
-        app:tint="#FFAE00"
-        android:padding="10dp"
-        android:contentDescription="@string/ui_btn_editar1_contentdescription"
-        android:clickable="true"
-        android:focusable="true"
-        android:layout_marginEnd="2dp"
-        app:layout_constraintEnd_toStartOf="@id/btnEliminar1"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="12dp">
 
-    <ImageView
-        android:id="@+id/btnEliminar1"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_eliminar"
-        app:tint="#FF2424"
-        android:padding="10dp"
-        android:contentDescription="@string/ui_btn_eliminar1_contentdescription"
-        android:clickable="true"
-        android:focusable="true"
-        android:layout_marginEnd="6dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        <Button
+            android:id="@+id/btnEliminar1"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#EF0606"
+            app:icon="@drawable/ic_eliminar"
+            app:iconTint="#FFFFFF"
+            android:text="ELIMINAR"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <Button
+            android:id="@+id/btnEditar1"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="#76C11D"
+            app:icon="@drawable/ic_editar"
+            app:iconTint="#FFFFFF"
+            android:text="EDITAR"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+</LinearLayout>

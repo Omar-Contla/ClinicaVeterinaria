@@ -21,6 +21,40 @@ class activity_clientes : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_clientes)
 
+        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+        bottomNav?.selectedItemId = R.id.nav_clientes
+        bottomNav?.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    val intent = Intent(this, MenuPrincipal::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                R.id.nav_clientes -> {
+                    findViewById<EditText>(R.id.txtBuscar).setText("")
+                    true
+                }
+                R.id.nav_mascotas -> {
+                    startActivity(Intent(this, activity_mascotas::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_diagnosticos -> {
+                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_ajustes -> {
+                    startActivity(Intent(this, activity_ajustes::class.java))
+                    finish()
+                    true
+                }
+                else -> false
+            }
+        }
+
         val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
         volverInicio.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
@@ -29,12 +63,6 @@ class activity_clientes : AppCompatActivity() {
             finish()
         }
 
-
-        val clientes = findViewById<ImageView>(R.id.btnClientes)
-
-        val mascotas = findViewById<ImageView>(R.id.btnMascotas)
-        val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
-        val ajustes = findViewById<ImageView>(R.id.btnAjustes)
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)
         val menuOpciones = findViewById<ConstraintLayout>(R.id.menuOpciones)
@@ -46,21 +74,6 @@ class activity_clientes : AppCompatActivity() {
         val buscar = findViewById<EditText>(R.id.txtBuscar)
         buscar.setText(intent.getStringExtra("busqueda") ?: "")
         buscar.doAfterTextChanged { cargarClientes() }
-
-        mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
-            startActivity(activityMascotas)
-        }
-
-        diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
-
-        ajustes.setOnClickListener {
-            val activityAjustes = Intent(this, activity_ajustes::class.java)
-            startActivity(activityAjustes)
-        }
 
         logo.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
@@ -95,27 +108,9 @@ class activity_clientes : AppCompatActivity() {
             menuOpciones.visibility = if (menuOpciones.visibility == View.VISIBLE) View.GONE else View.VISIBLE
         }
 
-        clientes.setOnClickListener {
-            findViewById<EditText>(R.id.txtBuscar).setText("")
-        }
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
-            val densidad = resources.displayMetrics.density
-            val fondo = findViewById<View>(R.id.fondoNavegacion)
-            val fondoParametros = fondo.layoutParams
-            fondoParametros.height = (66 * densidad).toInt() + systemBars.bottom
-            if (fondo.height != fondoParametros.height) {
-                fondo.layoutParams = fondoParametros
-            }
-            val linea = findViewById<View>(R.id.lineaInferior)
-            val lineaParametros = linea.layoutParams as ConstraintLayout.LayoutParams
-            val margenInferior = (64 * densidad).toInt() + systemBars.bottom
-            if (lineaParametros.bottomMargin != margenInferior) {
-                lineaParametros.bottomMargin = margenInferior
-                linea.layoutParams = lineaParametros
-            }
             insets
         }
     }
@@ -150,7 +145,7 @@ class activity_clientes : AppCompatActivity() {
                     tarjeta.findViewById<TextView>(R.id.textoRegistro1).text = getString(
                         R.string.cliente_datos, id, nombre, apellidos,
                         direccion, telefono, correo)
-                    tarjeta.findViewById<ImageView>(R.id.btnEditar1).setOnClickListener {
+                    tarjeta.findViewById<android.widget.Button>(R.id.btnEditar1).setOnClickListener {
                         val activityEditar = Intent(this, activity_editar_cliente::class.java)
                         activityEditar.putExtra("txtIdCliente", id.toString())
                         activityEditar.putExtra("txtNombreCliente", nombre)
@@ -160,7 +155,7 @@ class activity_clientes : AppCompatActivity() {
                         activityEditar.putExtra("txtCorreoCliente", correo)
                         startActivity(activityEditar)
                     }
-                    tarjeta.findViewById<ImageView>(R.id.btnEliminar1).setOnClickListener {
+                    tarjeta.findViewById<android.widget.Button>(R.id.btnEliminar1).setOnClickListener {
                         val activityEliminar = Intent(this, activity_eliminar_registro::class.java)
                         startActivity(activityEliminar)
                     }

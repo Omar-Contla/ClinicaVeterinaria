@@ -1,4 +1,4 @@
-﻿package com.example.clinicaveterinaria
+package com.example.clinicaveterinaria
 
 class Mascotas (
     val id_mascota: Int,

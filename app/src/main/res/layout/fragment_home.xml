@@ -1,81 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_pantalla"
     android:fillViewport="true"
+    android:clipToPadding="false"
     tools:context=".HomeFragment">
-    <LinearLayout
+
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/imgIlustracionHome"
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:src="@drawable/ilustracion_inicio"
+            android:alpha="0.12"
+            android:scaleType="fitCenter"
+            android:importantForAccessibility="no"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
         <TextView
-            android:layout_width="match_parent"
+            android:id="@+id/lblTituloInicio"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="10dp"
-            android:text="INICIO"
-            android:textAlignment="center"
+            android:text="¡Bienvenido a la Clínica!"
             android:textColor="#163F3B"
             android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/cardResumen"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:orientation="vertical"
             android:background="@drawable/bg_tarjeta"
             android:elevation="2dp"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/lblTituloInicio"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/inicio_resumen"
                 android:textColor="#163F3B"
-                android:textSize="19sp"
+                android:textSize="18sp"
                 android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/lblResumenClientes"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:text="@string/inicio_sin_clientes"
                 android:textColor="#315851"
-                android:textSize="15sp" />
+                android:textSize="14sp"
+                android:layout_marginTop="8dp" />
         </LinearLayout>
+
         <TextView
+            android:id="@+id/lblAccionesRapidas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Accesos Rápidos"
+            android:textColor="#163F3B"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            app:layout_constraintTop_toBottomOf="@id/cardResumen"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAbrirClientes"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="52dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_boton"
-            android:gravity="center"
-            android:text="@string/ui_btn_clientes_contentdescription"
+            android:text="Gestión de Clientes"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-        <TextView
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium"
+            android:textAllCaps="false"
+            android:background="@drawable/bg_boton"
+            android:backgroundTint="@null"
+            android:textStyle="bold"
+            android:elevation="2dp"
+            android:stateListAnimator="@null"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/lblAccionesRapidas"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAbrirMascotas"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="52dp"
-            android:layout_marginTop="10dp"
+            android:text="Gestión de Mascotas"
+            android:textColor="#165C50"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium"
+            android:textAllCaps="false"
             android:background="@drawable/bg_boton_secundario"
-            android:gravity="center"
-            android:text="@string/ui_btn_mascotas_contentdescription"
-            android:textColor="#315851"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-        <TextView
+            android:backgroundTint="@null"
+            android:textStyle="bold"
+            android:elevation="2dp"
+            android:stateListAnimator="@null"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/btnAbrirClientes"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnAbrirDiagnosticos"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="52dp"
-            android:layout_marginTop="10dp"
+            android:text="Gestión de Diagnósticos"
+            android:textColor="#165C50"
+            android:textSize="15sp"
+            android:fontFamily="sans-serif-medium"
+            android:textAllCaps="false"
             android:background="@drawable/bg_boton_secundario"
-            android:gravity="center"
-            android:text="@string/ui_btn_diagnosticos_contentdescription"
-            android:textColor="#315851"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:backgroundTint="@null"
+            android:textStyle="bold"
+            android:elevation="2dp"
+            android:stateListAnimator="@null"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            app:layout_constraintTop_toBottomOf="@id/btnAbrirMascotas"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

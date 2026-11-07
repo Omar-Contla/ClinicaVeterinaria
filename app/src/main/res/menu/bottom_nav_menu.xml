@@ -3,6 +3,6 @@
     <item android:id="@+id/nav_home" android:icon="@drawable/home" android:title="Inicio"/>
     <item android:id="@+id/nav_clientes" android:icon="@drawable/group" android:title="Clientes"/>
     <item android:id="@+id/nav_mascotas" android:icon="@drawable/pets" android:title="Mascotas"/>
-    <item android:id="@+id/nav_diagnosticos" android:icon="@drawable/diagnostico" android:title="Diagnosticos"/>
+    <item android:id="@+id/nav_diagnosticos" android:icon="@drawable/diagnostico" android:title="Diagnósticos"/>
     <item android:id="@+id/nav_ajustes" android:icon="@drawable/settings" android:title="Ajustes"/>
 </menu>

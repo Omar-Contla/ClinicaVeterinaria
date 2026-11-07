@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -12,72 +12,105 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ClinicaVeterinaria">
         <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.ClinicaVeterinaria"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity_login"
+            android:exported="true"
+            android:theme="@style/Theme.ClinicaVeterinaria"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name=".activity_registro"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_recuperar_contrasena"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_nuevo_cliente"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_clientes"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_ajustes"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_cerrar_sesion"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_diagnosticos"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_diagnosticos_vacio"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_eliminar_registro"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_mascotas"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_nueva_mascota"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_nuevo_diagnostico"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_buscar_diagnostico"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_editar_cliente"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_editar_mascota"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity_editar_diagnostico"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".MenuPrincipal"
             android:exported="false"
+            android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
     </application>
 

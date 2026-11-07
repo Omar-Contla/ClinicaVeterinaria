@@ -2,7 +2,6 @@
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,21 +10,23 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MenuPrincipal : AppCompatActivity() {
+    private lateinit var bottomNavigationView: BottomNavigationView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_menu_principal)
 
-        val bottomNavigationView = findViewById<BottomNavigationView>(R.id.bottom_navigation)
+        bottomNavigationView = findViewById(R.id.bottom_navigation)
 
         if (savedInstanceState == null) {
             loadFragment(HomeFragment())
+            bottomNavigationView.selectedItemId = R.id.nav_home
         }
 
         bottomNavigationView.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
-                    Toast.makeText(this, "Bienvenido al Home", Toast.LENGTH_SHORT).show()
                     loadFragment(HomeFragment())
                     true
                 }
@@ -34,15 +35,15 @@ class MenuPrincipal : AppCompatActivity() {
                     true
                 }
                 R.id.nav_mascotas -> {
-                    loadFragment(MascotasFragment())
+                    startActivity(Intent(this, activity_mascotas::class.java))
                     true
                 }
                 R.id.nav_diagnosticos -> {
-                    loadFragment(DiagnosticoFragment())
+                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
                     true
                 }
                 R.id.nav_ajustes -> {
-                    loadFragment(AjustesFragment())
+                    startActivity(Intent(this, activity_ajustes::class.java))
                     true
                 }
                 else -> false
@@ -56,8 +57,14 @@ class MenuPrincipal : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (::bottomNavigationView.isInitialized) {
+            bottomNavigationView.menu.findItem(R.id.nav_home)?.isChecked = true
+        }
+    }
+
     private fun loadFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment).commit()
     }
 }
-

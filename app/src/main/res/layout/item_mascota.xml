@@ -4,6 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
+    android:background="@drawable/bg_tarjeta"
+    android:layout_marginTop="12dp"
+    android:elevation="2dp"
     android:padding="12dp">
 
     <TextView
@@ -11,38 +14,44 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="18sp"
-        android:text="Manchas"
-        android:textStyle="bold"/>
+        android:textColor="#163F3B"
+        android:textStyle="bold"
+        android:text="Manchas"/>
     <TextView
         android:id="@+id/txtEspecie"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="12sp"
+        android:textColor="#315851"
         android:text="Especie: canino"/>
     <TextView
         android:id="@+id/txtRaza"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="12sp"
+        android:textColor="#315851"
         android:text="Raza: labrador"/>
     <TextView
         android:id="@+id/txtFechaNacimiento"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="12sp"
+        android:textColor="#315851"
         android:text="Fecha de nacimiento: 23/12/24"/>
     <TextView
         android:id="@+id/txtColor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="12sp"
+        android:textColor="#315851"
         android:text="Color: Blanco con manchas negras"/>
     <TextView
         android:id="@+id/txtChip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="12sp"
-        android:text="Chip:2"/>
+        android:textColor="#315851"
+        android:text="Chip: 2"/>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -52,29 +61,27 @@
         <Button
             android:id="@+id/btnEliminar"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_marginEnd="4dp"
             android:backgroundTint="#EF0606"
-            android:drawableStart="@drawable/ic_eliminar"
-            android:drawableTint="#FFFFFF"
             app:icon="@drawable/ic_eliminar"
             app:iconTint="#FFFFFF"
-            android:text="Eliminar"
+            android:text="ELIMINAR"
+            android:textStyle="bold"
             android:textColor="#FFFFFF" />
 
         <Button
             android:id="@+id/btnEditar"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_marginStart="4dp"
             android:backgroundTint="#76C11D"
-            android:drawableStart="@drawable/ic_editar"
-            android:drawableTint="#FFFFFF"
             app:icon="@drawable/ic_editar"
             app:iconTint="#FFFFFF"
-            android:text="Editar"
+            android:text="EDITAR"
+            android:textStyle="bold"
             android:textColor="#FFFFFF" />
     </LinearLayout>
 

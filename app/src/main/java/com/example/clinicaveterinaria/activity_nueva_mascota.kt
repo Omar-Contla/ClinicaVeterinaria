@@ -1,4 +1,4 @@
-﻿package com.example.clinicaveterinaria
+package com.example.clinicaveterinaria
 
 import android.content.Intent
 import android.os.Bundle

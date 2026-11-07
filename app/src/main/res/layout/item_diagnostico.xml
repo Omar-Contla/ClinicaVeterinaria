@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_tarjeta"
+    android:layout_marginTop="12dp"
+    android:elevation="2dp"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/txtTituloDiagnostico"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="#163F3B"
+        android:textStyle="bold"
+        android:text="Diagnóstico #1"/>
+    <TextView
+        android:id="@+id/txtPaciente"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:textColor="#315851"
+        android:text="Paciente: Manchas"/>
+    <TextView
+        android:id="@+id/txtSintomas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:textColor="#315851"
+        android:text="Síntomas: Fiebre y decaimiento"/>
+    <TextView
+        android:id="@+id/txtTratamiento"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:textColor="#315851"
+        android:text="Tratamiento: Antibiótico por 5 días"/>
+    <TextView
+        android:id="@+id/txtFechaDiagnostico"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:textColor="#315851"
+        android:text="Fecha: 25/10/2026"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="12dp">
+
+        <Button
+            android:id="@+id/btnEliminar"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="#EF0606"
+            app:icon="@drawable/ic_eliminar"
+            app:iconTint="#FFFFFF"
+            android:text="ELIMINAR"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnEditar"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="#76C11D"
+            app:icon="@drawable/ic_editar"
+            app:iconTint="#FFFFFF"
+            android:text="EDITAR"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,4 +1,4 @@
-﻿package com.example.clinicaveterinaria
+package com.example.clinicaveterinaria
 
 import android.content.Intent
 import android.os.Bundle
@@ -27,43 +27,43 @@ class activity_mascotas : AppCompatActivity() {
 
 
 
-        val clientes = findViewById<ImageView>(R.id.btnClientes)
-        val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
-        val ajustes = findViewById<ImageView>(R.id.btnAjustes)
+        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+        bottomNav?.selectedItemId = R.id.nav_mascotas
+        bottomNav?.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    val intent = Intent(this, MenuPrincipal::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                R.id.nav_clientes -> {
+                    startActivity(Intent(this, activity_clientes::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_mascotas -> true
+                R.id.nav_diagnosticos -> {
+                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_ajustes -> {
+                    startActivity(Intent(this, activity_ajustes::class.java))
+                    finish()
+                    true
+                }
+                else -> false
+            }
+        }
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)
         val menuOpciones = findViewById<ConstraintLayout>(R.id.menuOpciones)
         val menuNuevaMascota = findViewById<TextView>(R.id.menuNuevaMascota)
         val menuNuevoDiagnostico = findViewById<TextView>(R.id.menuNuevoDiagnostico)
         val menuAjustes = findViewById<TextView>(R.id.menuAjustes)
-        val editar1 = findViewById<ImageView>(R.id.btnEditar1)
-        val eliminar1 = findViewById<ImageView>(R.id.btnEliminar1)
-        val tarjeta1 = findViewById<ConstraintLayout>(R.id.tarjeta1)
-        val editar2 = findViewById<ImageView>(R.id.btnEditar2)
-        val eliminar2 = findViewById<ImageView>(R.id.btnEliminar2)
-        val tarjeta2 = findViewById<ConstraintLayout>(R.id.tarjeta2)
-        val editar3 = findViewById<ImageView>(R.id.btnEditar3)
-        val eliminar3 = findViewById<ImageView>(R.id.btnEliminar3)
-        val tarjeta3 = findViewById<ConstraintLayout>(R.id.tarjeta3)
-        val editar4 = findViewById<ImageView>(R.id.btnEditar4)
-        val eliminar4 = findViewById<ImageView>(R.id.btnEliminar4)
-        val tarjeta4 = findViewById<ConstraintLayout>(R.id.tarjeta4)
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
-
-        clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_clientes::class.java)
-            startActivity(activityClientes)
-        }
-
-        diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
-
-        ajustes.setOnClickListener {
-            val activityAjustes = Intent(this, activity_ajustes::class.java)
-            startActivity(activityAjustes)
-        }
 
         logo.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
@@ -94,88 +94,38 @@ class activity_mascotas : AppCompatActivity() {
             startActivity(activityAjustes)
         }
 
-        editar1.setOnClickListener {
-            val activityEditar = Intent(this, activity_editar_mascota::class.java)
-            startActivity(activityEditar)
-        }
-
-        eliminar1.setOnClickListener {
-            val activityEliminarRegistro = Intent(this, activity_eliminar_registro::class.java)
-            startActivity(activityEliminarRegistro)
-        }
-
-        tarjeta1.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
-
-        editar2.setOnClickListener {
-            val activityEditar = Intent(this, activity_editar_mascota::class.java)
-            startActivity(activityEditar)
-        }
-
-        eliminar2.setOnClickListener {
-            val activityEliminarRegistro = Intent(this, activity_eliminar_registro::class.java)
-            startActivity(activityEliminarRegistro)
-        }
-
-        tarjeta2.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
-
-        editar3.setOnClickListener {
-            val activityEditar = Intent(this, activity_editar_mascota::class.java)
-            startActivity(activityEditar)
-        }
-
-        eliminar3.setOnClickListener {
-            val activityEliminarRegistro = Intent(this, activity_eliminar_registro::class.java)
-            startActivity(activityEliminarRegistro)
-        }
-
-        tarjeta3.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
-
-        editar4.setOnClickListener {
-            val activityEditar = Intent(this, activity_editar_mascota::class.java)
-            startActivity(activityEditar)
-        }
-
-        eliminar4.setOnClickListener {
-            val activityEliminarRegistro = Intent(this, activity_eliminar_registro::class.java)
-            startActivity(activityEliminarRegistro)
-        }
-
-        tarjeta4.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
-
         abrirMenu.setOnClickListener {
             menuOpciones.visibility = if (menuOpciones.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
+
+        val lista = findViewById<android.widget.LinearLayout>(R.id.listaMascotas)
+        lista.removeAllViews()
+        val mascotasData = listOf(
+            Triple("Manchas", "Especie: canino\nRaza: labrador\nFecha de nacimiento: 23/12/24\nColor: Blanco con manchas negras\nChip: 2", true),
+            Triple("Luna", "Especie: felino\nRaza: siames\nFecha de nacimiento: 10/05/23\nColor: Gris\nChip: 3", true),
+            Triple("Rocky", "Especie: canino\nRaza: pastor aleman\nFecha de nacimiento: 15/01/22\nColor: Negro y cafe\nChip: 4", true),
+            Triple("Milo", "Especie: canino\nRaza: poodle\nFecha de nacimiento: 05/08/25\nColor: Blanco\nChip: 5", true)
+        )
+        for ((nombre, detalles, _) in mascotasData) {
+            val tarjeta = layoutInflater.inflate(R.layout.item_mascota, lista, false)
+            tarjeta.findViewById<TextView>(R.id.txtNombreMascota)?.text = nombre
+            tarjeta.findViewById<TextView>(R.id.txtEspecie)?.text = detalles
+            tarjeta.findViewById<android.widget.Button>(R.id.btnEditar)?.setOnClickListener {
+                startActivity(Intent(this, activity_editar_mascota::class.java))
+            }
+            tarjeta.findViewById<android.widget.Button>(R.id.btnEliminar)?.setOnClickListener {
+                startActivity(Intent(this, activity_eliminar_registro::class.java))
+            }
+            tarjeta.setOnClickListener {
+                startActivity(Intent(this, activity_buscar_diagnostico::class.java))
+            }
+            lista.addView(tarjeta)
         }
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
-            val densidad = resources.displayMetrics.density
-            val fondo = findViewById<View>(R.id.fondoNavegacion)
-            val fondoParametros = fondo.layoutParams
-            fondoParametros.height = (66 * densidad).toInt() + systemBars.bottom
-            if (fondo.height != fondoParametros.height) {
-                fondo.layoutParams = fondoParametros
-            }
-            val linea = findViewById<View>(R.id.lineaInferior)
-            val lineaParametros = linea.layoutParams as ConstraintLayout.LayoutParams
-            val margenInferior = (64 * densidad).toInt() + systemBars.bottom
-            if (lineaParametros.bottomMargin != margenInferior) {
-                lineaParametros.bottomMargin = margenInferior
-                linea.layoutParams = lineaParametros
-            }
             insets
         }
     }

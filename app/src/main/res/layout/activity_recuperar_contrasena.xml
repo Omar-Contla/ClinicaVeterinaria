@@ -86,7 +86,7 @@
         android:id="@+id/btnRecuperar"
         android:layout_width="0dp"
         android:layout_height="48dp"
-        android:text="@string/ui_btn_recuperar_text"
+        android:text=""
         android:textColor="#FFFFFF"
         android:textSize="13sp"
         android:fontFamily="sans-serif-medium"
