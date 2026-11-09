@@ -18,13 +18,7 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_nuevo_diagnostico)
 
-        val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
-        volverInicio.setOnClickListener {
-            val activityInicio = Intent(this, MenuPrincipal::class.java)
-            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            startActivity(activityInicio)
-            finish()
-        }
+
 
 
         val clientes = findViewById<ImageView>(R.id.btnClientes)
