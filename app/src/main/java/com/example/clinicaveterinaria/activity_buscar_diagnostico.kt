@@ -21,6 +21,7 @@ class activity_buscar_diagnostico : AppCompatActivity() {
         val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
         volverInicio.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
+            activityInicio.putExtra("target_tab", R.id.nav_home)
             activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(activityInicio)
             finish()
@@ -33,6 +34,7 @@ class activity_buscar_diagnostico : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_home -> {
                     val intent = Intent(this, MenuPrincipal::class.java)
+                    intent.putExtra("target_tab", R.id.nav_home)
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     startActivity(intent)
                     finish()
@@ -71,7 +73,10 @@ class activity_buscar_diagnostico : AppCompatActivity() {
 
         logo.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
+            activityInicio.putExtra("target_tab", R.id.nav_home)
+            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(activityInicio)
+            finish()
         }
 
         menuNuevoCliente.setOnClickListener {

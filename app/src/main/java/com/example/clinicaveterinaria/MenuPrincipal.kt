@@ -19,11 +19,6 @@ class MenuPrincipal : AppCompatActivity() {
 
         bottomNavigationView = findViewById(R.id.bottom_navigation)
 
-        if (savedInstanceState == null) {
-            loadFragment(HomeFragment())
-            bottomNavigationView.selectedItemId = R.id.nav_home
-        }
-
         bottomNavigationView.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
@@ -31,19 +26,19 @@ class MenuPrincipal : AppCompatActivity() {
                     true
                 }
                 R.id.nav_clientes -> {
-                    startActivity(Intent(this, activity_clientes::class.java))
+                    loadFragment(ClientesFragment())
                     true
                 }
                 R.id.nav_mascotas -> {
-                    startActivity(Intent(this, activity_mascotas::class.java))
+                    loadFragment(MascotasFragment())
                     true
                 }
                 R.id.nav_diagnosticos -> {
-                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
+                    loadFragment(DiagnosticoFragment())
                     true
                 }
                 R.id.nav_ajustes -> {
-                    startActivity(Intent(this, activity_ajustes::class.java))
+                    loadFragment(AjustesFragment())
                     true
                 }
                 else -> false
@@ -55,13 +50,25 @@ class MenuPrincipal : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
         }
+
+        handleIntent(intent)
     }
 
-    override fun onResume() {
-        super.onResume()
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIntent(intent)
+    }
+
+    fun selectTab(itemId: Int) {
         if (::bottomNavigationView.isInitialized) {
-            bottomNavigationView.menu.findItem(R.id.nav_home)?.isChecked = true
+            bottomNavigationView.selectedItemId = itemId
         }
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        val targetTab = intent?.getIntExtra("target_tab", R.id.nav_home) ?: R.id.nav_home
+        selectTab(targetTab)
     }
 
     private fun loadFragment(fragment: Fragment) {
