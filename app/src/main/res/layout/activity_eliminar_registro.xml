@@ -8,14 +8,6 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_pantalla"
     tools:context=".activity_eliminar_registro">
-    <View
-        android:id="@+id/fondoNavegacion"
-        android:layout_width="0dp"
-        android:layout_height="66dp"
-        android:background="@drawable/bg_navegacion"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 
     <ImageView
         android:layout_width="300dp"
@@ -73,123 +65,17 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <View
-        android:id="@+id/lineaInferior"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
         android:layout_width="0dp"
-        android:layout_height="2dp"
-        android:background="#CBE6DB"
-        android:layout_marginBottom="64dp"
+        android:layout_height="wrap_content"
+        android:background="#DDF2EC"
+        app:menu="@menu/bottom_nav_menu"
+        app:itemIconTint="@color/bottom_nav_item_color"
+        app:itemTextColor="@color/bottom_nav_item_color"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
-    <ImageView
-        android:id="@+id/btnClientes"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_clientes"
-        app:tint="#52766D"
-        android:padding="8dp"
-        android:contentDescription="@string/ui_btn_clientes_contentdescription"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.105" />
-
-    <TextView
-        android:id="@+id/lblClientesNav"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/ui_btn_clientes_contentdescription"
-        android:textColor="#315851"
-        android:textSize="11sp"
-        android:fontFamily="sans-serif-medium"
-        app:layout_constraintTop_toBottomOf="@id/btnClientes"
-        app:layout_constraintStart_toStartOf="@id/btnClientes"
-        app:layout_constraintEnd_toEndOf="@id/btnClientes" />
-
-    <ImageView
-        android:id="@+id/btnMascotas"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_mascotas"
-        app:tint="#52766D"
-        android:padding="8dp"
-        android:contentDescription="@string/ui_btn_mascotas_contentdescription"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.365" />
-
-    <TextView
-        android:id="@+id/lblMascotasNav"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/ui_btn_mascotas_contentdescription"
-        android:textColor="#315851"
-        android:textSize="11sp"
-        android:fontFamily="sans-serif-medium"
-        app:layout_constraintTop_toBottomOf="@id/btnMascotas"
-        app:layout_constraintStart_toStartOf="@id/btnMascotas"
-        app:layout_constraintEnd_toEndOf="@id/btnMascotas" />
-
-    <ImageView
-        android:id="@+id/btnDiagnosticos"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_diagnosticos"
-        app:tint="#52766D"
-        android:padding="8dp"
-        android:contentDescription="@string/ui_btn_diagnosticos_contentdescription"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.635" />
-
-    <TextView
-        android:id="@+id/lblDiagnosticosNav"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/ui_btn_diagnosticos_contentdescription"
-        android:textColor="#315851"
-        android:textSize="11sp"
-        android:fontFamily="sans-serif-medium"
-        app:layout_constraintTop_toBottomOf="@id/btnDiagnosticos"
-        app:layout_constraintStart_toStartOf="@id/btnDiagnosticos"
-        app:layout_constraintEnd_toEndOf="@id/btnDiagnosticos" />
-
-    <ImageView
-        android:id="@+id/btnAjustes"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:src="@drawable/ic_ajustes"
-        app:tint="#52766D"
-        android:padding="8dp"
-        android:contentDescription="@string/ui_btn_ajustes_contentdescription"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toBottomOf="@id/lineaInferior"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.895" />
-
-    <TextView
-        android:id="@+id/lblAjustesNav"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/ui_btn_ajustes_contentdescription"
-        android:textColor="#315851"
-        android:textSize="11sp"
-        android:fontFamily="sans-serif-medium"
-        app:layout_constraintTop_toBottomOf="@id/btnAjustes"
-        app:layout_constraintStart_toStartOf="@id/btnAjustes"
-        app:layout_constraintEnd_toEndOf="@id/btnAjustes" />
 
     <TextView
         android:id="@+id/tituloConfirmacion"
@@ -199,7 +85,7 @@
         android:textColor="#163F3B"
         android:textSize="34sp"
         android:fontFamily="sans-serif-medium"
-        android:layout_marginTop="115dp"
+        android:layout_marginTop="32dp"
         app:layout_constraintTop_toBottomOf="@id/btnMenu"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -216,36 +102,12 @@
         android:gravity="center"
         android:padding="24dp"
         android:background="@drawable/bg_panel"
-        android:layout_marginTop="68dp"
+        android:layout_marginTop="24dp"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
         app:layout_constraintTop_toBottomOf="@id/tituloConfirmacion"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnConfirmar"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:text="@string/ui_btn_confirmar_text_2"
-        android:textColor="#165C50"
-        android:textSize="13sp"
-        android:fontFamily="sans-serif-medium"
-        android:textAllCaps="false"
-        android:background="@drawable/bg_boton_secundario"
-        android:backgroundTint="@null"
-        android:padding="0dp"
-        android:minHeight="0dp"
-        android:minWidth="0dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginTop="38dp"
-        app:layout_constraintTop_toBottomOf="@id/mensajeConfirmacion"
-        android:textStyle="bold"
-        android:elevation="2dp"
-        android:stateListAnimator="@null" />
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnCancelar"
@@ -265,8 +127,32 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
-        android:layout_marginTop="22dp"
-        app:layout_constraintTop_toBottomOf="@id/btnConfirmar"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+        android:textStyle="bold"
+        android:elevation="2dp"
+        android:stateListAnimator="@null" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnConfirmar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:text="@string/ui_btn_confirmar_text_2"
+        android:textColor="#165C50"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif-medium"
+        android:textAllCaps="false"
+        android:background="@drawable/bg_boton_secundario"
+        android:backgroundTint="@null"
+        android:padding="0dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@id/btnCancelar"
         android:textStyle="bold"
         android:elevation="2dp"
         android:stateListAnimator="@null" />

@@ -20,13 +20,42 @@ class activity_editar_cliente : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_editar_cliente)
 
+        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+        bottomNav?.selectedItemId = R.id.nav_clientes
+        bottomNav?.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    val intent = Intent(this, MenuPrincipal::class.java)
+                    intent.putExtra("target_tab", R.id.nav_home)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    startActivity(intent)
+                    finish()
+                    true
+                }
+                R.id.nav_clientes -> {
+                    startActivity(Intent(this, activity_clientes::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_mascotas -> {
+                    startActivity(Intent(this, activity_mascotas::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_diagnosticos -> {
+                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_ajustes -> {
+                    startActivity(Intent(this, activity_ajustes::class.java))
+                    finish()
+                    true
+                }
+                else -> false
+            }
+        }
 
-
-
-        val clientes = findViewById<ImageView>(R.id.btnClientes)
-        val mascotas = findViewById<ImageView>(R.id.btnMascotas)
-        val diagnosticos = findViewById<ImageView>(R.id.btnDiagnosticos)
-        val ajustes = findViewById<ImageView>(R.id.btnAjustes)
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevaMascota = findViewById<TextView>(R.id.menuNuevaMascota)
         val menuOpciones = findViewById<ConstraintLayout>(R.id.menuOpciones)
@@ -39,13 +68,9 @@ class activity_editar_cliente : AppCompatActivity() {
         val cancelar = findViewById<Button>(R.id.btnCancelarEdicion)
         val txtNombreCliente = findViewById<TextView>(R.id.txtNombreCliente)
         val txtApellidosCliente = findViewById<TextView>(R.id.txtApellidosCliente)
-
         val txtIdCliente = findViewById<TextView>(R.id.txtIdCliente)
-
         val txtDireccionCliente = findViewById<TextView>(R.id.txtDireccionCliente)
-
         val txtTelefonoCliente = findViewById<TextView>(R.id.txtTelefonoCliente)
-
         val txtCorreoCliente = findViewById<TextView>(R.id.txtCorreoCliente)
 
         val idCliente = intent.getStringExtra("txtIdCliente")?.toLongOrNull()
@@ -69,29 +94,12 @@ class activity_editar_cliente : AppCompatActivity() {
             finish()
         }
 
-        clientes.setOnClickListener {
-            val activityClientes = Intent(this, activity_clientes::class.java)
-            startActivity(activityClientes)
-        }
-
-        mascotas.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
-            startActivity(activityMascotas)
-        }
-
-        diagnosticos.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_buscar_diagnostico::class.java)
-            startActivity(activityDiagnosticos)
-        }
-
-        ajustes.setOnClickListener {
-            val activityAjustes = Intent(this, activity_ajustes::class.java)
-            startActivity(activityAjustes)
-        }
-
         logo.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
+            activityInicio.putExtra("target_tab", R.id.nav_home)
+            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(activityInicio)
+            finish()
         }
 
         menuNuevaMascota.setOnClickListener {
@@ -156,22 +164,7 @@ class activity_editar_cliente : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
-            val densidad = resources.displayMetrics.density
-            val fondo = findViewById<View>(R.id.fondoNavegacion)
-            val fondoParametros = fondo.layoutParams
-            fondoParametros.height = (66 * densidad).toInt() + systemBars.bottom
-            if (fondo.height != fondoParametros.height) {
-                fondo.layoutParams = fondoParametros
-            }
-            val linea = findViewById<View>(R.id.lineaInferior)
-            val lineaParametros = linea.layoutParams as ConstraintLayout.LayoutParams
-            val margenInferior = (64 * densidad).toInt() + systemBars.bottom
-            if (lineaParametros.bottomMargin != margenInferior) {
-                lineaParametros.bottomMargin = margenInferior
-                linea.layoutParams = lineaParametros
-            }
             insets
         }
     }
 }
-
