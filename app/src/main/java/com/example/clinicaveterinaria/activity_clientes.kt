@@ -152,7 +152,13 @@ class activity_clientes : AppCompatActivity() {
                     val telefono = cursor.getString(cursor.getColumnIndexOrThrow("telefono"))
                     val correo = cursor.getString(cursor.getColumnIndexOrThrow("correo"))
                     val tarjeta = layoutInflater.inflate(R.layout.item_cliente, lista, false)
-                    tarjeta.findViewById<TextView>(R.id.textoRegistro1).text = getString(
+                    tarjeta.findViewById<TextView>(R.id.txtIdCliente)?.text = "ID: $id"
+                    val nombreCompleto = if (apellidos.isNotBlank()) "$nombre $apellidos" else nombre
+                    tarjeta.findViewById<TextView>(R.id.txtNombreCliente)?.text = "Nombre: $nombreCompleto"
+                    tarjeta.findViewById<TextView>(R.id.txtDireccion)?.text = "Dirección: $direccion"
+                    tarjeta.findViewById<TextView>(R.id.txtTelefono)?.text = "Teléfono: $telefono"
+                    tarjeta.findViewById<TextView>(R.id.txtCorreo)?.text = "Correo: $correo"
+                    tarjeta.findViewById<TextView>(R.id.textoRegistro1)?.text = getString(
                         R.string.cliente_datos, id, nombre, apellidos,
                         direccion, telefono, correo)
                     tarjeta.findViewById<android.widget.Button>(R.id.btnEditar1).setOnClickListener {

@@ -134,6 +134,10 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         return android.database.DatabaseUtils.queryNumEntries(readableDatabase, "clientes")
     }
 
+    fun obtenerClientes(): Cursor {
+        return consultarClientes("")
+    }
+
     fun consultarClientes(busqueda: String = ""): Cursor {
         val texto = busqueda.trim()
         val sql = """

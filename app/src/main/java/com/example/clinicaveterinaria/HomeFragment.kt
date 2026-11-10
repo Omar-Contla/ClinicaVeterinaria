@@ -18,11 +18,13 @@ class HomeFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_home, container, false)
 
         view.findViewById<View>(R.id.btnAbrirClientes)?.setOnClickListener {
-            startActivity(Intent(requireContext(), activity_clientes::class.java))
+            (activity as? MenuPrincipal)?.selectTab(R.id.nav_clientes)
+                ?: startActivity(Intent(requireContext(), activity_clientes::class.java))
         }
 
         view.findViewById<View>(R.id.btnAbrirMascotas)?.setOnClickListener {
-            startActivity(Intent(requireContext(), activity_mascotas::class.java))
+            (activity as? MenuPrincipal)?.selectTab(R.id.nav_mascotas)
+                ?: startActivity(Intent(requireContext(), activity_mascotas::class.java))
         }
 
         view.findViewById<View>(R.id.btnAbrirDiagnosticos)?.setOnClickListener {
