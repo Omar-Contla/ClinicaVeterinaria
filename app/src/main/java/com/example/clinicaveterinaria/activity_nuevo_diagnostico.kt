@@ -40,11 +40,7 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
                     finish()
                     true
                 }
-                R.id.nav_diagnosticos -> {
-                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
-                    finish()
-                    true
-                }
+                R.id.nav_diagnosticos -> true
                 R.id.nav_ajustes -> {
                     startActivity(Intent(this, activity_ajustes::class.java))
                     finish()

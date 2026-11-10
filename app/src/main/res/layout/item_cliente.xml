@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/tarjetaCliente"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -17,7 +18,8 @@
         android:textColor="#315851"
         android:textSize="13sp"
         android:fontFamily="sans-serif"
-        android:lineSpacingExtra="6dp"/>
+        android:lineSpacingExtra="6dp"
+        tools:text="Carlos Mendoza&#10;Teléfono: 764-102-3456&#10;Dirección: Av. Reforma #45&#10;Correo: carlos@example.com"/>
 
     <LinearLayout
         android:layout_width="match_parent"

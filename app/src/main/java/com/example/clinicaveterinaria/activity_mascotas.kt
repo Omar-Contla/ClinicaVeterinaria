@@ -59,6 +59,11 @@ class activity_mascotas : AppCompatActivity() {
                 else -> false
             }
         }
+
+        findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabAgregarMascota)?.setOnClickListener {
+            val activityNuevaMascota = Intent(this, activity_nueva_mascota::class.java)
+            startActivity(activityNuevaMascota)
+        }
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)
         val menuOpciones = findViewById<ConstraintLayout>(R.id.menuOpciones)
@@ -106,15 +111,19 @@ class activity_mascotas : AppCompatActivity() {
         val lista = findViewById<android.widget.LinearLayout>(R.id.listaMascotas)
         lista.removeAllViews()
         val mascotasData = listOf(
-            Triple("Manchas", "Especie: canino\nRaza: labrador\nFecha de nacimiento: 23/12/24\nColor: Blanco con manchas negras\nChip: 2", true),
-            Triple("Luna", "Especie: felino\nRaza: siames\nFecha de nacimiento: 10/05/23\nColor: Gris\nChip: 3", true),
-            Triple("Rocky", "Especie: canino\nRaza: pastor aleman\nFecha de nacimiento: 15/01/22\nColor: Negro y cafe\nChip: 4", true),
-            Triple("Milo", "Especie: canino\nRaza: poodle\nFecha de nacimiento: 05/08/25\nColor: Blanco\nChip: 5", true)
+            listOf("Manchas", "canino", "labrador", "23/12/24", "Blanco con manchas negras", "2"),
+            listOf("Luna", "felino", "siames", "10/05/23", "Gris", "3"),
+            listOf("Rocky", "canino", "pastor aleman", "15/01/22", "Negro y cafe", "4"),
+            listOf("Milo", "canino", "poodle", "05/08/25", "Blanco", "5")
         )
-        for ((nombre, detalles, _) in mascotasData) {
+        for (m in mascotasData) {
             val tarjeta = layoutInflater.inflate(R.layout.item_mascota, lista, false)
-            tarjeta.findViewById<TextView>(R.id.txtNombreMascota)?.text = nombre
-            tarjeta.findViewById<TextView>(R.id.txtEspecie)?.text = detalles
+            tarjeta.findViewById<TextView>(R.id.txtNombreMascota)?.text = m[0]
+            tarjeta.findViewById<TextView>(R.id.txtEspecie)?.text = "Especie: ${m[1]}"
+            tarjeta.findViewById<TextView>(R.id.txtRaza)?.text = "Raza: ${m[2]}"
+            tarjeta.findViewById<TextView>(R.id.txtFechaNacimiento)?.text = "Fecha de nacimiento: ${m[3]}"
+            tarjeta.findViewById<TextView>(R.id.txtColor)?.text = "Color: ${m[4]}"
+            tarjeta.findViewById<TextView>(R.id.txtChip)?.text = "Chip: ${m[5]}"
             tarjeta.findViewById<android.widget.Button>(R.id.btnEditar)?.setOnClickListener {
                 startActivity(Intent(this, activity_editar_mascota::class.java))
             }

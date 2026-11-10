@@ -26,20 +26,20 @@ class MenuPrincipal : AppCompatActivity() {
                     true
                 }
                 R.id.nav_clientes -> {
-                    loadFragment(ClientesFragment())
-                    true
+                    startActivity(Intent(this, activity_clientes::class.java))
+                    false
                 }
                 R.id.nav_mascotas -> {
-                    loadFragment(MascotasFragment())
-                    true
+                    startActivity(Intent(this, activity_mascotas::class.java))
+                    false
                 }
                 R.id.nav_diagnosticos -> {
-                    loadFragment(DiagnosticoFragment())
-                    true
+                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
+                    false
                 }
                 R.id.nav_ajustes -> {
-                    loadFragment(AjustesFragment())
-                    true
+                    startActivity(Intent(this, activity_ajustes::class.java))
+                    false
                 }
                 else -> false
             }
@@ -52,6 +52,13 @@ class MenuPrincipal : AppCompatActivity() {
         }
 
         handleIntent(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::bottomNavigationView.isInitialized) {
+            bottomNavigationView.selectedItemId = R.id.nav_home
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

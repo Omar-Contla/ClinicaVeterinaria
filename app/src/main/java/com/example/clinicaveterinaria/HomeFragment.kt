@@ -18,18 +18,15 @@ class HomeFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_home, container, false)
 
         view.findViewById<TextView>(R.id.btnAbrirClientes)?.setOnClickListener {
-            (activity as? MenuPrincipal)?.selectTab(R.id.nav_clientes)
-                ?: startActivity(Intent(requireContext(), activity_clientes::class.java))
+            startActivity(Intent(requireContext(), activity_clientes::class.java))
         }
 
         view.findViewById<TextView>(R.id.btnAbrirMascotas)?.setOnClickListener {
-            (activity as? MenuPrincipal)?.selectTab(R.id.nav_mascotas)
-                ?: startActivity(Intent(requireContext(), activity_mascotas::class.java))
+            startActivity(Intent(requireContext(), activity_mascotas::class.java))
         }
 
         view.findViewById<TextView>(R.id.btnAbrirDiagnosticos)?.setOnClickListener {
-            (activity as? MenuPrincipal)?.selectTab(R.id.nav_diagnosticos)
-                ?: startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))
+            startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))
         }
 
         val resumen = view.findViewById<TextView>(R.id.lblResumenClientes)

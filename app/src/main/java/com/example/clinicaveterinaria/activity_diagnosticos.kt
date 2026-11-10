@@ -49,11 +49,7 @@ class activity_diagnosticos : AppCompatActivity() {
                     finish()
                     true
                 }
-                R.id.nav_diagnosticos -> {
-                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
-                    finish()
-                    true
-                }
+                R.id.nav_diagnosticos -> true
                 R.id.nav_ajustes -> {
                     startActivity(Intent(this, activity_ajustes::class.java))
                     finish()
@@ -61,6 +57,11 @@ class activity_diagnosticos : AppCompatActivity() {
                 }
                 else -> false
             }
+        }
+
+        findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabAgregarDiagnostico)?.setOnClickListener {
+            val activityNuevoDiagnostico = Intent(this, activity_nuevo_diagnostico::class.java)
+            startActivity(activityNuevoDiagnostico)
         }
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)

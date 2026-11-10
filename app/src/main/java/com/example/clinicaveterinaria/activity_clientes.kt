@@ -56,6 +56,11 @@ class activity_clientes : AppCompatActivity() {
             }
         }
 
+        findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabAgregarCliente)?.setOnClickListener {
+            val activityNuevoCliente = Intent(this, activity_nuevo_cliente::class.java)
+            startActivity(activityNuevoCliente)
+        }
+
         val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
         volverInicio.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)

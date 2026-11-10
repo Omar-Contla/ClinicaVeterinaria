@@ -16,13 +16,14 @@
 
         <ImageView
             android:id="@+id/imgIlustracionHome"
-            android:layout_width="240dp"
-            android:layout_height="240dp"
-            android:src="@drawable/ilustracion_inicio"
-            android:alpha="0.12"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:src="@drawable/logoveterinaria"
+            android:alpha="0.10"
             android:scaleType="fitCenter"
             android:importantForAccessibility="no"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 

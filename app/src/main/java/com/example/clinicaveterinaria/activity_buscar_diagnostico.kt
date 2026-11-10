@@ -60,6 +60,11 @@ class activity_buscar_diagnostico : AppCompatActivity() {
             }
         }
 
+        findViewById<com.google.android.material.floatingactionbutton.FloatingActionButton>(R.id.fabAgregarDiagnostico)?.setOnClickListener {
+            val activityNuevoDiagnostico = Intent(this, activity_nuevo_diagnostico::class.java)
+            startActivity(activityNuevoDiagnostico)
+        }
+
 
 
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
