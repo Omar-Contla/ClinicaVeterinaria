@@ -83,64 +83,209 @@
             app:layout_constraintTop_toBottomOf="@id/cardResumen"
             app:layout_constraintStart_toStartOf="parent" />
 
-        <androidx.appcompat.widget.AppCompatButton
+        <LinearLayout
             android:id="@+id/btnAbrirClientes"
             android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:text="Gestión de Clientes"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp"
-            android:fontFamily="sans-serif-medium"
-            android:textAllCaps="false"
-            android:background="@drawable/bg_boton"
-            android:backgroundTint="@null"
-            android:textStyle="bold"
-            android:elevation="2dp"
-            android:stateListAnimator="@null"
-            android:layout_marginTop="12dp"
+            android:layout_height="78dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_btn_home_clientes"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="4dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginTop="14dp"
             app:layout_constraintTop_toBottomOf="@id/lblAccionesRapidas"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent">
 
-        <androidx.appcompat.widget.AppCompatButton
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icono_badge">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_clientes"
+                    app:tint="#FFFFFF"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gestión de Clientes"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ver, registrar y editar propietarios"
+                    android:textColor="#E0F2F1"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_flecha"
+                app:tint="#FFFFFF"
+                android:alpha="0.85"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/btnAbrirMascotas"
             android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:text="Gestión de Mascotas"
-            android:textColor="#165C50"
-            android:textSize="15sp"
-            android:fontFamily="sans-serif-medium"
-            android:textAllCaps="false"
-            android:background="@drawable/bg_boton_secundario"
-            android:backgroundTint="@null"
-            android:textStyle="bold"
-            android:elevation="2dp"
-            android:stateListAnimator="@null"
-            android:layout_marginTop="12dp"
+            android:layout_height="78dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_btn_home_mascotas"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="4dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginTop="14dp"
             app:layout_constraintTop_toBottomOf="@id/btnAbrirClientes"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent">
 
-        <androidx.appcompat.widget.AppCompatButton
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icono_badge">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_mascotas"
+                    app:tint="#FFFFFF"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gestión de Mascotas"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Historial y expedientes de mascotas"
+                    android:textColor="#E0F2F1"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_flecha"
+                app:tint="#FFFFFF"
+                android:alpha="0.85"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/btnAbrirDiagnosticos"
             android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:text="Gestión de Diagnósticos"
-            android:textColor="#165C50"
-            android:textSize="15sp"
-            android:fontFamily="sans-serif-medium"
-            android:textAllCaps="false"
-            android:background="@drawable/bg_boton_secundario"
-            android:backgroundTint="@null"
-            android:textStyle="bold"
-            android:elevation="2dp"
-            android:stateListAnimator="@null"
-            android:layout_marginTop="12dp"
+            android:layout_height="78dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_btn_home_diagnosticos"
+            android:foreground="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="4dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginTop="14dp"
             android:layout_marginBottom="24dp"
             app:layout_constraintTop_toBottomOf="@id/btnAbrirMascotas"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.0">
+
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_icono_badge">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_diagnosticos"
+                    app:tint="#FFFFFF"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="8dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Gestión de Diagnósticos"
+                    android:textColor="#FFFFFF"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Consultas, tratamientos y recetas"
+                    android:textColor="#E0F2F1"
+                    android:textSize="12sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_flecha"
+                app:tint="#FFFFFF"
+                android:alpha="0.85"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

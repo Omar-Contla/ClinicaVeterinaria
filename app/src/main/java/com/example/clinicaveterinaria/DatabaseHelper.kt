@@ -64,7 +64,27 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
     }
 
     fun validarUsuario(usuario: String, contrasena: String): Boolean {
+        asegurarUsuarioPorDefecto()
         return checkUser(usuario, contrasena)
+    }
+
+    private fun asegurarUsuarioPorDefecto() {
+        val db = writableDatabase
+        try {
+            val cursor = db.rawQuery("SELECT count(*) FROM personal", null)
+            if (cursor.moveToFirst() && cursor.getInt(0) == 0) {
+                val sql = """
+                    INSERT INTO personal
+                    (nombre,apellidos,direccion,telefono,correo,usuario,contrasena)
+                    VALUES(?,?,?,?,?,?,?)
+                """.trimIndent()
+                db.execSQL(sql, arrayOf("Admin", "Clinica", "Direccion", "123456789", "admin@clinica.com", "admin", "1234"))
+            }
+            cursor.close()
+        } catch (_: android.database.SQLException) {
+        } finally {
+            db.close()
+        }
     }
 
     private fun crearTablaClientes(db: SQLiteDatabase) {

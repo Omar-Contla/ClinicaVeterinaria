@@ -39,8 +39,8 @@ class activity_login : AppCompatActivity() {
         }
 
         ingresar.setOnClickListener {
-            val usernameText = usuario.text.toString()
-            val passwordText = contrasena.text.toString()
+            val usernameText = usuario.text.toString().trim()
+            val passwordText = contrasena.text.toString().trim()
             if (usernameText.isEmpty() || passwordText.isEmpty()) {
                 Toast.makeText(this, "Por favor, ingrese un nombre de usuario y contraseña", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener

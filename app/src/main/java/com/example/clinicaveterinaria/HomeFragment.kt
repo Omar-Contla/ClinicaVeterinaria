@@ -17,15 +17,15 @@ class HomeFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_home, container, false)
 
-        view.findViewById<TextView>(R.id.btnAbrirClientes)?.setOnClickListener {
+        view.findViewById<View>(R.id.btnAbrirClientes)?.setOnClickListener {
             startActivity(Intent(requireContext(), activity_clientes::class.java))
         }
 
-        view.findViewById<TextView>(R.id.btnAbrirMascotas)?.setOnClickListener {
+        view.findViewById<View>(R.id.btnAbrirMascotas)?.setOnClickListener {
             startActivity(Intent(requireContext(), activity_mascotas::class.java))
         }
 
-        view.findViewById<TextView>(R.id.btnAbrirDiagnosticos)?.setOnClickListener {
+        view.findViewById<View>(R.id.btnAbrirDiagnosticos)?.setOnClickListener {
             startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))
         }
 
