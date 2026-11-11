@@ -48,6 +48,7 @@
     <string name="ui_lbl_olvide_contrasena_text">Olvidé mi contraseña</string>
     <string name="ui_btn_ingresar_text">INGRESAR</string>
     <string name="ui_lbl_crear_cuenta_text">Crear cuenta</string>
+    <string name="ui_lbl_regresar_login_text">¿Ya tienes cuenta? Iniciar sesión</string>
     <string name="ui_texto_registro1_text_4">Mascota: Manchas\nDiagnóstico: Consulta general\nPersonal: Juan Pérez\nEstado: En tratamiento</string>
     <string name="ui_texto_registro2_text">Mascota: Luna\nDiagnóstico: Revisión médica\nPersonal: Juan Pérez\nEstado: Finalizado</string>
     <string name="ui_texto_registro3_text">Mascota: Rocky\nDiagnóstico: Consulta general\nPersonal: Juan Pérez\nEstado: Pendiente</string>

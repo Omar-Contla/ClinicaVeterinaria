@@ -62,7 +62,7 @@
         android:id="@+id/lblRegresarLogin"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:text="Â¿Ya tienes cuenta? Iniciar sesiÃ³n"
+        android:text="@string/ui_lbl_regresar_login_text"
         android:textColor="#00776C"
         android:textSize="13sp"
         android:fontFamily="sans-serif"
