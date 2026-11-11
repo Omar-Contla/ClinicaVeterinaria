@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -9,42 +10,119 @@
     android:elevation="2dp"
     android:padding="12dp">
 
-    <TextView
-        android:id="@+id/txtTituloDiagnostico"
+        <TextView
+            android:id="@+id/txtIdDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="ID diagnóstico: 1" />
+        <TextView
+            android:id="@+id/txtTituloDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#163F3B"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif"
+            android:textStyle="bold"
+            tools:text="Tipo: Revisión" />
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="18sp"
-        android:textColor="#163F3B"
-        android:textStyle="bold"
-        android:text="Diagnóstico #1"/>
-    <TextView
-        android:id="@+id/txtPaciente"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingEnd="4dp"
+            android:orientation="vertical">
+        <TextView
+            android:id="@+id/txtPaciente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="ID mascota: 1" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingEnd="4dp"
+            android:orientation="vertical">
+        <TextView
+            android:id="@+id/txtFechaDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="Fecha: 11/11/2026" />
+        </LinearLayout>
+    </LinearLayout>
+        <TextView
+            android:id="@+id/txtSintomas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="Síntomas: Control general" />
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="#315851"
-        android:text="Paciente: Manchas"/>
-    <TextView
-        android:id="@+id/txtSintomas"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="#315851"
-        android:text="Síntomas: Fiebre y decaimiento"/>
-    <TextView
-        android:id="@+id/txtTratamiento"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="#315851"
-        android:text="Tratamiento: Antibiótico por 5 días"/>
-    <TextView
-        android:id="@+id/txtFechaDiagnostico"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="#315851"
-        android:text="Fecha: 25/10/2026"/>
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingEnd="4dp"
+            android:orientation="vertical">
+        <TextView
+            android:id="@+id/txtTratamiento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="Diagnóstico: Consulta&#10;Personal: 1&#10;Hora: 10:30&#10;Estado: Pendiente" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingEnd="4dp"
+            android:orientation="vertical">
+        <TextView
+            android:id="@+id/txtTemperaturaDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="Temperatura: 38.5" />
+        <TextView
+            android:id="@+id/txtPesoDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="Peso: 12 kg" />
+        <TextView
+            android:id="@+id/txtGravedadDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#315851"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            tools:text="Gravedad: Leve" />
+        </LinearLayout>
+    </LinearLayout>
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -8,7 +8,8 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.LinearLayout
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.LinearLayoutManager
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.widget.doAfterTextChanged
@@ -17,16 +18,12 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class MascotasFragment : Fragment() {
 
-    private lateinit var lista: LinearLayout
+    private lateinit var rvMascotas: RecyclerView
+    private lateinit var mascotaAdapter: MascotasAdapter
     private lateinit var buscar: EditText
     private lateinit var menuOpciones: ConstraintLayout
 
-    private val mascotasData = listOf(
-        listOf("Manchas", "canino", "labrador", "23/12/24", "Blanco con manchas negras", "2"),
-        listOf("Luna", "felino", "siames", "10/05/23", "Gris", "3"),
-        listOf("Rocky", "canino", "pastor aleman", "15/01/22", "Negro y cafe", "4"),
-        listOf("Milo", "canino", "poodle", "05/08/25", "Blanco", "5")
-    )
+    private var mascotasData: List<Mascota> = emptyList()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -35,7 +32,19 @@ class MascotasFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_mascotas, container, false)
 
-        lista = view.findViewById(R.id.listaMascotas)
+        rvMascotas = view.findViewById(R.id.rvMascotas)
+        rvMascotas.layoutManager = LinearLayoutManager(requireContext())
+        mascotaAdapter = MascotasAdapter(mascotasData,
+            onEditarClick = {
+                startActivity(Intent(requireContext(), activity_editar_mascota::class.java))
+            },
+            onEliminarClick = {
+                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))
+            },
+            onItemClick = {
+                startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))
+            })
+        rvMascotas.adapter = mascotaAdapter
         buscar = view.findViewById(R.id.txtBuscar)
         menuOpciones = view.findViewById(R.id.menuOpciones)
 
@@ -72,7 +81,7 @@ class MascotasFragment : Fragment() {
 
         view.findViewById<TextView>(R.id.menuAjustes)?.setOnClickListener {
             menuOpciones.visibility = View.GONE
-            startActivity(Intent(requireContext(), activity_ajustes::class.java))
+            startActivity(Intent(requireContext(), MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         }
 
         buscar.doAfterTextChanged { cargarMascotas() }
@@ -81,54 +90,35 @@ class MascotasFragment : Fragment() {
         return view
     }
 
-    override fun onResume() {
-        super.onResume()
-        cargarMascotas()
+    private fun cargarMascotas() {
+        val texto = buscar.text.toString().trim()
+        val filtradas = mascotasData.filter {
+            texto.isEmpty() || it.id_mascota.toString() == texto ||
+                it.nombre.contains(texto, true) || it.especie.contains(texto, true) ||
+                it.raza.contains(texto, true) || it.color.contains(texto, true)
+        }
+        mascotaAdapter.actualizarLista(filtradas)
+        view?.findViewById<TextView>(R.id.lblMascotasVacias)?.apply {
+            visibility = if (filtradas.isEmpty()) View.VISIBLE else View.GONE
+            setText(if (mascotasData.isEmpty()) R.string.mascotas_sin_registros else R.string.mascotas_sin_coincidencias)
+        }
     }
 
-    private fun cargarMascotas() {
-        if (!::lista.isInitialized || !isAdded) return
-        val query = buscar.text.toString().trim().lowercase()
-        lista.removeAllViews()
-
-        val filtradas = if (query.isEmpty()) {
-            mascotasData
-        } else {
-            mascotasData.filter { m ->
-                m[0].lowercase().contains(query) ||
-                m[1].lowercase().contains(query) ||
-                m[2].lowercase().contains(query) ||
-                m[4].lowercase().contains(query)
-            }
+    override fun onResume() {
+        super.onResume()
+        val db = DatabaseHelper(requireContext())
+        try {
+            mascotasData = db.obtenerMascotas()
+            cargarMascotas()
+        } catch (e: android.database.SQLException) {
+            android.widget.Toast.makeText(requireContext(), R.string.registro_error_cargar, android.widget.Toast.LENGTH_LONG).show()
+        } finally {
+            db.close()
         }
+    }
 
-        if (filtradas.isEmpty()) {
-            val mensaje = TextView(requireContext())
-            mensaje.text = "No se encontraron mascotas"
-            mensaje.setTextColor(android.graphics.Color.parseColor("#315851"))
-            mensaje.setPadding(12, 24, 12, 24)
-            lista.addView(mensaje)
-            return
-        }
-
-        for (m in filtradas) {
-            val tarjeta = layoutInflater.inflate(R.layout.item_mascota, lista, false)
-            tarjeta.findViewById<TextView>(R.id.txtNombreMascota)?.text = m[0]
-            tarjeta.findViewById<TextView>(R.id.txtEspecie)?.text = "Especie: ${m[1]}"
-            tarjeta.findViewById<TextView>(R.id.txtRaza)?.text = "Raza: ${m[2]}"
-            tarjeta.findViewById<TextView>(R.id.txtFechaNacimiento)?.text = "Fecha de nacimiento: ${m[3]}"
-            tarjeta.findViewById<TextView>(R.id.txtColor)?.text = "Color: ${m[4]}"
-            tarjeta.findViewById<TextView>(R.id.txtChip)?.text = "Chip: ${m[5]}"
-            tarjeta.findViewById<Button>(R.id.btnEditar)?.setOnClickListener {
-                startActivity(Intent(requireContext(), activity_editar_mascota::class.java))
-            }
-            tarjeta.findViewById<Button>(R.id.btnEliminar)?.setOnClickListener {
-                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))
-            }
-            tarjeta.setOnClickListener {
-                startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))
-            }
-            lista.addView(tarjeta)
-        }
+    override fun onDestroyView() {
+        rvMascotas.adapter = null
+        super.onDestroyView()
     }
 }

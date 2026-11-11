@@ -3,6 +3,8 @@ package com.example.clinicaveterinaria
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
+import android.widget.Toast
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
@@ -31,18 +33,18 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
                     true
                 }
                 R.id.nav_clientes -> {
-                    startActivity(Intent(this, activity_clientes::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_clientes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
                 R.id.nav_mascotas -> {
-                    startActivity(Intent(this, activity_mascotas::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_mascotas).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
                 R.id.nav_diagnosticos -> true
                 R.id.nav_ajustes -> {
-                    startActivity(Intent(this, activity_ajustes::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
@@ -81,14 +83,60 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
 
         menuAjustes.setOnClickListener {
             menuOpciones.visibility = View.GONE
-            val activityAjustes = Intent(this, activity_ajustes::class.java)
+            val activityAjustes = Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(activityAjustes)
         }
 
         guardar.setOnClickListener {
-            val activityDiagnosticos = Intent(this, activity_diagnosticos::class.java)
-            startActivity(activityDiagnosticos)
-            finish()
+            val id_mascota = findViewById<EditText>(R.id.txtMascotaDiagnostico)
+            val id_personal = findViewById<EditText>(R.id.txtPersonalDiagnostico)
+            val tipo = findViewById<EditText>(R.id.txtTipoDiagnostico)
+            val sintomas = findViewById<EditText>(R.id.txtSintomas)
+            val temperatura = findViewById<EditText>(R.id.txtTemperatura)
+            val peso = findViewById<EditText>(R.id.txtPeso)
+            val diagnostico = findViewById<EditText>(R.id.txtDiagnostico)
+            val gravedad = findViewById<EditText>(R.id.txtGravedad)
+            val fecha = findViewById<EditText>(R.id.txtFecha)
+            val hora = findViewById<EditText>(R.id.txtHora)
+            val estado = findViewById<EditText>(R.id.txtEstadoTratamiento)
+            val campos = listOf(id_mascota, id_personal, tipo, sintomas, temperatura, peso, diagnostico, gravedad, fecha, hora, estado)
+            campos.forEach { it.error = null }
+            val vacio = campos.firstOrNull { it.text.toString().isBlank() }
+            if (vacio != null) {
+                vacio.error = getString(R.string.cliente_campo_requerido)
+                vacio.requestFocus()
+                return@setOnClickListener
+            }
+            val numero_id_mascota = id_mascota.text.toString().trim().toIntOrNull()
+            if (numero_id_mascota == null || numero_id_mascota <= 0) {
+                id_mascota.error = getString(R.string.registro_id_valido)
+                id_mascota.requestFocus()
+                return@setOnClickListener
+            }
+            val numero_id_personal = id_personal.text.toString().trim().toIntOrNull()
+            if (numero_id_personal == null || numero_id_personal <= 0) {
+                id_personal.error = getString(R.string.registro_id_valido)
+                id_personal.requestFocus()
+                return@setOnClickListener
+            }
+            guardar.isEnabled = false
+            val db = DatabaseHelper(this)
+            val resultado = try {
+                db.registrarDiagnostico(numero_id_mascota, numero_id_personal, tipo.text.toString().trim(), sintomas.text.toString().trim(), temperatura.text.toString().trim(), peso.text.toString().trim(), diagnostico.text.toString().trim(), gravedad.text.toString().trim(), fecha.text.toString().trim(), hora.text.toString().trim(), estado.text.toString().trim())
+            } finally {
+                db.close()
+            }
+            if (resultado > 0) {
+                Toast.makeText(this, R.string.registro_guardado, Toast.LENGTH_SHORT).show()
+                val menu = Intent(this, MenuPrincipal::class.java)
+                menu.putExtra("target_tab", R.id.nav_diagnosticos)
+                menu.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                startActivity(menu)
+                finish()
+            } else {
+                guardar.isEnabled = true
+                Toast.makeText(this, R.string.registro_error_diagnostico, Toast.LENGTH_LONG).show()
+            }
         }
 
         abrirMenu.setOnClickListener {

@@ -15,6 +15,10 @@ class MascotasAdapter(
 ) : RecyclerView.Adapter<MascotasAdapter.MascotaViewHolder>() {
 
     class MascotaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val txtIdMascota: TextView = view.findViewById(R.id.txtIdMascota)
+        val txtClienteMascota: TextView = view.findViewById(R.id.txtClienteMascota)
+        val txtSexoMascota: TextView = view.findViewById(R.id.txtSexoMascota)
+        val txtEsterilizadoMascota: TextView = view.findViewById(R.id.txtEsterilizadoMascota)
         val txtNombreMascota: TextView? = view.findViewById(R.id.txtNombreMascota)
         val txtEspecie: TextView? = view.findViewById(R.id.txtEspecie)
         val txtRaza: TextView? = view.findViewById(R.id.txtRaza)
@@ -33,6 +37,10 @@ class MascotasAdapter(
     override fun onBindViewHolder(holder: MascotaViewHolder, position: Int) {
         val mascota = listaMascotas[position]
 
+        holder.txtIdMascota.text = "ID mascota: ${mascota.id_mascota}"
+        holder.txtClienteMascota.text = "ID cliente: ${mascota.id_cliente}"
+        holder.txtSexoMascota.text = "Sexo: ${mascota.sexo}"
+        holder.txtEsterilizadoMascota.text = "Esterilizado: ${mascota.esterilizado}"
         holder.txtNombreMascota?.text = mascota.nombre
         holder.txtEspecie?.text = "Especie: ${mascota.especie}"
         holder.txtRaza?.text = "Raza: ${mascota.raza}"

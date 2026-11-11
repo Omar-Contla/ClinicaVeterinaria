@@ -6,7 +6,7 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", null, 2){
+class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", null, 3){
     override fun onCreate(db: SQLiteDatabase){
         val sql="""
             CREATE TABLE personal (
@@ -22,10 +22,14 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         """.trimMargin()
         db.execSQL(sql)
         crearTablaClientes(db)
+        crearTablasClinicas(db)
     }
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int){
         if (oldVersion < 2) {
             crearTablaClientes(db)
+        }
+        if (oldVersion < 3) {
+            crearTablasClinicas(db)
         }
     }
     //FUNCION PARA REGISTRAR EN TABLA PERSONAL
@@ -149,5 +153,127 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         """.trimIndent()
         return readableDatabase.rawQuery(sql, arrayOf(texto, texto, texto, texto, texto))
     }
-}
 
+    private fun crearTablasClinicas(db: SQLiteDatabase) {
+        db.execSQL("""
+            CREATE TABLE IF NOT EXISTS mascotas (
+                id_mascota INTEGER PRIMARY KEY AUTOINCREMENT,
+                id_cliente INTEGER NOT NULL,
+                nombre TEXT NOT NULL,
+                especie TEXT NOT NULL,
+                raza TEXT NOT NULL,
+                fecha_nacimiento TEXT NOT NULL,
+                sexo TEXT NOT NULL,
+                color TEXT NOT NULL,
+                chip TEXT NOT NULL,
+                esterilizado TEXT NOT NULL
+            )
+        """.trimIndent())
+        db.execSQL("""
+            CREATE TABLE IF NOT EXISTS diagnosticos (
+                id_diagnostico INTEGER PRIMARY KEY AUTOINCREMENT,
+                id_mascota INTEGER NOT NULL,
+                id_personal INTEGER NOT NULL,
+                tipo TEXT NOT NULL,
+                sintomas TEXT NOT NULL,
+                temperatura TEXT NOT NULL,
+                peso TEXT NOT NULL,
+                diagnostico TEXT NOT NULL,
+                gravedad TEXT NOT NULL,
+                fecha TEXT NOT NULL,
+                hora TEXT NOT NULL,
+                estado TEXT NOT NULL
+            )
+        """.trimIndent())
+    }
+
+    fun registrarMascota(id_cliente: Int, nombre: String, especie: String, raza: String, fecha_nacimiento: String, sexo: String, color: String, chip: String, esterilizado: String): Long {
+        return try {
+            val db = writableDatabase
+            db.rawQuery("SELECT 1 FROM clientes WHERE id_cliente = ?", arrayOf(id_cliente.toString())).use {
+                if (!it.moveToFirst()) return -1L
+            }
+            val valores = ContentValues()
+            valores.put("id_cliente", id_cliente)
+            valores.put("nombre", nombre)
+            valores.put("especie", especie)
+            valores.put("raza", raza)
+            valores.put("fecha_nacimiento", fecha_nacimiento)
+            valores.put("sexo", sexo)
+            valores.put("color", color)
+            valores.put("chip", chip)
+            valores.put("esterilizado", esterilizado)
+            db.insertOrThrow("mascotas", null, valores)
+        } catch (e: android.database.SQLException) {
+            -1L
+        }
+    }
+
+    fun obtenerMascotas(): List<Mascota> {
+        val lista = mutableListOf<Mascota>()
+        readableDatabase.rawQuery("SELECT * FROM mascotas ORDER BY id_mascota DESC", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                lista.add(Mascota(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_mascota")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_cliente")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("especie")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("raza")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("fecha_nacimiento")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("sexo")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("color")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("chip")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("esterilizado"))
+                ))
+            }
+        }
+        return lista
+    }
+
+    fun registrarDiagnostico(id_mascota: Int, id_personal: Int, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Long {
+        return try {
+            val db = writableDatabase
+            db.rawQuery("SELECT 1 FROM mascotas WHERE id_mascota = ?", arrayOf(id_mascota.toString())).use {
+                if (!it.moveToFirst()) return -1L
+            }
+            val valores = ContentValues()
+            valores.put("id_mascota", id_mascota)
+            valores.put("id_personal", id_personal)
+            valores.put("tipo", tipo)
+            valores.put("sintomas", sintomas)
+            valores.put("temperatura", temperatura)
+            valores.put("peso", peso)
+            valores.put("diagnostico", diagnostico)
+            valores.put("gravedad", gravedad)
+            valores.put("fecha", fecha)
+            valores.put("hora", hora)
+            valores.put("estado", estado)
+            db.insertOrThrow("diagnosticos", null, valores)
+        } catch (e: android.database.SQLException) {
+            -1L
+        }
+    }
+
+    fun obtenerDiagnosticos(): List<Diagnostico> {
+        val lista = mutableListOf<Diagnostico>()
+        readableDatabase.rawQuery("SELECT * FROM diagnosticos ORDER BY id_diagnostico DESC", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                lista.add(Diagnostico(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_diagnostico")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_mascota")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("tipo")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("sintomas")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("temperatura")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("peso")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("gravedad")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("fecha")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_personal")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("diagnostico")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("hora")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("estado"))
+                ))
+            }
+        }
+        return lista
+    }
+}

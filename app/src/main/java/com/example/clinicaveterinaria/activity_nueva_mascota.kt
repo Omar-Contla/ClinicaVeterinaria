@@ -3,6 +3,8 @@ package com.example.clinicaveterinaria
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.EditText
+import android.widget.Toast
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
@@ -31,12 +33,12 @@ class activity_nueva_mascota : AppCompatActivity() {
                     true
                 }
                 R.id.nav_clientes -> {
-                    startActivity(Intent(this, activity_clientes::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_clientes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
                 R.id.nav_mascotas -> {
-                    startActivity(Intent(this, activity_mascotas::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_mascotas).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
@@ -46,7 +48,7 @@ class activity_nueva_mascota : AppCompatActivity() {
                     true
                 }
                 R.id.nav_ajustes -> {
-                    startActivity(Intent(this, activity_ajustes::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
@@ -85,14 +87,52 @@ class activity_nueva_mascota : AppCompatActivity() {
 
         menuAjustes.setOnClickListener {
             menuOpciones.visibility = View.GONE
-            val activityAjustes = Intent(this, activity_ajustes::class.java)
+            val activityAjustes = Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(activityAjustes)
         }
 
         guardar.setOnClickListener {
-            val activityMascotas = Intent(this, activity_mascotas::class.java)
-            startActivity(activityMascotas)
-            finish()
+            val id_cliente = findViewById<EditText>(R.id.txtClienteMascota)
+            val nombre = findViewById<EditText>(R.id.txtNombreMascota)
+            val especie = findViewById<EditText>(R.id.txtEspecie)
+            val raza = findViewById<EditText>(R.id.txtRaza)
+            val fecha_nacimiento = findViewById<EditText>(R.id.txtFechaNacimiento)
+            val sexo = findViewById<EditText>(R.id.txtSexo)
+            val color = findViewById<EditText>(R.id.txtColor)
+            val chip = findViewById<EditText>(R.id.txtChip)
+            val esterilizado = findViewById<EditText>(R.id.txtEsterilizado)
+            val campos = listOf(id_cliente, nombre, especie, raza, fecha_nacimiento, sexo, color, chip, esterilizado)
+            campos.forEach { it.error = null }
+            val vacio = campos.firstOrNull { it.text.toString().isBlank() }
+            if (vacio != null) {
+                vacio.error = getString(R.string.cliente_campo_requerido)
+                vacio.requestFocus()
+                return@setOnClickListener
+            }
+            val numero_id_cliente = id_cliente.text.toString().trim().toIntOrNull()
+            if (numero_id_cliente == null || numero_id_cliente <= 0) {
+                id_cliente.error = getString(R.string.registro_id_valido)
+                id_cliente.requestFocus()
+                return@setOnClickListener
+            }
+            guardar.isEnabled = false
+            val db = DatabaseHelper(this)
+            val resultado = try {
+                db.registrarMascota(numero_id_cliente, nombre.text.toString().trim(), especie.text.toString().trim(), raza.text.toString().trim(), fecha_nacimiento.text.toString().trim(), sexo.text.toString().trim(), color.text.toString().trim(), chip.text.toString().trim(), esterilizado.text.toString().trim())
+            } finally {
+                db.close()
+            }
+            if (resultado > 0) {
+                Toast.makeText(this, R.string.registro_guardado, Toast.LENGTH_SHORT).show()
+                val menu = Intent(this, MenuPrincipal::class.java)
+                menu.putExtra("target_tab", R.id.nav_mascotas)
+                menu.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                startActivity(menu)
+                finish()
+            } else {
+                guardar.isEnabled = true
+                Toast.makeText(this, R.string.registro_error_mascota, Toast.LENGTH_LONG).show()
+            }
         }
 
         abrirMenu.setOnClickListener {

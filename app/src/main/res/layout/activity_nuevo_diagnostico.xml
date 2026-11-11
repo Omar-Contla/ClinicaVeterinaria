@@ -153,6 +153,8 @@
                 android:inputType="number"
                 android:singleLine="true"
                 android:text=""
+                android:enabled="false"
+                android:hint="@string/cliente_id_automatico"
                 android:importantForAutofill="no"
                 android:background="@drawable/bg_campo"
                 android:paddingStart="14dp"
@@ -248,11 +250,13 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtPersonalDiagnostico" />
 
-            <TextView
+            <EditText
                 android:id="@+id/txtTipoDiagnostico"
                 android:layout_width="0dp"
-                android:layout_height="27dp"
-                android:text="@string/ui_txt_tipo_diagnostico_text"
+                android:layout_height="48dp"
+                android:text=""
+                android:inputType="textCapSentences"
+                android:importantForAutofill="no"
                 android:textColor="#163F3B"
                 android:textSize="14sp"
                 android:fontFamily="sans-serif"
@@ -518,11 +522,13 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtHora" />
 
-            <TextView
+            <EditText
                 android:id="@+id/txtEstadoTratamiento"
                 android:layout_width="0dp"
-                android:layout_height="27dp"
-                android:text="@string/ui_txt_estado_tratamiento_text"
+                android:layout_height="48dp"
+                android:text=""
+                android:inputType="textCapSentences"
+                android:importantForAutofill="no"
                 android:textColor="#163F3B"
                 android:textSize="14sp"
                 android:fontFamily="sans-serif"

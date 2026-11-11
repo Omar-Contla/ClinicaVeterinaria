@@ -5,6 +5,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.Toast
+import androidx.core.widget.doAfterTextChanged
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -30,7 +33,21 @@ class ClientesFragment : Fragment() {
 
         rvClientes = rootView.findViewById(R.id.rvClientes)
         rvClientes.layoutManager = LinearLayoutManager(requireContext())
-        clienteAdapter = ClientesAdapter(obtenerClientes())
+        clienteAdapter = ClientesAdapter(obtenerClientes(),
+            onEditarClick = { cliente ->
+                val editar = Intent(requireContext(), activity_editar_cliente::class.java)
+                editar.putExtra("txtIdCliente", cliente.id_cliente.toString())
+                editar.putExtra("txtNombreCliente", cliente.nombre)
+                editar.putExtra("txtApellidosCliente", cliente.apellidos)
+                editar.putExtra("txtDireccionCliente", cliente.direccion)
+                editar.putExtra("txtTelefonoCliente", cliente.telefono)
+                editar.putExtra("txtCorreoCliente", cliente.correo)
+                startActivity(editar)
+            },
+            onEliminarClick = {
+                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))
+            },
+            onItemClick = { (activity as? MenuPrincipal)?.selectTab(R.id.nav_mascotas) })
         rvClientes.adapter = clienteAdapter
 
         menuOpciones = rootView.findViewById(R.id.menuOpciones)
@@ -68,15 +85,45 @@ class ClientesFragment : Fragment() {
 
         rootView.findViewById<TextView>(R.id.menuAjustes)?.setOnClickListener {
             menuOpciones.visibility = View.GONE
-            startActivity(Intent(requireContext(), activity_ajustes::class.java))
+            startActivity(Intent(requireContext(), MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         }
 
+        rootView.findViewById<EditText>(R.id.txtBuscar).doAfterTextChanged {
+            clienteAdapter.actualizarLista(obtenerClientes(it?.toString() ?: ""))
+        }
         return rootView
     }
 
-    private fun obtenerClientes(): List<Cliente> {
-        val dbHelper = DatabaseHelper(requireContext())
+    private fun obtenerClientes(busqueda: String = ""): List<Cliente> {
         val lista = mutableListOf<Cliente>()
+        try {
+            dbHelper.consultarClientes(busqueda).use { cursor ->
+                while (cursor.moveToNext()) {
+                    lista.add(Cliente(
+                        cursor.getInt(cursor.getColumnIndexOrThrow("id_cliente")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("apellidos")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("telefono")),
+                        cursor.getString(cursor.getColumnIndexOrThrow("correo"))
+                    ))
+                }
+            }
+        } catch (e: android.database.SQLException) {
+            Toast.makeText(requireContext(), R.string.cliente_error_consultar, Toast.LENGTH_LONG).show()
+        }
         return lista
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val busqueda = view?.findViewById<EditText>(R.id.txtBuscar)?.text?.toString() ?: ""
+        clienteAdapter.actualizarLista(obtenerClientes(busqueda))
+    }
+
+    override fun onDestroyView() {
+        rvClientes.adapter = null
+        dbHelper.close()
+        super.onDestroyView()
     }
 }

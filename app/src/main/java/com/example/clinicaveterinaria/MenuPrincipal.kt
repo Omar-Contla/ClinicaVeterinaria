@@ -20,29 +20,11 @@ class MenuPrincipal : AppCompatActivity() {
         bottomNavigationView = findViewById(R.id.bottom_navigation)
 
         bottomNavigationView.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> {
-                    loadFragment(HomeFragment())
-                    true
-                }
-                R.id.nav_clientes -> {
-                    loadFragment(ClientesFragment())
-                    true
-                }
-                R.id.nav_mascotas -> {
-                    loadFragment(MascotasFragment())
-                    true
-                }
-                R.id.nav_diagnosticos -> {
-                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
-                    false
-                }
-                R.id.nav_ajustes -> {
-                    startActivity(Intent(this, activity_ajustes::class.java))
-                    false
-                }
-                else -> false
-            }
+            mostrarSeccion(item.itemId)
+            true
+        }
+        bottomNavigationView.setOnItemReselectedListener { item ->
+            mostrarSeccion(item.itemId)
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -73,7 +55,16 @@ class MenuPrincipal : AppCompatActivity() {
         selectTab(targetTab)
     }
 
-    private fun loadFragment(fragment: Fragment) {
-        supportFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment).commit()
+    private fun mostrarSeccion(itemId: Int) {
+        val fragment = when (itemId) {
+            R.id.nav_clientes -> ClientesFragment()
+            R.id.nav_mascotas -> MascotasFragment()
+            R.id.nav_diagnosticos -> DiagnosticoFragment()
+            R.id.nav_ajustes -> AjustesFragment()
+            else -> HomeFragment()
+        }
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .commit()
     }
 }

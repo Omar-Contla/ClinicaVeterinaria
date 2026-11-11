@@ -19,16 +19,16 @@ class HomeFragment : Fragment() {
 
         view.findViewById<View>(R.id.btnAbrirClientes)?.setOnClickListener {
             (activity as? MenuPrincipal)?.selectTab(R.id.nav_clientes)
-                ?: startActivity(Intent(requireContext(), activity_clientes::class.java))
+                ?: startActivity(Intent(requireContext(), MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_clientes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         }
 
         view.findViewById<View>(R.id.btnAbrirMascotas)?.setOnClickListener {
             (activity as? MenuPrincipal)?.selectTab(R.id.nav_mascotas)
-                ?: startActivity(Intent(requireContext(), activity_mascotas::class.java))
+                ?: startActivity(Intent(requireContext(), MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_mascotas).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
         }
 
         view.findViewById<View>(R.id.btnAbrirDiagnosticos)?.setOnClickListener {
-            startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))
+            (activity as? MenuPrincipal)?.selectTab(R.id.nav_diagnosticos)
         }
 
         val resumen = view.findViewById<TextView>(R.id.lblResumenClientes)

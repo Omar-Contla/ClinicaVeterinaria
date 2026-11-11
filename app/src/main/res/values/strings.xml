@@ -136,4 +136,14 @@
     <string name="inicio_mascotas_compacto">Manchas · Luna · Rocky</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="registro_id_valido">Introduce un ID numérico válido</string>
+    <string name="registro_guardado">Registro guardado correctamente</string>
+    <string name="registro_error_mascota">No se pudo guardar. Verifica que el ID del cliente exista.</string>
+    <string name="registro_error_diagnostico">No se pudo guardar. Verifica que el ID de la mascota exista.</string>
+    <string name="registro_error_cargar">No se pudieron cargar los registros.</string>
+    <string name="mascotas_sin_registros">Aún no hay mascotas registradas.
+Pulsa + para agregar una mascota.</string>
+    <string name="diagnosticos_sin_registros">Aún no hay diagnósticos registrados.
+Pulsa + para agregar un diagnóstico.</string>
+    <string name="mascotas_sin_coincidencias">No se encontraron mascotas con esa búsqueda.</string>
 </resources>

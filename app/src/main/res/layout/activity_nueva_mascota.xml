@@ -153,6 +153,8 @@
                 android:inputType="number"
                 android:singleLine="true"
                 android:text=""
+                android:enabled="false"
+                android:hint="@string/cliente_id_automatico"
                 android:importantForAutofill="no"
                 android:background="@drawable/bg_campo"
                 android:paddingStart="14dp"

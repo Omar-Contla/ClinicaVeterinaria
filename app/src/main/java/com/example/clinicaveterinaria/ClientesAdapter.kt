@@ -8,9 +8,13 @@ import androidx.recyclerview.widget.RecyclerView
 
 class ClientesAdapter(
     private var listaClientes: List<Cliente>,
+    private val onEditarClick: (Cliente) -> Unit = {},
+    private val onEliminarClick: (Cliente) -> Unit = {},
+    private val onItemClick: (Cliente) -> Unit = {}
 ) : RecyclerView.Adapter<ClientesAdapter.ClienteViewHolder>() {
 
     class ClienteViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val txtIdCliente: TextView = view.findViewById(R.id.txtIdCliente)
         val txtNombreCliente: TextView = view.findViewById(R.id.txtNombreCliente)
         val txtDireccion: TextView = view.findViewById(R.id.txtDireccion)
         val txtTelefono: TextView = view.findViewById(R.id.txtTelefono)
@@ -25,10 +29,19 @@ class ClientesAdapter(
     override fun onBindViewHolder(holder: ClienteViewHolder, position: Int) {
         val cliente = listaClientes[position]
 
-        holder.txtNombreCliente.text = cliente.nombre
-        holder.txtDireccion.text = cliente.direccion
-        holder.txtTelefono.text = cliente.telefono
-        holder.txtCorreo.text = cliente.correo
+        holder.txtIdCliente.text = "ID: ${cliente.id_cliente}"
+        holder.txtNombreCliente.text = "${cliente.nombre} ${cliente.apellidos}"
+        holder.txtDireccion.text = "Dirección: ${cliente.direccion}"
+        holder.txtTelefono.text = "Teléfono: ${cliente.telefono}"
+        holder.txtCorreo.text = "Correo: ${cliente.correo}"
+        holder.itemView.findViewById<View>(R.id.btnEditar1).setOnClickListener { onEditarClick(cliente) }
+        holder.itemView.findViewById<View>(R.id.btnEliminar1).setOnClickListener { onEliminarClick(cliente) }
+        holder.itemView.setOnClickListener { onItemClick(cliente) }
+    }
+
+    fun actualizarLista(clientes: List<Cliente>) {
+        listaClientes = clientes
+        notifyDataSetChanged()
     }
 
     override fun getItemCount(): Int = listaClientes.size

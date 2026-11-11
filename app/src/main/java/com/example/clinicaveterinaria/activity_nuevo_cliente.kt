@@ -34,12 +34,12 @@ class activity_nuevo_cliente : AppCompatActivity() {
                     true
                 }
                 R.id.nav_clientes -> {
-                    startActivity(Intent(this, activity_clientes::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_clientes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
                 R.id.nav_mascotas -> {
-                    startActivity(Intent(this, activity_mascotas::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_mascotas).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
@@ -49,7 +49,7 @@ class activity_nuevo_cliente : AppCompatActivity() {
                     true
                 }
                 R.id.nav_ajustes -> {
-                    startActivity(Intent(this, activity_ajustes::class.java))
+                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
                     finish()
                     true
                 }
@@ -94,7 +94,7 @@ class activity_nuevo_cliente : AppCompatActivity() {
 
         menuAjustes.setOnClickListener {
             menuOpciones.visibility = View.GONE
-            val activityAjustes = Intent(this, activity_ajustes::class.java)
+            val activityAjustes = Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             startActivity(activityAjustes)
         }
 
@@ -122,7 +122,7 @@ class activity_nuevo_cliente : AppCompatActivity() {
             }
             if (id != -1L) {
                 Toast.makeText(this, R.string.cliente_registrado, Toast.LENGTH_SHORT).show()
-                val activityClientes = Intent(this, activity_clientes::class.java)
+                val activityClientes = Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_clientes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 activityClientes.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 startActivity(activityClientes)
                 finish()

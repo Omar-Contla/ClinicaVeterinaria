@@ -38,37 +38,12 @@
             android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity_clientes"
-            android:exported="false"
-            android:theme="@style/Theme.ClinicaVeterinaria"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity_ajustes"
-            android:exported="false"
-            android:theme="@style/Theme.ClinicaVeterinaria"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".activity_cerrar_sesion"
             android:exported="false"
             android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity_diagnosticos"
-            android:exported="false"
-            android:theme="@style/Theme.ClinicaVeterinaria"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity_diagnosticos_vacio"
-            android:exported="false"
-            android:theme="@style/Theme.ClinicaVeterinaria"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".activity_eliminar_registro"
-            android:exported="false"
-            android:theme="@style/Theme.ClinicaVeterinaria"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity_mascotas"
             android:exported="false"
             android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
