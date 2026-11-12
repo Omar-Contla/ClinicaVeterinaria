@@ -35,8 +35,20 @@ class MascotasFragment : Fragment() {
         rvMascotas = view.findViewById(R.id.rvMascotas)
         rvMascotas.layoutManager = LinearLayoutManager(requireContext())
         mascotaAdapter = MascotasAdapter(mascotasData,
-            onEditarClick = {
-                startActivity(Intent(requireContext(), activity_editar_mascota::class.java))
+            onEditarClick = { mascota ->
+                val intent = Intent(requireContext(), activity_editar_mascota::class.java).apply {
+                    putExtra("id_mascota", mascota.id_mascota)
+                    putExtra("id_cliente", mascota.id_cliente)
+                    putExtra("nombre", mascota.nombre)
+                    putExtra("especie", mascota.especie)
+                    putExtra("raza", mascota.raza)
+                    putExtra("fecha_nacimiento", mascota.fecha_nacimiento)
+                    putExtra("sexo", mascota.sexo)
+                    putExtra("color", mascota.color)
+                    putExtra("chip", mascota.chip)
+                    putExtra("esterilizado", mascota.esterilizado)
+                }
+                startActivity(intent)
             },
             onEliminarClick = {
                 startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))

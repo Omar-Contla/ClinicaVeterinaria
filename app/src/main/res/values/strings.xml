@@ -147,4 +147,11 @@ Pulsa + para agregar una mascota.</string>
     <string name="diagnosticos_sin_registros">Aún no hay diagnósticos registrados.
 Pulsa + para agregar un diagnóstico.</string>
     <string name="mascotas_sin_coincidencias">No se encontraron mascotas con esa búsqueda.</string>
+    <string name="sexo_macho">Macho</string>
+    <string name="sexo_hembra">Hembra</string>
+    <string name="esterilizado_si">Sí</string>
+    <string name="esterilizado_no">No</string>
+    <string name="seleccionar_cliente">Seleccione un cliente…</string>
+    <string name="sin_clientes_registrados">No hay clientes registrados</string>
+    <string name="error_seleccionar_cliente">Por favor, seleccione un cliente registrado</string>
 </resources>

@@ -192,26 +192,19 @@
                 android:textSize="12sp"
                 android:fontFamily="sans-serif-medium"
                 android:layout_marginTop="6dp"
-                android:labelFor="@id/txtClienteMascota"
+                android:labelFor="@id/spnClienteMascota"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtIdMascota" />
 
-            <EditText
-                android:id="@+id/txtClienteMascota"
+            <Spinner
+                android:id="@+id/spnClienteMascota"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:inputType="text"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
                 android:background="@drawable/bg_campo"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:paddingTop="2dp"
                 android:paddingBottom="2dp"
-                android:textColor="#163F3B"
-                android:textSize="13sp"
-                android:fontFamily="sans-serif"
                 android:layout_marginTop="3dp"
                 app:layout_constraintTop_toBottomOf="@id/lblClienteMascota"
                 app:layout_constraintStart_toStartOf="parent"
@@ -228,7 +221,7 @@
                 android:layout_marginTop="6dp"
                 android:labelFor="@id/txtNombreMascota"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtClienteMascota" />
+                app:layout_constraintTop_toBottomOf="@id/spnClienteMascota" />
 
             <EditText
                 android:id="@+id/txtNombreMascota"
@@ -362,30 +355,41 @@
                 android:textSize="12sp"
                 android:fontFamily="sans-serif-medium"
                 android:layout_marginTop="6dp"
-                android:labelFor="@id/txtSexo"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtFechaNacimiento" />
 
-            <EditText
-                android:id="@+id/txtSexo"
+            <RadioGroup
+                android:id="@+id/rgSexo"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:inputType="text"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
-                android:background="@drawable/bg_campo"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
-                android:textColor="#163F3B"
-                android:textSize="13sp"
-                android:fontFamily="sans-serif"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
                 android:layout_marginTop="3dp"
                 app:layout_constraintTop_toBottomOf="@id/lblSexo"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <RadioButton
+                    android:id="@+id/rbMacho"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/sexo_macho"
+                    android:textColor="#163F3B"
+                    android:textSize="14sp"
+                    android:buttonTint="#165C50"
+                    android:fontFamily="sans-serif"
+                    android:checked="true"
+                    android:layout_marginEnd="24dp" />
+
+                <RadioButton
+                    android:id="@+id/rbHembra"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/sexo_hembra"
+                    android:textColor="#163F3B"
+                    android:textSize="14sp"
+                    android:buttonTint="#165C50"
+                    android:fontFamily="sans-serif" />
+            </RadioGroup>
 
             <TextView
                 android:id="@+id/lblColor"
@@ -398,7 +402,7 @@
                 android:layout_marginTop="6dp"
                 android:labelFor="@id/txtColor"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtSexo" />
+                app:layout_constraintTop_toBottomOf="@id/rgSexo" />
 
             <EditText
                 android:id="@+id/txtColor"
@@ -464,35 +468,46 @@
                 android:textSize="12sp"
                 android:fontFamily="sans-serif-medium"
                 android:layout_marginTop="6dp"
-                android:labelFor="@id/txtEsterilizado"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtChip" />
 
-            <EditText
-                android:id="@+id/txtEsterilizado"
+            <RadioGroup
+                android:id="@+id/rgEsterilizado"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:inputType="text"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
-                android:background="@drawable/bg_campo"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
-                android:textColor="#163F3B"
-                android:textSize="13sp"
-                android:fontFamily="sans-serif"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
                 android:layout_marginTop="3dp"
                 app:layout_constraintTop_toBottomOf="@id/lblEsterilizado"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <RadioButton
+                    android:id="@+id/rbEsterilizadoSi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/esterilizado_si"
+                    android:textColor="#163F3B"
+                    android:textSize="14sp"
+                    android:buttonTint="#165C50"
+                    android:fontFamily="sans-serif"
+                    android:layout_marginEnd="24dp" />
+
+                <RadioButton
+                    android:id="@+id/rbEsterilizadoNo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/esterilizado_no"
+                    android:textColor="#163F3B"
+                    android:textSize="14sp"
+                    android:buttonTint="#165C50"
+                    android:fontFamily="sans-serif"
+                    android:checked="true" />
+            </RadioGroup>
 
             <Space
                 android:layout_width="1dp"
                 android:layout_height="8dp"
-                app:layout_constraintTop_toBottomOf="@id/txtEsterilizado"
+                app:layout_constraintTop_toBottomOf="@id/rgEsterilizado"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>

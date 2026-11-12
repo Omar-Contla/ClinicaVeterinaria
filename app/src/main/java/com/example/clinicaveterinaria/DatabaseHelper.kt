@@ -209,6 +209,23 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
+    fun obtenerListaClientes(): List<Cliente> {
+        val lista = mutableListOf<Cliente>()
+        readableDatabase.rawQuery("SELECT * FROM clientes ORDER BY id_cliente ASC", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                lista.add(Cliente(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_cliente")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("apellidos")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("telefono")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("correo"))
+                ))
+            }
+        }
+        return lista
+    }
+
     fun obtenerMascotas(): List<Mascota> {
         val lista = mutableListOf<Mascota>()
         readableDatabase.rawQuery("SELECT * FROM mascotas ORDER BY id_mascota DESC", null).use { cursor ->
@@ -228,6 +245,25 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
             }
         }
         return lista
+    }
+
+    fun actualizarMascota(id_mascota: Int, id_cliente: Int, nombre: String, especie: String, raza: String, fecha_nacimiento: String, sexo: String, color: String, chip: String, esterilizado: String): Boolean {
+        val valores = ContentValues().apply {
+            put("id_cliente", id_cliente)
+            put("nombre", nombre)
+            put("especie", especie)
+            put("raza", raza)
+            put("fecha_nacimiento", fecha_nacimiento)
+            put("sexo", sexo)
+            put("color", color)
+            put("chip", chip)
+            put("esterilizado", esterilizado)
+        }
+        return try {
+            writableDatabase.update("mascotas", valores, "id_mascota = ?", arrayOf(id_mascota.toString())) == 1
+        } catch (e: android.database.SQLException) {
+            false
+        }
     }
 
     fun registrarDiagnostico(id_mascota: Int, id_personal: Int, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Long {
