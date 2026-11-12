@@ -352,4 +352,61 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
             false
         }
     }
+
+    fun obtenerPersonal(idPersonal: Int = 1): Personal? {
+        asegurarUsuarioPorDefecto()
+        readableDatabase.rawQuery("SELECT * FROM personal WHERE id_personal = ?", arrayOf(idPersonal.toString())).use { cursor ->
+            if (cursor.moveToFirst()) {
+                return Personal(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_personal")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("apellidos")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("telefono")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("correo")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("usuario"))
+                )
+            }
+        }
+        return null
+    }
+
+    fun actualizarPersonal(
+        idPersonal: Int,
+        nombre: String,
+        apellidos: String,
+        correo: String,
+        usuario: String,
+        contrasenaActual: String,
+        contrasenaNueva: String?
+    ): Boolean {
+        asegurarUsuarioPorDefecto()
+        val db = writableDatabase
+        var passwordCorrect = false
+        db.rawQuery("SELECT contrasena FROM personal WHERE id_personal = ?", arrayOf(idPersonal.toString())).use { cursor ->
+            if (cursor.moveToFirst()) {
+                val storedPass = cursor.getString(0)
+                if (storedPass == contrasenaActual) {
+                    passwordCorrect = true
+                }
+            }
+        }
+        if (!passwordCorrect) return false
+
+        val valores = ContentValues().apply {
+            put("nombre", nombre)
+            put("apellidos", apellidos)
+            put("correo", correo)
+            put("usuario", usuario)
+            if (!contrasenaNueva.isNullOrBlank()) {
+                put("contrasena", contrasenaNueva)
+            }
+        }
+
+        return try {
+            db.update("personal", valores, "id_personal = ?", arrayOf(idPersonal.toString())) == 1
+        } catch (e: android.database.SQLException) {
+            false
+        }
+    }
 }
