@@ -3,11 +3,13 @@ package com.example.clinicaveterinaria
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.widget.EditText
-import android.widget.Toast
+import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -61,6 +63,49 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
         val menuNuevoDiagnostico = findViewById<TextView>(R.id.menuNuevoDiagnostico)
 
+        val spnMascotaDiagnostico = findViewById<Spinner>(R.id.spnMascotaDiagnostico)
+        val spnPersonalDiagnostico = findViewById<Spinner>(R.id.spnPersonalDiagnostico)
+
+        val dbMascotas = DatabaseHelper(this)
+        val listaMascotas = try {
+            dbMascotas.obtenerMascotas()
+        } finally {
+            dbMascotas.close()
+        }
+
+        val dbPersonal = DatabaseHelper(this)
+        val listaPersonal = try {
+            dbPersonal.obtenerListaPersonal()
+        } finally {
+            dbPersonal.close()
+        }
+
+        val opcionesMascotas = mutableListOf<String>()
+        if (listaMascotas.isEmpty()) {
+            opcionesMascotas.add(getString(R.string.sin_mascotas_registradas))
+        } else {
+            opcionesMascotas.add(getString(R.string.seleccionar_mascota))
+            listaMascotas.forEach { mascota ->
+                opcionesMascotas.add("${mascota.id_mascota} - ${mascota.nombre} (${mascota.especie})")
+            }
+        }
+        val adapterMascotas = ArrayAdapter(this, R.layout.item_spinner_cliente, opcionesMascotas)
+        adapterMascotas.setDropDownViewResource(R.layout.item_spinner_dropdown)
+        spnMascotaDiagnostico.adapter = adapterMascotas
+
+        val opcionesPersonal = mutableListOf<String>()
+        if (listaPersonal.isEmpty()) {
+            opcionesPersonal.add(getString(R.string.sin_personal_registrado))
+        } else {
+            opcionesPersonal.add(getString(R.string.seleccionar_personal))
+            listaPersonal.forEach { p ->
+                opcionesPersonal.add("${p.id_personal} - ${p.nombre} ${p.apellidos}")
+            }
+        }
+        val adapterPersonal = ArrayAdapter(this, R.layout.item_spinner_cliente, opcionesPersonal)
+        adapterPersonal.setDropDownViewResource(R.layout.item_spinner_dropdown)
+        spnPersonalDiagnostico.adapter = adapterPersonal
+
         logo.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
             activityInicio.putExtra("target_tab", R.id.nav_home)
@@ -88,8 +133,6 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
         }
 
         guardar.setOnClickListener {
-            val id_mascota = findViewById<EditText>(R.id.txtMascotaDiagnostico)
-            val id_personal = findViewById<EditText>(R.id.txtPersonalDiagnostico)
             val tipo = findViewById<EditText>(R.id.txtTipoDiagnostico)
             val sintomas = findViewById<EditText>(R.id.txtSintomas)
             val temperatura = findViewById<EditText>(R.id.txtTemperatura)
@@ -99,7 +142,8 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
             val fecha = findViewById<EditText>(R.id.txtFecha)
             val hora = findViewById<EditText>(R.id.txtHora)
             val estado = findViewById<EditText>(R.id.txtEstadoTratamiento)
-            val campos = listOf(id_mascota, id_personal, tipo, sintomas, temperatura, peso, diagnostico, gravedad, fecha, hora, estado)
+
+            val campos = listOf(tipo, sintomas, temperatura, peso, diagnostico, gravedad, fecha, hora, estado)
             campos.forEach { it.error = null }
             val vacio = campos.firstOrNull { it.text.toString().isBlank() }
             if (vacio != null) {
@@ -107,22 +151,39 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
                 vacio.requestFocus()
                 return@setOnClickListener
             }
-            val numero_id_mascota = id_mascota.text.toString().trim().toIntOrNull()
-            if (numero_id_mascota == null || numero_id_mascota <= 0) {
-                id_mascota.error = getString(R.string.registro_id_valido)
-                id_mascota.requestFocus()
+
+            if (listaMascotas.isEmpty() || spnMascotaDiagnostico.selectedItemPosition <= 0) {
+                Toast.makeText(this, R.string.error_seleccionar_mascota, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            val numero_id_personal = id_personal.text.toString().trim().toIntOrNull()
-            if (numero_id_personal == null || numero_id_personal <= 0) {
-                id_personal.error = getString(R.string.registro_id_valido)
-                id_personal.requestFocus()
+
+            if (listaPersonal.isEmpty() || spnPersonalDiagnostico.selectedItemPosition <= 0) {
+                Toast.makeText(this, R.string.error_seleccionar_personal, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+
+            val mascotaSeleccionada = listaMascotas[spnMascotaDiagnostico.selectedItemPosition - 1]
+            val numero_id_mascota = mascotaSeleccionada.id_mascota
+
+            val personalSeleccionado = listaPersonal[spnPersonalDiagnostico.selectedItemPosition - 1]
+            val numero_id_personal = personalSeleccionado.id_personal
+
             guardar.isEnabled = false
             val db = DatabaseHelper(this)
             val resultado = try {
-                db.registrarDiagnostico(numero_id_mascota, numero_id_personal, tipo.text.toString().trim(), sintomas.text.toString().trim(), temperatura.text.toString().trim(), peso.text.toString().trim(), diagnostico.text.toString().trim(), gravedad.text.toString().trim(), fecha.text.toString().trim(), hora.text.toString().trim(), estado.text.toString().trim())
+                db.registrarDiagnostico(
+                    numero_id_mascota,
+                    numero_id_personal,
+                    tipo.text.toString().trim(),
+                    sintomas.text.toString().trim(),
+                    temperatura.text.toString().trim(),
+                    peso.text.toString().trim(),
+                    diagnostico.text.toString().trim(),
+                    gravedad.text.toString().trim(),
+                    fecha.text.toString().trim(),
+                    hora.text.toString().trim(),
+                    estado.text.toString().trim()
+                )
             } finally {
                 db.close()
             }

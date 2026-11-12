@@ -178,26 +178,19 @@
                 android:textSize="12sp"
                 android:fontFamily="sans-serif-medium"
                 android:layout_marginTop="3dp"
-                android:labelFor="@id/txtMascotaDiagnostico"
+                android:labelFor="@id/spnMascotaDiagnostico"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtIdDiagnostico" />
 
-            <EditText
-                android:id="@+id/txtMascotaDiagnostico"
+            <Spinner
+                android:id="@+id/spnMascotaDiagnostico"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:inputType="text"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
                 android:background="@drawable/bg_campo"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:paddingTop="2dp"
                 android:paddingBottom="2dp"
-                android:textColor="#163F3B"
-                android:textSize="13sp"
-                android:fontFamily="sans-serif"
                 android:layout_marginTop="3dp"
                 app:layout_constraintTop_toBottomOf="@id/lblMascotaDiagnostico"
                 app:layout_constraintStart_toStartOf="parent"
@@ -212,26 +205,19 @@
                 android:textSize="12sp"
                 android:fontFamily="sans-serif-medium"
                 android:layout_marginTop="3dp"
-                android:labelFor="@id/txtPersonalDiagnostico"
+                android:labelFor="@id/spnPersonalDiagnostico"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtMascotaDiagnostico" />
+                app:layout_constraintTop_toBottomOf="@id/spnMascotaDiagnostico" />
 
-            <EditText
-                android:id="@+id/txtPersonalDiagnostico"
+            <Spinner
+                android:id="@+id/spnPersonalDiagnostico"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:inputType="text"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
                 android:background="@drawable/bg_campo"
                 android:paddingStart="14dp"
                 android:paddingEnd="14dp"
                 android:paddingTop="2dp"
                 android:paddingBottom="2dp"
-                android:textColor="#163F3B"
-                android:textSize="13sp"
-                android:fontFamily="sans-serif"
                 android:layout_marginTop="3dp"
                 app:layout_constraintTop_toBottomOf="@id/lblPersonalDiagnostico"
                 app:layout_constraintStart_toStartOf="parent"
@@ -248,7 +234,7 @@
                 android:layout_marginTop="3dp"
                 android:labelFor="@id/txtTipoDiagnostico"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtPersonalDiagnostico" />
+                app:layout_constraintTop_toBottomOf="@id/spnPersonalDiagnostico" />
 
             <EditText
                 android:id="@+id/txtTipoDiagnostico"

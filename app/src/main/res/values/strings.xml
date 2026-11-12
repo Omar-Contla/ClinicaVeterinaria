@@ -154,4 +154,10 @@ Pulsa + para agregar un diagnóstico.</string>
     <string name="seleccionar_cliente">Seleccione un cliente…</string>
     <string name="sin_clientes_registrados">No hay clientes registrados</string>
     <string name="error_seleccionar_cliente">Por favor, seleccione un cliente registrado</string>
+    <string name="seleccionar_mascota">Seleccione una mascota…</string>
+    <string name="sin_mascotas_registradas">No hay mascotas registradas</string>
+    <string name="error_seleccionar_mascota">Por favor, seleccione una mascota registrada</string>
+    <string name="seleccionar_personal">Seleccione un personal…</string>
+    <string name="sin_personal_registrado">No hay personal registrado</string>
+    <string name="error_seleccionar_personal">Por favor, seleccione un personal registrado</string>
 </resources>

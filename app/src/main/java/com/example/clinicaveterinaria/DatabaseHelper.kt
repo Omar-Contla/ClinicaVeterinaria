@@ -290,6 +290,25 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
+    fun obtenerListaPersonal(): List<Personal> {
+        asegurarUsuarioPorDefecto()
+        val lista = mutableListOf<Personal>()
+        readableDatabase.rawQuery("SELECT * FROM personal ORDER BY id_personal ASC", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                lista.add(Personal(
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id_personal")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("apellidos")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("telefono")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("correo")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("usuario"))
+                ))
+            }
+        }
+        return lista
+    }
+
     fun obtenerDiagnosticos(): List<Diagnostico> {
         val lista = mutableListOf<Diagnostico>()
         readableDatabase.rawQuery("SELECT * FROM diagnosticos ORDER BY id_diagnostico DESC", null).use { cursor ->
@@ -311,5 +330,26 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
             }
         }
         return lista
+    }
+
+    fun actualizarDiagnostico(id_diagnostico: Int, id_mascota: Int, id_personal: Int, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Boolean {
+        val valores = ContentValues().apply {
+            put("id_mascota", id_mascota)
+            put("id_personal", id_personal)
+            put("tipo", tipo)
+            put("sintomas", sintomas)
+            put("temperatura", temperatura)
+            put("peso", peso)
+            put("diagnostico", diagnostico)
+            put("gravedad", gravedad)
+            put("fecha", fecha)
+            put("hora", hora)
+            put("estado", estado)
+        }
+        return try {
+            writableDatabase.update("diagnosticos", valores, "id_diagnostico = ?", arrayOf(id_diagnostico.toString())) == 1
+        } catch (e: android.database.SQLException) {
+            false
+        }
     }
 }

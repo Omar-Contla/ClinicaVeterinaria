@@ -21,8 +21,22 @@ class DiagnosticoFragment : Fragment() {
         val rvDiagnosticos = view.findViewById<RecyclerView>(R.id.rvDiagnosticos)
         rvDiagnosticos.layoutManager = LinearLayoutManager(requireContext())
         rvDiagnosticos.adapter = DiagnosticosAdapter(emptyList(),
-            onEditarClick = {
-                startActivity(Intent(requireContext(), activity_editar_diagnostico::class.java))
+            onEditarClick = { diagnostico ->
+                val intent = Intent(requireContext(), activity_editar_diagnostico::class.java).apply {
+                    putExtra("id_diagnostico", diagnostico.id_diagnostico)
+                    putExtra("id_mascota", diagnostico.id_mascota)
+                    putExtra("id_personal", diagnostico.id_personal)
+                    putExtra("tipo", diagnostico.tipo)
+                    putExtra("sintomas", diagnostico.sintomas)
+                    putExtra("temperatura", diagnostico.temperatura)
+                    putExtra("peso", diagnostico.peso)
+                    putExtra("diagnostico", diagnostico.diagnostico)
+                    putExtra("gravedad", diagnostico.gravedad)
+                    putExtra("fecha", diagnostico.fecha)
+                    putExtra("hora", diagnostico.hora)
+                    putExtra("estado", diagnostico.estado)
+                }
+                startActivity(intent)
             },
             onEliminarClick = {
                 startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))
