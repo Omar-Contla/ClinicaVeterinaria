@@ -50,8 +50,12 @@ class MascotasFragment : Fragment() {
                 }
                 startActivity(intent)
             },
-            onEliminarClick = {
-                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))
+            onEliminarClick = { mascota ->
+                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java).apply {
+                    putExtra(activity_eliminar_registro.EXTRA_TIPO, activity_eliminar_registro.TIPO_MASCOTA)
+                    putExtra(activity_eliminar_registro.EXTRA_ID, mascota.id_mascota.toLong())
+                    putExtra(activity_eliminar_registro.EXTRA_NOMBRE, mascota.nombre)
+                })
             },
             onItemClick = {
                 startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))

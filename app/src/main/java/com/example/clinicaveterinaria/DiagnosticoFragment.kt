@@ -38,8 +38,12 @@ class DiagnosticoFragment : Fragment() {
                 }
                 startActivity(intent)
             },
-            onEliminarClick = {
-                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))
+            onEliminarClick = { diagnostico ->
+                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java).apply {
+                    putExtra(activity_eliminar_registro.EXTRA_TIPO, activity_eliminar_registro.TIPO_DIAGNOSTICO)
+                    putExtra(activity_eliminar_registro.EXTRA_ID, diagnostico.id_diagnostico.toLong())
+                    putExtra(activity_eliminar_registro.EXTRA_NOMBRE, diagnostico.tipo)
+                })
             })
         view.findViewById<FloatingActionButton>(R.id.fabAgregarDiagnostico).setOnClickListener {
             startActivity(Intent(requireContext(), activity_nuevo_diagnostico::class.java))

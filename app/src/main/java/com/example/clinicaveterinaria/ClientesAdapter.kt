@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 
 class ClientesAdapter(
@@ -34,8 +35,14 @@ class ClientesAdapter(
         holder.txtDireccion.text = "Dirección: ${cliente.direccion}"
         holder.txtTelefono.text = "Teléfono: ${cliente.telefono}"
         holder.txtCorreo.text = "Correo: ${cliente.correo}"
-        holder.itemView.findViewById<View>(R.id.btnEditar1).setOnClickListener { onEditarClick(cliente) }
-        holder.itemView.findViewById<View>(R.id.btnEliminar1).setOnClickListener { onEliminarClick(cliente) }
+        holder.itemView.findViewById<View>(R.id.btnEditar1).setOnClickListener {
+            Toast.makeText(holder.itemView.context, "Editar Cliente ${cliente.id_cliente}", Toast.LENGTH_SHORT).show()
+            onEditarClick(cliente)
+        }
+        holder.itemView.findViewById<View>(R.id.btnEliminar1).setOnClickListener {
+            Toast.makeText(holder.itemView.context, "Eliminar Cliente ${cliente.id_cliente}", Toast.LENGTH_SHORT).show()
+            onEliminarClick(cliente)
+        }
         holder.itemView.setOnClickListener { onItemClick(cliente) }
     }
 

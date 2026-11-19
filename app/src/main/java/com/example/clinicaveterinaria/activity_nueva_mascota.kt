@@ -127,7 +127,7 @@ class activity_nueva_mascota : AppCompatActivity() {
             val color = findViewById<EditText>(R.id.txtColor)
             val chip = findViewById<EditText>(R.id.txtChip)
 
-            val campos = listOf(nombre, especie, raza, fecha_nacimiento, color, chip)
+            val campos = listOf(nombre, especie, raza, fecha_nacimiento, color)
             campos.forEach { it.error = null }
             val vacio = campos.firstOrNull { it.text.toString().isBlank() }
             if (vacio != null) {

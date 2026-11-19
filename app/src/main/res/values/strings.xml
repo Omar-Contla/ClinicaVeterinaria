@@ -142,6 +142,9 @@
     <string name="registro_error_mascota">No se pudo guardar. Verifica que el ID del cliente exista.</string>
     <string name="registro_error_diagnostico">No se pudo guardar. Verifica que el ID de la mascota exista.</string>
     <string name="registro_error_cargar">No se pudieron cargar los registros.</string>
+    <string name="registro_confirmar_eliminar">¿Deseas eliminar “%1$s”?\n\nEsta acción también elimina los registros relacionados y no se puede deshacer.</string>
+    <string name="registro_eliminado">Registro eliminado correctamente.</string>
+    <string name="registro_error_eliminar">No se pudo eliminar el registro. Intenta de nuevo.</string>
     <string name="mascotas_sin_registros">Aún no hay mascotas registradas.
 Pulsa + para agregar una mascota.</string>
     <string name="diagnosticos_sin_registros">Aún no hay diagnósticos registrados.

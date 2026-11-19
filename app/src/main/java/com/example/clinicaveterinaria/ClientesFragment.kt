@@ -44,8 +44,12 @@ class ClientesFragment : Fragment() {
                 editar.putExtra("txtCorreoCliente", cliente.correo)
                 startActivity(editar)
             },
-            onEliminarClick = {
-                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java))
+            onEliminarClick = { cliente ->
+                startActivity(Intent(requireContext(), activity_eliminar_registro::class.java).apply {
+                    putExtra(activity_eliminar_registro.EXTRA_TIPO, activity_eliminar_registro.TIPO_CLIENTE)
+                    putExtra(activity_eliminar_registro.EXTRA_ID, cliente.id_cliente.toLong())
+                    putExtra(activity_eliminar_registro.EXTRA_NOMBRE, "${cliente.nombre} ${cliente.apellidos}")
+                })
             },
             onItemClick = { (activity as? MenuPrincipal)?.selectTab(R.id.nav_mascotas) })
         rvClientes.adapter = clienteAdapter

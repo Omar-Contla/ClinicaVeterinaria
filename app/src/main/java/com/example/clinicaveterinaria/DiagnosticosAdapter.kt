@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 
 class DiagnosticosAdapter(
@@ -42,8 +43,14 @@ class DiagnosticosAdapter(
         holder.fecha.text = "Fecha: ${diagnostico.fecha}"
         holder.tratamiento.visibility = View.VISIBLE
         holder.tratamiento.text = "Diagnóstico: ${diagnostico.diagnostico}\nPersonal: ${diagnostico.id_personal}\nHora: ${diagnostico.hora}\nEstado: ${diagnostico.estado}"
-        holder.editar.setOnClickListener { onEditarClick(diagnostico) }
-        holder.eliminar.setOnClickListener { onEliminarClick(diagnostico) }
+        holder.editar.setOnClickListener {
+            Toast.makeText(holder.itemView.context, "Editar Diagnóstico ${diagnostico.id_diagnostico}", Toast.LENGTH_SHORT).show()
+            onEditarClick(diagnostico)
+        }
+        holder.eliminar.setOnClickListener {
+            Toast.makeText(holder.itemView.context, "Eliminar Diagnóstico ${diagnostico.id_diagnostico}", Toast.LENGTH_SHORT).show()
+            onEliminarClick(diagnostico)
+        }
     }
 
     fun actualizarLista(lista: List<Diagnostico>) {

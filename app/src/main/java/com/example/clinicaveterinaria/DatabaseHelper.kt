@@ -134,6 +134,26 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
+    fun eliminarCliente(id: Long): Boolean {
+        val db = writableDatabase
+        return try {
+            db.beginTransaction()
+            db.delete(
+                "diagnosticos",
+                "id_mascota IN (SELECT id_mascota FROM mascotas WHERE id_cliente = ?)",
+                arrayOf(id.toString())
+            )
+            db.delete("mascotas", "id_cliente = ?", arrayOf(id.toString()))
+            val eliminado = db.delete("clientes", "id_cliente = ?", arrayOf(id.toString())) == 1
+            if (eliminado) db.setTransactionSuccessful()
+            eliminado
+        } catch (e: android.database.SQLException) {
+            false
+        } finally {
+            db.endTransaction()
+        }
+    }
+
     fun contarClientes(): Long {
         return android.database.DatabaseUtils.queryNumEntries(readableDatabase, "clientes")
     }
@@ -266,6 +286,21 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
+    fun eliminarMascota(id_mascota: Int): Boolean {
+        val db = writableDatabase
+        return try {
+            db.beginTransaction()
+            db.delete("diagnosticos", "id_mascota = ?", arrayOf(id_mascota.toString()))
+            val eliminado = db.delete("mascotas", "id_mascota = ?", arrayOf(id_mascota.toString())) == 1
+            if (eliminado) db.setTransactionSuccessful()
+            eliminado
+        } catch (e: android.database.SQLException) {
+            false
+        } finally {
+            db.endTransaction()
+        }
+    }
+
     fun registrarDiagnostico(id_mascota: Int, id_personal: Int, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Long {
         return try {
             val db = writableDatabase
@@ -348,6 +383,18 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
         return try {
             writableDatabase.update("diagnosticos", valores, "id_diagnostico = ?", arrayOf(id_diagnostico.toString())) == 1
+        } catch (e: android.database.SQLException) {
+            false
+        }
+    }
+
+    fun eliminarDiagnostico(id_diagnostico: Int): Boolean {
+        return try {
+            writableDatabase.delete(
+                "diagnosticos",
+                "id_diagnostico = ?",
+                arrayOf(id_diagnostico.toString())
+            ) == 1
         } catch (e: android.database.SQLException) {
             false
         }

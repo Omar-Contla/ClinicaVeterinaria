@@ -169,7 +169,7 @@ class activity_editar_mascota : AppCompatActivity() {
         }
 
         guardar.setOnClickListener {
-            val campos = listOf(txtNombreMascota, txtEspecie, txtRaza, txtFechaNacimiento, txtColor, txtChip)
+            val campos = listOf(txtNombreMascota, txtEspecie, txtRaza, txtFechaNacimiento, txtColor)
             campos.forEach { it.error = null }
             val vacio = campos.firstOrNull { it.text.toString().isBlank() }
             if (vacio != null) {

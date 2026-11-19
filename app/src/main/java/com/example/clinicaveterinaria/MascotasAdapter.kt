@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 
 class MascotasAdapter(
@@ -48,8 +49,12 @@ class MascotasAdapter(
         holder.txtColor?.text = "Color: ${mascota.color}"
         holder.txtChip?.text = "Chip: ${mascota.chip}"
 
-        holder.btnEditar?.setOnClickListener { onEditarClick?.invoke(mascota) }
-        holder.btnEliminar?.setOnClickListener { onEliminarClick?.invoke(mascota) }
+        holder.btnEditar?.setOnClickListener {
+            Toast.makeText(holder.itemView.context, "Editar Mascota"+mascota.id_mascota, Toast.LENGTH_SHORT).show()
+            onEditarClick?.invoke(mascota) }
+        holder.btnEliminar?.setOnClickListener{
+            Toast.makeText(holder.itemView.context, "Eliminar Mascota"+mascota.id_mascota, Toast.LENGTH_SHORT).show()
+            onEliminarClick?.invoke(mascota) }
         holder.itemView.setOnClickListener { onItemClick?.invoke(mascota) }
     }
 

@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -13,6 +14,15 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class activity_eliminar_registro : AppCompatActivity() {
+    companion object {
+        const val EXTRA_TIPO = "tipo_registro"
+        const val EXTRA_ID = "id_registro"
+        const val EXTRA_NOMBRE = "nombre_registro"
+        const val TIPO_CLIENTE = "cliente"
+        const val TIPO_MASCOTA = "mascota"
+        const val TIPO_DIAGNOSTICO = "diagnostico"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -63,6 +73,17 @@ class activity_eliminar_registro : AppCompatActivity() {
         val abrirMenu = findViewById<TextView>(R.id.btnMenu)
         val cancelar = findViewById<Button>(R.id.btnCancelar)
         val confirmar = findViewById<Button>(R.id.btnConfirmar)
+        val tipo = intent.getStringExtra(EXTRA_TIPO)
+        val id = intent.getLongExtra(EXTRA_ID, -1L)
+        val nombre = intent.getStringExtra(EXTRA_NOMBRE).orEmpty()
+        val mensaje = findViewById<TextView>(R.id.mensajeConfirmacion)
+
+        if (tipo !in setOf(TIPO_CLIENTE, TIPO_MASCOTA, TIPO_DIAGNOSTICO) || id < 1L) {
+            Toast.makeText(this, R.string.registro_error_eliminar, Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
+        mensaje.text = getString(R.string.registro_confirmar_eliminar, nombre)
 
         logo.setOnClickListener {
             val activityInicio = Intent(this, MenuPrincipal::class.java)
@@ -105,7 +126,27 @@ class activity_eliminar_registro : AppCompatActivity() {
         }
 
         confirmar.setOnClickListener {
-            finish()
+            confirmar.isEnabled = false
+            val db = DatabaseHelper(this)
+            val eliminado = try {
+                when (tipo) {
+                    TIPO_CLIENTE -> db.eliminarCliente(id)
+                    TIPO_MASCOTA -> db.eliminarMascota(id.toInt())
+                    TIPO_DIAGNOSTICO -> db.eliminarDiagnostico(id.toInt())
+                    else -> false
+                }
+            } catch (e: android.database.SQLException) {
+                false
+            } finally {
+                db.close()
+            }
+            if (eliminado) {
+                Toast.makeText(this, R.string.registro_eliminado, Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                confirmar.isEnabled = true
+                Toast.makeText(this, R.string.registro_error_eliminar, Toast.LENGTH_LONG).show()
+            }
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
