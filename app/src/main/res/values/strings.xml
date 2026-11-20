@@ -163,4 +163,18 @@ Pulsa + para agregar un diagnóstico.</string>
     <string name="seleccionar_personal">Seleccione un personal…</string>
     <string name="sin_personal_registrado">No hay personal registrado</string>
     <string name="error_seleccionar_personal">Por favor, seleccione un personal registrado</string>
+    <string name="ajustes_iniciar_sesion">Vuelve a iniciar sesión para editar tu perfil.</string>
+    <string name="ajustes_usuario_espacios">El usuario no debe contener espacios.</string>
+    <string name="ajustes_usuario_ocupado">Ese usuario ya está registrado.</string>
+    <string name="ajustes_guardados">Perfil actualizado correctamente.</string>
+    <string name="recuperar_usuario">Usuario registrado</string>
+    <string name="recuperar_correo">Correo registrado</string>
+    <string name="recuperar_nueva">Nueva contraseña</string>
+    <string name="recuperar_confirmar">Confirmar nueva contraseña</string>
+    <string name="recuperar_guardar">Cambiar contraseña</string>
+    <string name="recuperar_volver">Volver a iniciar sesión</string>
+    <string name="recuperar_no_coinciden">Las contraseñas no coinciden.</string>
+    <string name="recuperar_exito">Contraseña actualizada. Inicia sesión con tu nueva contraseña.</string>
+    <string name="recuperar_error">No se pudo cambiar. Verifica el usuario y el correo registrado.</string>
+    <string name="perfil_error_guardar">No se pudo guardar el perfil. Intenta de nuevo.</string>
 </resources>

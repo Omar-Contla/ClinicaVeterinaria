@@ -47,10 +47,13 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
             val sql="""
             INSERT INTO personal
             (nombre,apellidos,direccion,telefono,correo,usuario,contrasena)
-            VALUES(?,?,?,?,?,?,?)
+            SELECT ?, ?, ?, ?, ?, ?, ?
+            WHERE NOT EXISTS (SELECT 1 FROM personal WHERE usuario = ? COLLATE NOCASE)
         """.trimIndent()
-            db.execSQL(sql, arrayOf(nombre,apellidos,direccion,telefono,correo,usuario,contrasena))
-            true
+            db.compileStatement(sql).use { registro ->
+                registro.bindAllArgsAsStrings(arrayOf(nombre, apellidos, direccion, telefono, correo, usuario, contrasena, usuario))
+                registro.executeInsert() != -1L
+            }
         }catch (e: android.database.SQLException){
             false
         }finally {
@@ -400,6 +403,38 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
+    fun obtenerIdPersonal(usuario: String, contrasena: String): Int? {
+        readableDatabase.rawQuery(
+            "SELECT id_personal FROM personal WHERE usuario = ? AND contrasena = ? ORDER BY id_personal DESC LIMIT 1",
+            arrayOf(usuario, contrasena)
+        ).use { cursor ->
+            return if (cursor.moveToFirst()) cursor.getInt(0) else null
+        }
+    }
+
+    fun resolverIdPersonalDeSesion(idPersonal: Int): Int {
+        if (idPersonal <= 0) return idPersonal
+        readableDatabase.rawQuery(
+            """
+            SELECT nuevo.id_personal
+            FROM personal AS actual JOIN personal AS nuevo
+                ON nuevo.usuario = actual.usuario AND nuevo.contrasena = actual.contrasena
+            WHERE actual.id_personal = ?
+            ORDER BY nuevo.id_personal DESC LIMIT 1
+            """.trimIndent(),
+            arrayOf(idPersonal.toString())
+        ).use { cursor ->
+            return if (cursor.moveToFirst()) cursor.getInt(0) else idPersonal
+        }
+    }
+
+    fun usuarioOcupado(usuario: String, idPersonal: Int): Boolean {
+        readableDatabase.rawQuery(
+            "SELECT 1 FROM personal WHERE usuario = ? COLLATE NOCASE AND id_personal != ?",
+            arrayOf(usuario, idPersonal.toString())
+        ).use { return it.moveToFirst() }
+    }
+
     fun obtenerPersonal(idPersonal: Int = 1): Personal? {
         asegurarUsuarioPorDefecto()
         readableDatabase.rawQuery("SELECT * FROM personal WHERE id_personal = ?", arrayOf(idPersonal.toString())).use { cursor ->
@@ -429,6 +464,10 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
     ): Boolean {
         asegurarUsuarioPorDefecto()
         val db = writableDatabase
+        if (nombre.isBlank() || apellidos.isBlank() || usuario.isBlank() ||
+            !android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches() ||
+            usuarioOcupado(usuario, idPersonal) ||
+            (contrasenaNueva != null && contrasenaNueva.isBlank())) return false
         var passwordCorrect = false
         db.rawQuery("SELECT contrasena FROM personal WHERE id_personal = ?", arrayOf(idPersonal.toString())).use { cursor ->
             if (cursor.moveToFirst()) {
@@ -454,6 +493,71 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
             db.update("personal", valores, "id_personal = ?", arrayOf(idPersonal.toString())) == 1
         } catch (e: android.database.SQLException) {
             false
+        }
+    }
+
+    fun actualizarPerfil(
+        idPersonal: Int,
+        nombre: String,
+        apellidos: String,
+        direccion: String,
+        telefono: String,
+        correo: String,
+        usuario: String
+    ): Boolean {
+        if (idPersonal <= 0 || nombre.isBlank() || apellidos.isBlank() || direccion.isBlank() ||
+            telefono.isBlank() || usuario.isBlank() ||
+            usuario.any { it.isWhitespace() } || correo.isBlank()) return false
+        return try {
+            val valores = ContentValues().apply {
+                put("nombre", nombre)
+                put("apellidos", apellidos)
+                put("direccion", direccion)
+                put("telefono", telefono)
+                put("correo", correo)
+                put("usuario", usuario)
+            }
+            // Mantener el mismo usuario es válido para cuentas creadas antes de impedir duplicados.
+            val filtro = "id_personal = ? AND (usuario = ? OR NOT EXISTS (" +
+                "SELECT 1 FROM personal AS otro WHERE otro.usuario = ? COLLATE NOCASE AND otro.id_personal != ?))"
+            val id = idPersonal.toString()
+            val argumentos = arrayOf(id, usuario, usuario, id)
+            val correoValido = android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()
+            if (correoValido) {
+                writableDatabase.update("personal", valores, filtro, argumentos) == 1
+            } else {
+                // Una cuenta antigua puede conservar su correo anterior sin bloquear las demás ediciones.
+                valores.remove("correo")
+                writableDatabase.update(
+                    "personal", valores, "$filtro AND trim(correo) = ?", argumentos + correo
+                ) == 1
+            }
+        } catch (e: android.database.SQLException) {
+            false
+        }
+    }
+
+    fun recuperarContrasena(usuario: String, correo: String, nuevaContrasena: String): Boolean {
+        if (usuario.isBlank() || nuevaContrasena.isBlank() ||
+            !android.util.Patterns.EMAIL_ADDRESS.matcher(correo).matches()) return false
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            val id = db.rawQuery(
+                "SELECT id_personal FROM personal WHERE usuario = ? AND correo = ? COLLATE NOCASE",
+                arrayOf(usuario.trim(), correo.trim())
+            ).use { cursor ->
+                if (cursor.count != 1 || !cursor.moveToFirst()) return false
+                cursor.getInt(0)
+            }
+            val valores = ContentValues().apply { put("contrasena", nuevaContrasena) }
+            val actualizado = db.update("personal", valores, "id_personal = ?", arrayOf(id.toString())) == 1
+            if (actualizado) db.setTransactionSuccessful()
+            return actualizado
+        } catch (e: android.database.SQLException) {
+            return false
+        } finally {
+            db.endTransaction()
         }
     }
 }

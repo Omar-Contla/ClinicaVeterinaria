@@ -1,126 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_pantalla"
-    tools:context=".activity_recuperar_contrasena">
-    <ImageView
-        android:layout_width="280dp"
-        android:layout_height="280dp"
-        android:src="@drawable/logoveterinaria"
-        android:alpha="0.10"
-        android:scaleType="fitCenter"
-        android:importantForAccessibility="no"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <ImageView
-        android:id="@+id/imgLogoVeterinaria"
-        android:layout_width="125dp"
-        android:layout_height="125dp"
-        android:src="@drawable/logoveterinaria"
-        android:contentDescription="@string/ui_img_logo_veterinaria_contentdescription"
-        android:layout_marginTop="42dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:background="@drawable/bg_logo"
-        android:padding="20dp"
-        android:elevation="3dp" />
-
-    <TextView
-        android:id="@+id/tituloRecuperar"
-        android:layout_width="wrap_content"
+    android:fillViewport="true"
+    android:background="@drawable/bg_pantalla">
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/ui_titulo_recuperar_text"
-        android:textColor="#163F3B"
-        android:textSize="20sp"
-        android:fontFamily="sans-serif-medium"
-        android:layout_marginTop="20dp"
-        app:layout_constraintTop_toBottomOf="@id/imgLogoVeterinaria"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/lblCorreoRecuperacion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/ui_lbl_correo_recuperacion_text"
-        android:textColor="#315851"
-        android:textSize="16sp"
-        android:fontFamily="sans-serif-medium"
-        android:layout_marginStart="48dp"
-        android:layout_marginTop="40dp"
-        android:labelFor="@id/txtCorreoRecuperacion"
-        app:layout_constraintTop_toBottomOf="@id/tituloRecuperar"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <EditText
-        android:id="@+id/txtCorreoRecuperacion"
-        android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:background="@drawable/bg_campo"
-        android:textColor="#163F3B"
-        android:textSize="16sp"
-        android:padding="9dp"
-        android:inputType="textEmailAddress"
-        android:singleLine="true"
-        android:layout_marginStart="48dp"
-        android:layout_marginEnd="48dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/lblCorreoRecuperacion"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:importantForAutofill="no"
-        android:paddingStart="14dp"
-        android:paddingEnd="14dp" />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnRecuperar"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:text=""
-        android:textColor="#FFFFFF"
-        android:textSize="13sp"
-        android:fontFamily="sans-serif-medium"
-        android:textAllCaps="false"
-        android:background="@drawable/bg_boton"
-        android:backgroundTint="@null"
-        android:padding="0dp"
-        android:minHeight="0dp"
-        android:minWidth="0dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="38dp"
-        android:layout_marginEnd="38dp"
-        android:layout_marginTop="65dp"
-        app:layout_constraintTop_toBottomOf="@id/txtCorreoRecuperacion"
-        android:textStyle="bold"
-        android:elevation="2dp"
-        android:stateListAnimator="@null" />
-
-    <TextView
-        android:id="@+id/lblRegresarInicio"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:text="@string/ui_lbl_regresar_inicio_text"
-        android:textColor="#00776C"
-        android:textSize="13sp"
-        android:fontFamily="sans-serif"
-        android:gravity="center_vertical"
-        android:clickable="true"
-        android:focusable="true"
-        android:layout_marginBottom="28dp"
-        android:layout_marginEnd="30dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:minWidth="48dp"
-        android:textStyle="bold" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:orientation="vertical"
+        android:padding="28dp">
+        <ImageView
+            android:id="@+id/imgLogoVeterinaria"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:src="@drawable/logoveterinaria"
+            android:contentDescription="@string/ui_img_logo_veterinaria_contentdescription" />
+        <TextView
+            android:id="@+id/tituloRecuperar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ui_titulo_recuperar_text"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#163F3B"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/txtUsuarioRecuperacion"
+            android:text="@string/recuperar_usuario"
+            android:textColor="#315851"
+            android:layout_marginBottom="6dp" />
+        <EditText
+            android:id="@+id/txtUsuarioRecuperacion"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_campo"
+            android:paddingHorizontal="14dp"
+            android:textColor="#163F3B"
+            android:textSize="16sp"
+            android:singleLine="true"
+            android:inputType="text"
+            android:importantForAutofill="no"
+            android:saveEnabled="true" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/txtCorreoRecuperacion"
+            android:text="@string/recuperar_correo"
+            android:textColor="#315851"
+            android:layout_marginBottom="6dp" />
+        <EditText
+            android:id="@+id/txtCorreoRecuperacion"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_campo"
+            android:paddingHorizontal="14dp"
+            android:textColor="#163F3B"
+            android:textSize="16sp"
+            android:singleLine="true"
+            android:inputType="textEmailAddress"
+            android:importantForAutofill="no"
+            android:saveEnabled="true" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/txtNuevaClaveRecuperacion"
+            android:text="@string/recuperar_nueva"
+            android:textColor="#315851"
+            android:layout_marginBottom="6dp" />
+        <EditText
+            android:id="@+id/txtNuevaClaveRecuperacion"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_campo"
+            android:paddingHorizontal="14dp"
+            android:textColor="#163F3B"
+            android:textSize="16sp"
+            android:singleLine="true"
+            android:inputType="textPassword"
+            android:importantForAutofill="no"
+            android:saveEnabled="false" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@id/txtConfirmarClaveRecuperacion"
+            android:text="@string/recuperar_confirmar"
+            android:textColor="#315851"
+            android:layout_marginBottom="6dp" />
+        <EditText
+            android:id="@+id/txtConfirmarClaveRecuperacion"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_campo"
+            android:paddingHorizontal="14dp"
+            android:textColor="#163F3B"
+            android:textSize="16sp"
+            android:singleLine="true"
+            android:inputType="textPassword"
+            android:importantForAutofill="no"
+            android:saveEnabled="false" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnRecuperar"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="@string/recuperar_guardar"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_boton"
+            android:backgroundTint="@null" />
+        <TextView
+            android:id="@+id/lblRegresarInicio"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:text="@string/recuperar_volver"
+            android:textColor="#00776C"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+</ScrollView>

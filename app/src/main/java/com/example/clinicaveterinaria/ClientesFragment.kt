@@ -60,11 +60,7 @@ class ClientesFragment : Fragment() {
             startActivity(Intent(requireContext(), activity_nuevo_cliente::class.java))
         }
 
-        rootView.findViewById<TextView>(R.id.btnVolverInicio)?.setOnClickListener {
-            (activity as? MenuPrincipal)?.selectTab(R.id.nav_home)
-        }
-
-        rootView.findViewById<ImageView>(R.id.imgLogoVeterinaria)?.setOnClickListener {
+rootView.findViewById<ImageView>(R.id.imgLogoVeterinaria)?.setOnClickListener {
             (activity as? MenuPrincipal)?.selectTab(R.id.nav_home)
         }
 

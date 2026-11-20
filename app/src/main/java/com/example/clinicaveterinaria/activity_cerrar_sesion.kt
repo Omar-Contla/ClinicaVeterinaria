@@ -18,17 +18,7 @@ class activity_cerrar_sesion : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_cerrar_sesion)
 
-        val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
-        volverInicio.setOnClickListener {
-            val activityInicio = Intent(this, MenuPrincipal::class.java)
-            activityInicio.putExtra("target_tab", R.id.nav_home)
-            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            startActivity(activityInicio)
-            finish()
-        }
-
-
-        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
         bottomNav?.selectedItemId = R.id.nav_ajustes
         bottomNav?.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -117,6 +107,7 @@ class activity_cerrar_sesion : AppCompatActivity() {
         }
 
         confirmar.setOnClickListener {
+            getSharedPreferences("sesion_clinica", MODE_PRIVATE).edit().clear().apply()
             val activityLogin = Intent(this, activity_login::class.java)
             activityLogin.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(activityLogin)

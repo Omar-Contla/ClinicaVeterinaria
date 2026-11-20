@@ -40,13 +40,17 @@ class activity_login : AppCompatActivity() {
 
         ingresar.setOnClickListener {
             val usernameText = usuario.text.toString().trim()
-            val passwordText = contrasena.text.toString().trim()
+            val passwordText = contrasena.text.toString()
             if (usernameText.isEmpty() || passwordText.isEmpty()) {
                 Toast.makeText(this, "Por favor, ingrese un nombre de usuario y contraseña", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             } else {
                 val isValidUser = dbHelper.validarUsuario(usernameText, passwordText)
                 if (isValidUser) {
+                    val userId = dbHelper.obtenerIdPersonal(usernameText, passwordText)
+                    if (userId == null) return@setOnClickListener
+                    getSharedPreferences("sesion_clinica", MODE_PRIVATE).edit()
+                        .putInt("id_personal", userId).apply()
                     Toast.makeText(this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, MenuPrincipal::class.java)
                     startActivity(intent)

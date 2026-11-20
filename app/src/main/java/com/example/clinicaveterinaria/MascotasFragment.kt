@@ -68,11 +68,7 @@ class MascotasFragment : Fragment() {
             startActivity(Intent(requireContext(), activity_nueva_mascota::class.java))
         }
 
-        view.findViewById<TextView>(R.id.btnVolverInicio)?.setOnClickListener {
-            (activity as? MenuPrincipal)?.selectTab(R.id.nav_home)
-        }
-
-        view.findViewById<ImageView>(R.id.imgLogoVeterinaria)?.setOnClickListener {
+view.findViewById<ImageView>(R.id.imgLogoVeterinaria)?.setOnClickListener {
             (activity as? MenuPrincipal)?.selectTab(R.id.nav_home)
         }
 

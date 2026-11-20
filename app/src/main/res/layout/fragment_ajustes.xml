@@ -6,6 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
     android:background="@drawable/bg_pantalla"
     tools:context=".AjustesFragment">
 
@@ -48,24 +49,8 @@
         app:autoSizeMaxTextSize="20sp"
         app:autoSizeStepGranularity="1sp"
         app:layout_constraintStart_toEndOf="@id/imgLogoVeterinaria"
-        app:layout_constraintEnd_toStartOf="@id/btnVolverInicio"
+        app:layout_constraintEnd_toStartOf="@id/btnMenu"
         app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/btnVolverInicio"
-        android:layout_width="56dp"
-        android:layout_height="48dp"
-        android:text="@string/volver_inicio_boton"
-        android:contentDescription="@string/volver_inicio_descripcion"
-        android:textColor="#00796B"
-        android:textSize="13sp"
-        android:fontFamily="sans-serif-medium"
-        android:gravity="center"
-        android:background="?attr/selectableItemBackground"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnMenu" />
 
     <TextView
         android:id="@+id/btnMenu"
@@ -98,59 +83,10 @@
         app:layout_constraintStart_toStartOf="parent"
         android:textStyle="bold" />
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnCerrarSesion"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:text="@string/ui_btn_cerrar_sesion_text"
-        android:textColor="#165C50"
-        android:textSize="13sp"
-        android:fontFamily="sans-serif-medium"
-        android:textAllCaps="false"
-        android:background="@drawable/bg_boton_secundario"
-        android:backgroundTint="@null"
-        android:padding="0dp"
-        android:minHeight="0dp"
-        android:minWidth="0dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="20dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        android:textStyle="bold"
-        android:elevation="2dp"
-        android:stateListAnimator="@null" />
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btnGuardar"
-        android:layout_width="0dp"
-        android:layout_height="48dp"
-        android:text="@string/ui_btn_guardar_text"
-        android:textColor="#165C50"
-        android:textSize="13sp"
-        android:fontFamily="sans-serif-medium"
-        android:textAllCaps="false"
-        android:background="@drawable/bg_boton_secundario"
-        android:backgroundTint="@null"
-        android:padding="0dp"
-        android:minHeight="0dp"
-        android:minWidth="0dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="16dp"
-        app:layout_constraintBottom_toTopOf="@id/btnCerrarSesion"
-        android:textStyle="bold"
-        android:elevation="2dp"
-        android:stateListAnimator="@null" />
-
     <ScrollView
         android:id="@+id/contenido"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
         android:clipToPadding="false"
         android:paddingBottom="8dp"
         android:layout_marginStart="20dp"
@@ -158,7 +94,7 @@
         android:layout_marginTop="8dp"
         android:layout_marginBottom="8dp"
         app:layout_constraintTop_toBottomOf="@id/tituloPantalla"
-        app:layout_constraintBottom_toTopOf="@id/btnGuardar"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -233,6 +169,74 @@
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <TextView
+                android:id="@+id/lblDireccionAjustes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_direccion_cliente_text"
+                android:textColor="#315851"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtDireccionAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtApellidosAjustes" />
+
+            <EditText
+                android:id="@+id/txtDireccionAjustes"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="textPostalAddress"
+                android:singleLine="true"
+                android:text=""
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#163F3B"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblDireccionAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/lblTelefonoAjustes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ui_lbl_telefono_cliente_text"
+                android:textColor="#315851"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginTop="14dp"
+                android:labelFor="@id/txtTelefonoAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtDireccionAjustes" />
+
+            <EditText
+                android:id="@+id/txtTelefonoAjustes"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:inputType="phone"
+                android:singleLine="true"
+                android:text=""
+                android:importantForAutofill="no"
+                android:background="@drawable/bg_campo"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:textColor="#163F3B"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif"
+                android:layout_marginTop="3dp"
+                app:layout_constraintTop_toBottomOf="@id/lblTelefonoAjustes"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
                 android:id="@+id/lblCorreoAjustes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -243,7 +247,7 @@
                 android:layout_marginTop="14dp"
                 android:labelFor="@id/txtCorreoAjustes"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtApellidosAjustes" />
+                app:layout_constraintTop_toBottomOf="@id/txtTelefonoAjustes" />
 
             <EditText
                 android:id="@+id/txtCorreoAjustes"
@@ -300,114 +304,51 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <TextView
-                android:id="@+id/lblContrasenaActual"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_lbl_contrasena_actual_text"
-                android:textColor="#315851"
-                android:textSize="14sp"
-                android:fontFamily="sans-serif-medium"
-                android:layout_marginTop="14dp"
-                android:labelFor="@id/txtContrasenaActual"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtUsuarioAjustes" />
-
-            <EditText
-                android:id="@+id/txtContrasenaActual"
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnGuardar"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:inputType="textPassword"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
-                android:background="@drawable/bg_campo"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
-                android:textColor="#163F3B"
+                android:text="@string/ui_btn_guardar_text"
+                android:textColor="#165C50"
                 android:textSize="13sp"
-                android:fontFamily="sans-serif"
-                android:layout_marginTop="3dp"
-                app:layout_constraintTop_toBottomOf="@id/lblContrasenaActual"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <TextView
-                android:id="@+id/lblNuevaContrasena"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_lbl_nueva_contrasena_text"
-                android:textColor="#315851"
-                android:textSize="14sp"
                 android:fontFamily="sans-serif-medium"
-                android:layout_marginTop="14dp"
-                android:labelFor="@id/txtNuevaContrasena"
+                android:textAllCaps="false"
+                android:background="@drawable/bg_boton_secundario"
+                android:backgroundTint="@null"
+                android:padding="0dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtContrasenaActual" />
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/txtUsuarioAjustes"
+                android:textStyle="bold"
+                android:elevation="2dp"
+                android:stateListAnimator="@null" />
 
-            <EditText
-                android:id="@+id/txtNuevaContrasena"
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnCerrarSesion"
                 android:layout_width="0dp"
                 android:layout_height="48dp"
-                android:inputType="textPassword"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
-                android:background="@drawable/bg_campo"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
-                android:textColor="#163F3B"
+                android:text="@string/ui_btn_cerrar_sesion_text"
+                android:textColor="#165C50"
                 android:textSize="13sp"
-                android:fontFamily="sans-serif"
-                android:layout_marginTop="3dp"
-                app:layout_constraintTop_toBottomOf="@id/lblNuevaContrasena"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <TextView
-                android:id="@+id/lblConfirmarContrasena"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_lbl_confirmar_contrasena_text"
-                android:textColor="#315851"
-                android:textSize="14sp"
                 android:fontFamily="sans-serif-medium"
-                android:layout_marginTop="14dp"
-                android:labelFor="@id/txtConfirmarContrasena"
+                android:textAllCaps="false"
+                android:background="@drawable/bg_boton_secundario"
+                android:backgroundTint="@null"
+                android:padding="0dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtNuevaContrasena" />
-
-            <EditText
-                android:id="@+id/txtConfirmarContrasena"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:inputType="textPassword"
-                android:singleLine="true"
-                android:text=""
-                android:importantForAutofill="no"
-                android:background="@drawable/bg_campo"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:paddingTop="2dp"
-                android:paddingBottom="2dp"
-                android:textColor="#163F3B"
-                android:textSize="13sp"
-                android:fontFamily="sans-serif"
-                android:layout_marginTop="3dp"
-                app:layout_constraintTop_toBottomOf="@id/lblConfirmarContrasena"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <Space
-                android:layout_width="1dp"
-                android:layout_height="8dp"
-                app:layout_constraintTop_toBottomOf="@id/txtConfirmarContrasena"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
+                app:layout_constraintTop_toBottomOf="@id/btnGuardar"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
+                android:textStyle="bold"
+                android:elevation="2dp"
+                android:stateListAnimator="@null" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
     <androidx.constraintlayout.widget.ConstraintLayout

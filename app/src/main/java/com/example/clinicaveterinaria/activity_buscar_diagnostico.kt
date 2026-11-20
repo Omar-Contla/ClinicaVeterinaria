@@ -18,17 +18,7 @@ class activity_buscar_diagnostico : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_buscar_diagnostico)
 
-        val volverInicio = findViewById<TextView>(R.id.btnVolverInicio)
-        volverInicio.setOnClickListener {
-            val activityInicio = Intent(this, MenuPrincipal::class.java)
-            activityInicio.putExtra("target_tab", R.id.nav_home)
-            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            startActivity(activityInicio)
-            finish()
-        }
-
-
-        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
+val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
         bottomNav?.selectedItemId = R.id.nav_diagnosticos
         bottomNav?.setOnItemSelectedListener { item ->
             when (item.itemId) {
