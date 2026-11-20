@@ -96,7 +96,7 @@ class DiagnosticoFragment : Fragment(R.layout.fragment_diagnostico) {
 
     override fun onResume() {
         super.onResume()
-        consulta?.let { buscarDiagnosticos(it, volverAlInicio = false) }
+        buscarDiagnosticos(consulta, volverAlInicio = false)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -104,34 +104,40 @@ class DiagnosticoFragment : Fragment(R.layout.fragment_diagnostico) {
         outState.putString(CONSULTA_GUARDADA, consulta)
     }
 
-    private fun buscarDiagnosticos(texto: String, volverAlInicio: Boolean = true) {
+    private fun buscarDiagnosticos(texto: String?, volverAlInicio: Boolean = true) {
         val pantalla = requireView()
         val lista = pantalla.findViewById<RecyclerView>(R.id.rvDiagnosticos)
         val mensaje = pantalla.findViewById<TextView>(R.id.lblDiagnosticosVacios)
         try {
             val (hayRegistros, coincidencias) = DatabaseHelper(requireContext()).use { db ->
                 val datos = db.obtenerDiagnosticos()
-                val mascotas = if (texto.isNotEmpty() && datos.isNotEmpty()) {
+                val mascotas = if (!texto.isNullOrEmpty() && datos.isNotEmpty()) {
                     db.obtenerMascotas().associate { it.id_mascota to it.nombre }
                 } else {
                     emptyMap()
                 }
-                val filtrados = if (texto.isEmpty()) datos else datos.filter { registro ->
-                    registro.id_diagnostico.toString() == texto ||
-                        registro.tipo.contains(texto, ignoreCase = true) ||
-                        registro.diagnostico.contains(texto, ignoreCase = true) ||
-                        registro.estado.contains(texto, ignoreCase = true) ||
-                        mascotas[registro.id_mascota]?.contains(texto, ignoreCase = true) == true
+                val filtrados = when {
+                    texto == null -> emptyList()
+                    texto.isEmpty() -> datos
+                    else -> datos.filter { registro ->
+                        registro.id_diagnostico.toString() == texto ||
+                            registro.tipo.contains(texto, ignoreCase = true) ||
+                            registro.diagnostico.contains(texto, ignoreCase = true) ||
+                            registro.estado.contains(texto, ignoreCase = true) ||
+                            mascotas[registro.id_mascota]?.contains(texto, ignoreCase = true) == true
+                    }
                 }
                 datos.isNotEmpty() to filtrados
             }
             consulta = texto
-            pantalla.findViewById<View>(R.id.lblIndicacionBusqueda).isVisible = false
-            lista.visibility = View.VISIBLE
             (lista.adapter as DiagnosticosAdapter).actualizarLista(coincidencias)
             if (volverAlInicio) lista.scrollToPosition(0)
+            mensaje.setText(when {
+                !hayRegistros -> R.string.diagnosticos_sin_registros
+                texto == null -> R.string.buscar_diagnostico_indicacion
+                else -> R.string.diagnosticos_sin_coincidencias
+            })
             mensaje.isVisible = coincidencias.isEmpty()
-            mensaje.setText(if (hayRegistros) R.string.diagnosticos_sin_coincidencias else R.string.diagnosticos_sin_registros)
         } catch (_: SQLException) {
             Toast.makeText(requireContext(), R.string.registro_error_cargar, Toast.LENGTH_LONG).show()
         }
