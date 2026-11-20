@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mascota_elegir_especie">Selecciona una especie</string>
+    <string name="mascota_otra_especie">Otra especie</string>
+    <string name="mascota_escribir_especie">Nombre de la especie</string>
+    <string name="mascota_elegir_nacimiento">Selecciona la fecha</string>
+    <string-array name="especies_mascota">
+        <item>Perro</item>
+        <item>Gato</item>
+        <item>Conejo</item>
+        <item>Hámster</item>
+        <item>Cobaya (cuyo)</item>
+        <item>Hurón</item>
+        <item>Ave</item>
+        <item>Tortuga</item>
+        <item>Iguana</item>
+        <item>Gecko</item>
+    </string-array>
+</resources>

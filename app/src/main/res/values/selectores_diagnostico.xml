@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostico_elegir_tipo">Selecciona el tipo de diagnóstico</string>
+    <string name="diagnostico_otro_tipo">Otro tipo</string>
+    <string name="diagnostico_escribir_tipo">Nombre del tipo de diagnóstico</string>
+    <string name="diagnostico_elegir_fecha">Selecciona la fecha</string>
+    <string name="diagnostico_elegir_hora">Selecciona la hora</string>
+    <string name="diagnostico_elegir_estado">Selecciona el estado</string>
+    <string-array name="tipos_diagnostico">
+        <item>Consulta general</item>
+        <item>Revisión médica</item>
+        <item>Control de salud</item>
+        <item>Urgencia</item>
+        <item>Seguimiento</item>
+        <item>Análisis de laboratorio</item>
+        <item>Diagnóstico por imagen</item>
+    </string-array>
+    <string-array name="estados_tratamiento">
+        <item>Pendiente</item>
+        <item>En tratamiento</item>
+        <item>Finalizado</item>
+    </string-array>
+</resources>
