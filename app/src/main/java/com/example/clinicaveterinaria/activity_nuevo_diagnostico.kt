@@ -1,5 +1,6 @@
 package com.example.clinicaveterinaria
 
+import android.app.TimePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -15,44 +16,50 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.clinicaveterinaria.activity_nueva_mascota.Companion.asignarSeleccion
+import com.example.clinicaveterinaria.activity_nueva_mascota.Companion.configurarFecha
+import com.example.clinicaveterinaria.activity_nueva_mascota.Companion.configurarLista
+import com.example.clinicaveterinaria.activity_nueva_mascota.Companion.prepararSelector
+import java.util.Calendar
+import java.util.Locale
 
 class activity_nuevo_diagnostico : AppCompatActivity() {
+    companion object {
+        internal fun AppCompatActivity.configurarSelectoresDiagnostico(
+            tipo: EditText,
+            fecha: EditText,
+            hora: EditText,
+            estado: EditText
+        ) {
+            configurarLista(
+                tipo,
+                R.string.diagnostico_elegir_tipo,
+                R.array.tipos_diagnostico,
+                R.string.diagnostico_otro_tipo to R.string.diagnostico_escribir_tipo
+            )
+            configurarFecha(fecha)
+            configurarLista(estado, R.string.diagnostico_elegir_estado, R.array.estados_tratamiento)
+
+            hora.prepararSelector()
+            hora.setOnClickListener {
+                val ahora = Calendar.getInstance()
+                val guardada = Regex("([01]?[0-9]|2[0-3]):([0-5][0-9])(?::[0-5][0-9])?")
+                    .matchEntire(hora.text.toString().trim())
+                val horas = guardada?.groupValues?.get(1)?.toInt() ?: ahora.get(Calendar.HOUR_OF_DAY)
+                val minutos = guardada?.groupValues?.get(2)?.toInt() ?: ahora.get(Calendar.MINUTE)
+                TimePickerDialog(this, { _, horaElegida, minutoElegido ->
+                    hora.asignarSeleccion(String.format(Locale.ROOT, "%02d:%02d", horaElegida, minutoElegido))
+                }, horas, minutos, true).show()
+            }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_nuevo_diagnostico)
 
-        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
-        bottomNav?.selectedItemId = R.id.nav_diagnosticos
-        bottomNav?.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> {
-                    val intent = Intent(this, MenuPrincipal::class.java)
-                    intent.putExtra("target_tab", R.id.nav_home)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                    startActivity(intent)
-                    finish()
-                    true
-                }
-                R.id.nav_clientes -> {
-                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_clientes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-                    finish()
-                    true
-                }
-                R.id.nav_mascotas -> {
-                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_mascotas).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-                    finish()
-                    true
-                }
-                R.id.nav_diagnosticos -> true
-                R.id.nav_ajustes -> {
-                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-                    finish()
-                    true
-                }
-                else -> false
-            }
-        }
+        MenuPrincipal.configurarNavegacionFormulario(this, R.id.nav_diagnosticos)
 
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)
@@ -107,11 +114,7 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
         spnPersonalDiagnostico.adapter = adapterPersonal
 
         logo.setOnClickListener {
-            val activityInicio = Intent(this, MenuPrincipal::class.java)
-            activityInicio.putExtra("target_tab", R.id.nav_home)
-            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            startActivity(activityInicio)
-            finish()
+            MenuPrincipal.volverASeccion(this, R.id.nav_home)
         }
 
         menuNuevoCliente.setOnClickListener {
@@ -128,27 +131,30 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
 
         menuAjustes.setOnClickListener {
             menuOpciones.visibility = View.GONE
-            val activityAjustes = Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            startActivity(activityAjustes)
+            MenuPrincipal.volverASeccion(this, R.id.nav_ajustes)
         }
 
+        val tipo = findViewById<EditText>(R.id.txtTipoDiagnostico)
+        val fecha = findViewById<EditText>(R.id.txtFecha)
+        val hora = findViewById<EditText>(R.id.txtHora)
+        val estado = findViewById<EditText>(R.id.txtEstadoTratamiento)
+        configurarSelectoresDiagnostico(tipo, fecha, hora, estado)
+
         guardar.setOnClickListener {
-            val tipo = findViewById<EditText>(R.id.txtTipoDiagnostico)
             val sintomas = findViewById<EditText>(R.id.txtSintomas)
             val temperatura = findViewById<EditText>(R.id.txtTemperatura)
             val peso = findViewById<EditText>(R.id.txtPeso)
             val diagnostico = findViewById<EditText>(R.id.txtDiagnostico)
             val gravedad = findViewById<EditText>(R.id.txtGravedad)
-            val fecha = findViewById<EditText>(R.id.txtFecha)
-            val hora = findViewById<EditText>(R.id.txtHora)
-            val estado = findViewById<EditText>(R.id.txtEstadoTratamiento)
 
             val campos = listOf(tipo, sintomas, temperatura, peso, diagnostico, gravedad, fecha, hora, estado)
             campos.forEach { it.error = null }
             val vacio = campos.firstOrNull { it.text.toString().isBlank() }
             if (vacio != null) {
                 vacio.error = getString(R.string.cliente_campo_requerido)
-                vacio.requestFocus()
+                if (!vacio.requestFocus()) {
+                    vacio.requestRectangleOnScreen(android.graphics.Rect(0, 0, vacio.width, vacio.height))
+                }
                 return@setOnClickListener
             }
 
@@ -189,9 +195,8 @@ class activity_nuevo_diagnostico : AppCompatActivity() {
             }
             if (resultado > 0) {
                 Toast.makeText(this, R.string.registro_guardado, Toast.LENGTH_SHORT).show()
-                val menu = Intent(this, MenuPrincipal::class.java)
-                menu.putExtra("target_tab", R.id.nav_diagnosticos)
-                menu.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                val menu = MenuPrincipal.intentSeccion(this, R.id.nav_diagnosticos)
+                    .putExtra(DiagnosticoFragment.MOSTRAR_TODOS, true)
                 startActivity(menu)
                 finish()
             } else {

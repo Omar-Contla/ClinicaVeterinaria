@@ -5,19 +5,133 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_pantalla"
+    android:focusableInTouchMode="true"
     tools:context=".DiagnosticoFragment">
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:text="Diagnósticos"
-        android:textAlignment="center"
-        android:textColor="#163F3B"
-        android:textSize="24sp"
-        android:textStyle="bold"
+    <ImageView
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:src="@drawable/logoveterinaria"
+        android:alpha="0.10"
+        android:scaleType="fitCenter"
+        android:importantForAccessibility="no"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgLogoVeterinaria"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/logoveterinaria"
+        android:contentDescription="@string/ui_img_logo_veterinaria_contentdescription"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/lblClinica"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:text="@string/ui_lbl_clinica_text"
+        android:textColor="#163F3B"
+        android:textSize="22sp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center_vertical"
+        android:maxLines="1"
+        app:autoSizeTextType="uniform"
+        app:autoSizeMinTextSize="14sp"
+        app:autoSizeMaxTextSize="20sp"
+        app:autoSizeStepGranularity="1sp"
+        app:layout_constraintStart_toEndOf="@id/imgLogoVeterinaria"
+        app:layout_constraintEnd_toStartOf="@id/btnMenu"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/btnMenu"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:text="@string/ui_btn_menu_text"
+        android:textColor="#315851"
+        android:textSize="26sp"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:contentDescription="@string/ui_btn_menu_contentdescription"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/txtBuscar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_campo"
+        android:hint="@string/buscar_diagnostico_hint"
+        android:inputType="text"
+        android:singleLine="true"
+        android:textColor="#163F3B"
+        android:textColorHint="#4F716A"
+        android:fontFamily="sans-serif"
+        android:textSize="20sp"
+        android:paddingStart="44dp"
+        android:paddingEnd="14dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/btnMenu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:importantForAutofill="no"
+        android:imeOptions="actionSearch" />
+
+    <ImageView
+        android:id="@+id/imgBuscar"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:src="@drawable/ic_buscar"
+        android:importantForAccessibility="no"
+        android:layout_marginStart="8dp"
+        app:layout_constraintTop_toTopOf="@id/txtBuscar"
+        app:layout_constraintBottom_toBottomOf="@id/txtBuscar"
+        app:layout_constraintStart_toStartOf="@id/txtBuscar" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnBuscarDiagnostico"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_boton"
+        android:backgroundTint="@null"
+        android:text="@string/buscar_diagnostico_boton"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif-medium"
+        android:textAllCaps="false"
+        app:layout_constraintTop_toBottomOf="@id/txtBuscar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:textStyle="bold"
+        android:elevation="2dp"
+        android:stateListAnimator="@null" />
+
+    <TextView
+        android:id="@+id/lblIndicacionBusqueda"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginTop="28dp"
+        android:text="@string/buscar_diagnostico_indicacion"
+        android:textColor="#315851"
+        android:textSize="16sp"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/btnBuscarDiagnostico"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
@@ -31,12 +145,14 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView"
+        android:layout_marginTop="12dp"
+        android:visibility="invisible"
+        app:layout_constraintTop_toBottomOf="@id/btnBuscarDiagnostico"
         tools:listitem="@layout/item_diagnostico" />
 
-    <!-- Botón Flotante para Agregar Diagnóstico -->
     <TextView
         android:id="@+id/lblDiagnosticosVacios"
+        android:accessibilityLiveRegion="polite"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="32dp"
@@ -57,9 +173,81 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:contentDescription="Agregar diagnóstico"
+        android:contentDescription="@string/ui_menu_nuevo_diagnostico_text"
         app:srcCompat="@android:drawable/ic_input_add"
+        app:backgroundTint="#00897B"
+        app:tint="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/menuOpciones"
+        android:layout_width="150dp"
+        android:layout_height="192dp"
+        android:background="@drawable/bg_panel"
+        android:elevation="12dp"
+        android:visibility="gone"
+        android:layout_marginEnd="10dp"
+        app:layout_constraintTop_toBottomOf="@id/btnMenu"
+        app:layout_constraintEnd_toEndOf="parent">
+        <TextView
+            android:id="@+id/menuNuevoCliente"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_menu_nuevo_cliente_text"
+            android:textColor="#315851"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/menuNuevaMascota"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_menu_nueva_mascota_text"
+            android:textColor="#315851"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="48dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/menuNuevoDiagnostico"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_menu_nuevo_diagnostico_text"
+            android:textColor="#315851"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="96dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/menuAjustes"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/ui_btn_ajustes_contentdescription"
+            android:textColor="#315851"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginTop="144dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

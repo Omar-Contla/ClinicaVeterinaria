@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.clinicaveterinaria.activity_nueva_mascota.Companion.configurarSelectoresMascota
 
 class activity_editar_mascota : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,41 +24,7 @@ class activity_editar_mascota : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_editar_mascota)
 
-        val bottomNav = findViewById<com.google.android.material.bottomnavigation.BottomNavigationView>(R.id.bottom_navigation)
-        bottomNav?.selectedItemId = R.id.nav_mascotas
-        bottomNav?.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> {
-                    val intent = Intent(this, MenuPrincipal::class.java)
-                    intent.putExtra("target_tab", R.id.nav_home)
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                    startActivity(intent)
-                    finish()
-                    true
-                }
-                R.id.nav_clientes -> {
-                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_clientes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-                    finish()
-                    true
-                }
-                R.id.nav_mascotas -> {
-                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_mascotas).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-                    finish()
-                    true
-                }
-                R.id.nav_diagnosticos -> {
-                    startActivity(Intent(this, activity_buscar_diagnostico::class.java))
-                    finish()
-                    true
-                }
-                R.id.nav_ajustes -> {
-                    startActivity(Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-                    finish()
-                    true
-                }
-                else -> false
-            }
-        }
+        MenuPrincipal.configurarNavegacionFormulario(this, R.id.nav_mascotas)
 
         val logo = findViewById<ImageView>(R.id.imgLogoVeterinaria)
         val menuNuevoCliente = findViewById<TextView>(R.id.menuNuevoCliente)
@@ -82,6 +49,7 @@ class activity_editar_mascota : AppCompatActivity() {
         val rbEsterilizadoSi = findViewById<RadioButton>(R.id.rbEsterilizadoSi)
         val rbEsterilizadoNo = findViewById<RadioButton>(R.id.rbEsterilizadoNo)
 
+        configurarSelectoresMascota(txtEspecie, txtFechaNacimiento)
         txtIdMascota.isEnabled = false
 
         val dbClientes = DatabaseHelper(this)
@@ -143,11 +111,7 @@ class activity_editar_mascota : AppCompatActivity() {
         }
 
         logo.setOnClickListener {
-            val activityInicio = Intent(this, MenuPrincipal::class.java)
-            activityInicio.putExtra("target_tab", R.id.nav_home)
-            activityInicio.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            startActivity(activityInicio)
-            finish()
+            MenuPrincipal.volverASeccion(this, R.id.nav_home)
         }
 
         menuNuevoCliente.setOnClickListener {
@@ -164,8 +128,7 @@ class activity_editar_mascota : AppCompatActivity() {
 
         menuAjustes.setOnClickListener {
             menuOpciones.visibility = View.GONE
-            val activityAjustes = Intent(this, MenuPrincipal::class.java).putExtra("target_tab", R.id.nav_ajustes).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            startActivity(activityAjustes)
+            MenuPrincipal.volverASeccion(this, R.id.nav_ajustes)
         }
 
         guardar.setOnClickListener {

@@ -58,11 +58,6 @@
             android:theme="@style/Theme.ClinicaVeterinaria"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity_buscar_diagnostico"
-            android:exported="false"
-            android:theme="@style/Theme.ClinicaVeterinaria"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".activity_editar_cliente"
             android:exported="false"
             android:theme="@style/Theme.ClinicaVeterinaria"

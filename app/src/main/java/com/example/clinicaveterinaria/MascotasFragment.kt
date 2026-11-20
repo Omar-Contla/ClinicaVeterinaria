@@ -58,7 +58,7 @@ class MascotasFragment : Fragment() {
                 })
             },
             onItemClick = {
-                startActivity(Intent(requireContext(), activity_buscar_diagnostico::class.java))
+                (requireActivity() as MenuPrincipal).selectTab(R.id.nav_diagnosticos)
             })
         rvMascotas.adapter = mascotaAdapter
         buscar = view.findViewById(R.id.txtBuscar)
