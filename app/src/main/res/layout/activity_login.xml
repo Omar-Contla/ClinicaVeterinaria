@@ -46,6 +46,7 @@
         app:layout_constraintTop_toBottomOf="@id/imgLogoVeterinaria"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        android:letterSpacing="0.04"
         android:textStyle="bold" />
 
     <TextView
