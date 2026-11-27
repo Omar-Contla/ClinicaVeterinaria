@@ -42,7 +42,7 @@ class DiagnosticosAdapter(
         holder.gravedad.text = "Gravedad: ${diagnostico.gravedad}"
         holder.fecha.text = "Fecha: ${diagnostico.fecha}"
         holder.tratamiento.visibility = View.VISIBLE
-        holder.tratamiento.text = "Diagnóstico: ${diagnostico.diagnostico}\nPersonal: ${diagnostico.id_personal}\nHora: ${diagnostico.hora}\nEstado: ${diagnostico.estado}"
+        holder.tratamiento.text = "Diagnóstico: ${diagnostico.diagnostico}\nPersonal: ${diagnostico.personal}\nHora: ${diagnostico.hora}\nEstado: ${diagnostico.estado}"
         holder.editar.setOnClickListener {
             Toast.makeText(holder.itemView.context, "Editar Diagnóstico ${diagnostico.id_diagnostico}", Toast.LENGTH_SHORT).show()
             onEditarClick(diagnostico)

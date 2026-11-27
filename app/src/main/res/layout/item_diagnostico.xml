@@ -89,7 +89,7 @@
             android:textColor="#315851"
             android:textSize="12sp"
             android:fontFamily="sans-serif"
-            tools:text="Diagnóstico: Consulta&#10;Personal: 1&#10;Hora: 10:30&#10;Estado: Pendiente" />
+            tools:text="Diagnóstico: Consulta&#10;Personal: Veterinario&#10;Hora: 10:30&#10;Estado: Pendiente" />
         </LinearLayout>
         <LinearLayout
             android:layout_width="0dp"

@@ -76,7 +76,7 @@
         android:textColorHint="#4F716A"
         android:fontFamily="sans-serif"
         android:textSize="20sp"
-        android:paddingStart="48dp"
+        android:paddingStart="44dp"
         android:paddingEnd="14dp"
         android:layout_marginStart="30dp"
         android:layout_marginEnd="30dp"
@@ -84,17 +84,15 @@
         app:layout_constraintTop_toBottomOf="@id/btnMenu"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:importantForAutofill="no"
-        android:imeOptions="actionSearch" />
+        android:importantForAutofill="no" />
 
-    <ImageButton
-        android:id="@+id/btnBuscarDiagnostico"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/buscar_diagnostico_boton"
-        android:scaleType="centerInside"
+    <ImageView
+        android:id="@+id/imgBuscar"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:src="@drawable/ic_buscar"
+        android:contentDescription="@string/ui_txt_buscar_hint"
+        android:layout_marginStart="8dp"
         app:layout_constraintTop_toTopOf="@id/txtBuscar"
         app:layout_constraintBottom_toBottomOf="@id/txtBuscar"
         app:layout_constraintStart_toStartOf="@id/txtBuscar" />

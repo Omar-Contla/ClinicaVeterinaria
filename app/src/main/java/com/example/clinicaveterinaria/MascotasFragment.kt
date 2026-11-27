@@ -17,7 +17,6 @@ import androidx.fragment.app.Fragment
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class MascotasFragment : Fragment() {
-
     private lateinit var rvMascotas: RecyclerView
     private lateinit var mascotaAdapter: MascotasAdapter
     private lateinit var buscar: EditText
@@ -110,6 +109,10 @@ view.findViewById<ImageView>(R.id.imgLogoVeterinaria)?.setOnClickListener {
                 it.raza.contains(texto, true) || it.color.contains(texto, true)
         }
         mascotaAdapter.actualizarLista(filtradas)
+        val hayRegistros = mascotasData.isNotEmpty()
+        if (!hayRegistros && buscar.text.isNotEmpty()) buscar.setText("")
+        buscar.visibility = if (hayRegistros) View.VISIBLE else View.GONE
+        view?.findViewById<View>(R.id.imgBuscar)?.visibility = buscar.visibility
         view?.findViewById<TextView>(R.id.lblMascotasVacias)?.apply {
             visibility = if (filtradas.isEmpty()) View.VISIBLE else View.GONE
             setText(if (mascotasData.isEmpty()) R.string.mascotas_sin_registros else R.string.mascotas_sin_coincidencias)

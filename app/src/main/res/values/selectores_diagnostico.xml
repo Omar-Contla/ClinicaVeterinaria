@@ -6,6 +6,7 @@
     <string name="diagnostico_elegir_fecha">Selecciona la fecha</string>
     <string name="diagnostico_elegir_hora">Selecciona la hora</string>
     <string name="diagnostico_elegir_estado">Selecciona el estado</string>
+    <string name="diagnostico_elegir_gravedad">Selecciona la gravedad</string>
     <string-array name="tipos_diagnostico">
         <item>Consulta general</item>
         <item>Revisión médica</item>
@@ -19,5 +20,21 @@
         <item>Pendiente</item>
         <item>En tratamiento</item>
         <item>Finalizado</item>
+    </string-array>
+    <string-array name="niveles_gravedad">
+        <item>Leve</item>
+        <item>Moderada</item>
+        <item>Grave</item>
+        <item>Crítica</item>
+    </string-array>
+    <string name="personal_elegir_puesto">Selecciona el personal</string>
+    <string name="personal_otro_puesto">Otro puesto</string>
+    <string name="personal_escribir_puesto">Nombre del puesto</string>
+    <string-array name="puestos_personal">
+        <item>Veterinario</item>
+        <item>Ayudante</item>
+        <item>Enfermero veterinario</item>
+        <item>Especialista</item>
+        <item>Practicante</item>
     </string-array>
 </resources>

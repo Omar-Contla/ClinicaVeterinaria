@@ -4,13 +4,11 @@ import android.content.Intent
 import android.database.SQLException
 import android.os.Bundle
 import android.view.View
-import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,7 +19,7 @@ class DiagnosticoFragment : Fragment(R.layout.fragment_diagnostico) {
         private const val CONSULTA_GUARDADA = "consulta_diagnosticos"
     }
 
-    private var consulta: String? = null
+    private var consulta: String? = ""
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -36,7 +34,7 @@ class DiagnosticoFragment : Fragment(R.layout.fragment_diagnostico) {
                 val intent = Intent(requireContext(), activity_editar_diagnostico::class.java).apply {
                     putExtra("id_diagnostico", diagnostico.id_diagnostico)
                     putExtra("id_mascota", diagnostico.id_mascota)
-                    putExtra("id_personal", diagnostico.id_personal)
+                    putExtra("personal", diagnostico.personal)
                     putExtra("tipo", diagnostico.tipo)
                     putExtra("sintomas", diagnostico.sintomas)
                     putExtra("temperatura", diagnostico.temperatura)
@@ -77,20 +75,10 @@ class DiagnosticoFragment : Fragment(R.layout.fragment_diagnostico) {
             }
         }
 
-        val botonBuscar = view.findViewById<View>(R.id.btnBuscarDiagnostico)
-        botonBuscar.setOnClickListener {
-            menu.isVisible = false
-            WindowCompat.getInsetsController(requireActivity().window, buscar).hide(WindowInsetsCompat.Type.ime())
-            buscar.clearFocus()
-            buscarDiagnosticos(buscar.text.toString().trim())
-        }
-        buscar.setOnEditorActionListener { _, accion, _ ->
-            if (accion == EditorInfo.IME_ACTION_SEARCH) botonBuscar.performClick() else false
-        }
+        buscar.doAfterTextChanged { buscarDiagnosticos(it?.toString()?.trim().orEmpty()) }
 
         parentFragmentManager.setFragmentResultListener(MOSTRAR_TODOS, viewLifecycleOwner) { _, _ ->
             buscar.setText("")
-            buscarDiagnosticos("")
         }
     }
 
@@ -138,6 +126,10 @@ class DiagnosticoFragment : Fragment(R.layout.fragment_diagnostico) {
                 else -> R.string.diagnosticos_sin_coincidencias
             })
             mensaje.isVisible = coincidencias.isEmpty()
+            val buscar = pantalla.findViewById<EditText>(R.id.txtBuscar)
+            if (!hayRegistros && buscar.text.isNotEmpty()) buscar.setText("")
+            buscar.isVisible = hayRegistros
+            pantalla.findViewById<View>(R.id.imgBuscar).isVisible = hayRegistros
         } catch (_: SQLException) {
             Toast.makeText(requireContext(), R.string.registro_error_cargar, Toast.LENGTH_LONG).show()
         }

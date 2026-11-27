@@ -17,7 +17,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
 class ClientesFragment : Fragment() {
-
     private lateinit var dbHelper: DatabaseHelper
     private lateinit var rvClientes: RecyclerView
     private lateinit var clienteAdapter: ClientesAdapter
@@ -89,9 +88,23 @@ rootView.findViewById<ImageView>(R.id.imgLogoVeterinaria)?.setOnClickListener {
         }
 
         rootView.findViewById<EditText>(R.id.txtBuscar).doAfterTextChanged {
-            clienteAdapter.actualizarLista(obtenerClientes(it?.toString() ?: ""))
+            mostrarClientes(rootView, it?.toString() ?: "")
         }
         return rootView
+    }
+
+    private fun mostrarClientes(rootView: View, busqueda: String) {
+        val clientes = obtenerClientes(busqueda)
+        clienteAdapter.actualizarLista(clientes)
+        val hayRegistros = busqueda.isNotBlank() || clientes.isNotEmpty() || dbHelper.contarClientes() > 0
+        val buscar = rootView.findViewById<EditText>(R.id.txtBuscar)
+        if (!hayRegistros && buscar.text.isNotEmpty()) buscar.setText("")
+        buscar.visibility = if (hayRegistros) View.VISIBLE else View.GONE
+        rootView.findViewById<View>(R.id.imgBuscar).visibility = buscar.visibility
+        rootView.findViewById<TextView>(R.id.lblClientesVacios).apply {
+            visibility = if (clientes.isEmpty()) View.VISIBLE else View.GONE
+            setText(if (busqueda.isBlank()) R.string.clientes_sin_registros else R.string.clientes_sin_coincidencias)
+        }
     }
 
     private fun obtenerClientes(busqueda: String = ""): List<Cliente> {
@@ -117,8 +130,9 @@ rootView.findViewById<ImageView>(R.id.imgLogoVeterinaria)?.setOnClickListener {
 
     override fun onResume() {
         super.onResume()
-        val busqueda = view?.findViewById<EditText>(R.id.txtBuscar)?.text?.toString() ?: ""
-        clienteAdapter.actualizarLista(obtenerClientes(busqueda))
+        val rootView = view ?: return
+        val busqueda = rootView.findViewById<EditText>(R.id.txtBuscar).text.toString()
+        mostrarClientes(rootView, busqueda)
     }
 
     override fun onDestroyView() {

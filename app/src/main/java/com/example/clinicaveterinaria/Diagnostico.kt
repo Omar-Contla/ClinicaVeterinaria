@@ -9,7 +9,7 @@ class Diagnostico(
     val peso: String,
     val gravedad: String,
     val fecha: String,
-    val id_personal: Int = 0,
+    val personal: String = "",
     val diagnostico: String = "",
     val hora: String = "",
     val estado: String = ""

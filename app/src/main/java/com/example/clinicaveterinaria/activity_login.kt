@@ -51,6 +51,7 @@ class activity_login : AppCompatActivity() {
                     if (userId == null) return@setOnClickListener
                     getSharedPreferences("sesion_clinica", MODE_PRIVATE).edit()
                         .putInt("id_personal", userId).apply()
+                    dbHelper.asignarRegistrosSinDueno(userId)
                     Toast.makeText(this, "Inicio de sesión exitoso", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, MenuPrincipal::class.java)
                     startActivity(intent)

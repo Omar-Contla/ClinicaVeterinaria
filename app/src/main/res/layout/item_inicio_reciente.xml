@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_home_stat"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:elevation="3dp"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/lblInicialMascota"
+        android:layout_width="46dp"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_home_stat_icono"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        tools:backgroundTint="#12A58B"
+        tools:text="M" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/lblNombreReciente"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#163F3B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="Manchas" />
+
+        <TextView
+            android:id="@+id/lblDetalleReciente"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#4F716D"
+            android:textSize="13sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="Consulta general · 2026-11-27" />
+
+        <TextView
+            android:id="@+id/lblEstadoReciente"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#7A8F8C"
+            android:textSize="12sp"
+            android:maxLines="1"
+            tools:text="En tratamiento" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lblGravedadReciente"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_home_pill"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="5dp"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        tools:backgroundTint="#F2A541"
+        tools:text="Moderada" />
+</LinearLayout>

@@ -3,6 +3,7 @@ package com.example.clinicaveterinaria
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
@@ -36,8 +37,9 @@ class activity_editar_diagnostico : AppCompatActivity() {
         val cancelar = findViewById<Button>(R.id.btnCancelarEdicion)
 
         val txtIdDiagnostico = findViewById<EditText>(R.id.txtIdDiagnostico)
+        val spnClienteDiagnostico = findViewById<Spinner>(R.id.spnClienteDiagnostico)
         val spnMascotaDiagnostico = findViewById<Spinner>(R.id.spnMascotaDiagnostico)
-        val spnPersonalDiagnostico = findViewById<Spinner>(R.id.spnPersonalDiagnostico)
+        val txtPersonalDiagnostico = findViewById<EditText>(R.id.txtPersonalDiagnostico)
         val txtTipoDiagnostico = findViewById<EditText>(R.id.txtTipoDiagnostico)
         val txtSintomas = findViewById<EditText>(R.id.txtSintomas)
         val txtTemperatura = findViewById<EditText>(R.id.txtTemperatura)
@@ -57,38 +59,58 @@ class activity_editar_diagnostico : AppCompatActivity() {
             dbMascotas.close()
         }
 
-        val dbPersonal = DatabaseHelper(this)
-        val listaPersonal = try {
-            dbPersonal.obtenerListaPersonal()
+        val dbClientes = DatabaseHelper(this)
+        val listaClientes = try {
+            dbClientes.obtenerListaClientes()
         } finally {
-            dbPersonal.close()
+            dbClientes.close()
         }
 
-        val opcionesMascotas = mutableListOf<String>()
-        if (listaMascotas.isEmpty()) {
-            opcionesMascotas.add(getString(R.string.sin_mascotas_registradas))
+        val opcionesClientes = mutableListOf<String>()
+        if (listaClientes.isEmpty()) {
+            opcionesClientes.add(getString(R.string.sin_clientes_registrados))
         } else {
-            opcionesMascotas.add(getString(R.string.seleccionar_mascota))
-            listaMascotas.forEach { mascota ->
-                opcionesMascotas.add("${mascota.id_mascota} - ${mascota.nombre} (${mascota.especie})")
+            opcionesClientes.add(getString(R.string.seleccionar_cliente))
+            listaClientes.forEach { cliente ->
+                opcionesClientes.add("${cliente.id_cliente} - ${cliente.nombre} ${cliente.apellidos}")
             }
         }
+        val adapterClientes = ArrayAdapter(this, R.layout.item_spinner_cliente, opcionesClientes)
+        adapterClientes.setDropDownViewResource(R.layout.item_spinner_dropdown)
+        spnClienteDiagnostico.adapter = adapterClientes
+
+        var mascotasDelCliente = listaMascotas
+        var clienteFiltrado = -1
+        val opcionesMascotas = mutableListOf<String>()
         val adapterMascotas = ArrayAdapter(this, R.layout.item_spinner_cliente, opcionesMascotas)
         adapterMascotas.setDropDownViewResource(R.layout.item_spinner_dropdown)
         spnMascotaDiagnostico.adapter = adapterMascotas
 
-        val opcionesPersonal = mutableListOf<String>()
-        if (listaPersonal.isEmpty()) {
-            opcionesPersonal.add(getString(R.string.sin_personal_registrado))
-        } else {
-            opcionesPersonal.add(getString(R.string.seleccionar_personal))
-            listaPersonal.forEach { p ->
-                opcionesPersonal.add("${p.id_personal} - ${p.nombre} ${p.apellidos}")
+        fun mostrarMascotasDe(idCliente: Int) {
+            clienteFiltrado = idCliente
+            mascotasDelCliente = if (idCliente == -1) listaMascotas else listaMascotas.filter { it.id_cliente == idCliente }
+            opcionesMascotas.clear()
+            if (mascotasDelCliente.isEmpty()) {
+                opcionesMascotas.add(getString(R.string.sin_mascotas_registradas))
+            } else {
+                opcionesMascotas.add(getString(R.string.seleccionar_mascota))
+                mascotasDelCliente.forEach { mascota ->
+                    opcionesMascotas.add("${mascota.id_mascota} - ${mascota.nombre} (${mascota.especie})")
+                }
             }
+            adapterMascotas.notifyDataSetChanged()
+            spnMascotaDiagnostico.setSelection(0)
         }
-        val adapterPersonal = ArrayAdapter(this, R.layout.item_spinner_cliente, opcionesPersonal)
-        adapterPersonal.setDropDownViewResource(R.layout.item_spinner_dropdown)
-        spnPersonalDiagnostico.adapter = adapterPersonal
+        mostrarMascotasDe(-1)
+
+        spnClienteDiagnostico.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val idCliente = if (position > 0) listaClientes[position - 1].id_cliente else -1
+                if (idCliente != clienteFiltrado) mostrarMascotasDe(idCliente)
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
 
         val idDiagnostico = intent.getIntExtra("id_diagnostico", -1)
         if (idDiagnostico != -1) {
@@ -96,21 +118,20 @@ class activity_editar_diagnostico : AppCompatActivity() {
         }
 
         val idMascota = intent.getIntExtra("id_mascota", -1)
-        if (idMascota != -1 && listaMascotas.isNotEmpty()) {
-            val idx = listaMascotas.indexOfFirst { it.id_mascota == idMascota }
+        val mascotaGuardada = listaMascotas.firstOrNull { it.id_mascota == idMascota }
+        if (mascotaGuardada != null) {
+            val idxCliente = listaClientes.indexOfFirst { it.id_cliente == mascotaGuardada.id_cliente }
+            if (idxCliente != -1) {
+                spnClienteDiagnostico.setSelection(idxCliente + 1)
+                mostrarMascotasDe(mascotaGuardada.id_cliente)
+            }
+            val idx = mascotasDelCliente.indexOfFirst { it.id_mascota == idMascota }
             if (idx != -1) {
                 spnMascotaDiagnostico.setSelection(idx + 1)
             }
         }
 
-        val idPersonal = intent.getIntExtra("id_personal", -1)
-        if (idPersonal != -1 && listaPersonal.isNotEmpty()) {
-            val idx = listaPersonal.indexOfFirst { it.id_personal == idPersonal }
-            if (idx != -1) {
-                spnPersonalDiagnostico.setSelection(idx + 1)
-            }
-        }
-
+        intent.getStringExtra("personal")?.let { txtPersonalDiagnostico.setText(it) }
         intent.getStringExtra("tipo")?.let { txtTipoDiagnostico.setText(it) }
         intent.getStringExtra("sintomas")?.let { txtSintomas.setText(it) }
         intent.getStringExtra("temperatura")?.let { txtTemperatura.setText(it) }
@@ -121,7 +142,7 @@ class activity_editar_diagnostico : AppCompatActivity() {
         intent.getStringExtra("hora")?.let { txtHora.setText(it) }
         intent.getStringExtra("estado")?.let { txtEstadoTratamiento.setText(it) }
 
-        configurarSelectoresDiagnostico(txtTipoDiagnostico, txtFecha, txtHora, txtEstadoTratamiento)
+        configurarSelectoresDiagnostico(txtTipoDiagnostico, txtFecha, txtHora, txtEstadoTratamiento, txtGravedad, txtPersonalDiagnostico)
 
         cancelar.setOnClickListener {
             finish()
@@ -152,7 +173,7 @@ class activity_editar_diagnostico : AppCompatActivity() {
             val tipoStr = txtTipoDiagnostico.text.toString().trim()
             val estadoStr = txtEstadoTratamiento.text.toString().trim()
 
-            if (tipoStr.isBlank() || estadoStr.isBlank() || txtSintomas.text.toString().isBlank() || txtTemperatura.text.toString().isBlank() ||
+            if (txtPersonalDiagnostico.text.toString().isBlank() || tipoStr.isBlank() || estadoStr.isBlank() || txtSintomas.text.toString().isBlank() || txtTemperatura.text.toString().isBlank() ||
                 txtPeso.text.toString().isBlank() || txtDiagnostico.text.toString().isBlank() ||
                 txtGravedad.text.toString().isBlank() || txtFecha.text.toString().isBlank() ||
                 txtHora.text.toString().isBlank()) {
@@ -160,18 +181,17 @@ class activity_editar_diagnostico : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (listaMascotas.isEmpty() || spnMascotaDiagnostico.selectedItemPosition <= 0) {
+            if (listaClientes.isEmpty() || spnClienteDiagnostico.selectedItemPosition <= 0) {
+                Toast.makeText(this, R.string.error_seleccionar_cliente, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            if (mascotasDelCliente.isEmpty() || spnMascotaDiagnostico.selectedItemPosition <= 0) {
                 Toast.makeText(this, R.string.error_seleccionar_mascota, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            if (listaPersonal.isEmpty() || spnPersonalDiagnostico.selectedItemPosition <= 0) {
-                Toast.makeText(this, R.string.error_seleccionar_personal, Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
-
-            val mascotaSel = listaMascotas[spnMascotaDiagnostico.selectedItemPosition - 1]
-            val personalSel = listaPersonal[spnPersonalDiagnostico.selectedItemPosition - 1]
+            val mascotaSel = mascotasDelCliente[spnMascotaDiagnostico.selectedItemPosition - 1]
 
             if (idDiagnostico != -1) {
                 val db = DatabaseHelper(this)
@@ -179,7 +199,7 @@ class activity_editar_diagnostico : AppCompatActivity() {
                     db.actualizarDiagnostico(
                         idDiagnostico,
                         mascotaSel.id_mascota,
-                        personalSel.id_personal,
+                        txtPersonalDiagnostico.text.toString().trim(),
                         tipoStr,
                         txtSintomas.text.toString().trim(),
                         txtTemperatura.text.toString().trim(),

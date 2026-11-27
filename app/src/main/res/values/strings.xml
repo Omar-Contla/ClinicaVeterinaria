@@ -69,7 +69,7 @@
     <string name="ui_lbl_telefono_cliente_text">Teléfono</string>
     <string name="ui_lbl_id_diagnostico_text">ID diagnóstico</string>
     <string name="ui_lbl_mascota_diagnostico_text">Mascota / ID</string>
-    <string name="ui_lbl_personal_diagnostico_text">Personal / ID</string>
+    <string name="ui_lbl_personal_diagnostico_text">Personal</string>
     <string name="ui_lbl_tipo_diagnostico_text">Tipo de diagnóstico</string>
     <string name="ui_txt_tipo_diagnostico_text">General ▾</string>
     <string name="ui_lbl_sintomas_text">Síntomas</string>
@@ -121,6 +121,33 @@
     <string name="inicio_clientes">Clientes registrados</string>
     <string name="inicio_total_clientes">%1$d clientes guardados</string>
     <string name="inicio_sin_clientes">Todavía no hay clientes registrados.</string>
+    <string name="inicio_saludo_generico">¡Hola de nuevo!</string>
+    <string name="inicio_saludo">¡Hola, %1$s!</string>
+    <string name="inicio_mensaje">Cuidemos juntos a cada paciente peludo de hoy.</string>
+    <string name="inicio_contador_clientes">Clientes</string>
+    <string name="inicio_contador_mascotas">Mascotas</string>
+    <string name="inicio_contador_diagnosticos">Diagnósticos</string>
+    <string name="inicio_pendientes_titulo">Tratamientos activos</string>
+    <string name="inicio_pendientes_ninguno">Todo al día: no hay tratamientos pendientes.</string>
+    <plurals name="inicio_pendientes_total">
+        <item quantity="one">%1$d diagnóstico pendiente o en tratamiento</item>
+        <item quantity="many">%1$d diagnósticos pendientes o en tratamiento</item>
+        <item quantity="other">%1$d diagnósticos pendientes o en tratamiento</item>
+    </plurals>
+    <string name="inicio_recientes_titulo">Últimos diagnósticos</string>
+    <string name="inicio_ver_todos">Ver todos</string>
+    <string name="inicio_recientes_vacio">Aquí aparecerán los diagnósticos más recientes.</string>
+    <string name="inicio_mascota_desconocida">Mascota #%1$d</string>
+    <string name="inicio_consejo_titulo">Consejo del día</string>
+    <string-array name="inicio_consejos">
+        <item>Revisa que las vacunas estén al día en cada consulta.</item>
+        <item>Registra el peso en cada visita para detectar cambios a tiempo.</item>
+        <item>Una temperatura arriba de 39.5 °C en perros y gatos merece atención.</item>
+        <item>Recuerda la desparasitación cada 3 meses en mascotas adultas.</item>
+        <item>El agua fresca y limpia siempre debe estar disponible.</item>
+        <item>La limpieza dental previene problemas de corazón y riñón.</item>
+        <item>Da seguimiento a los tratamientos pendientes antes de cerrar el día.</item>
+    </string-array>
     <string name="inicio_error_clientes">No se pudo cargar el resumen de clientes.</string>
     <string name="inicio_mascotas">Mascotas</string>
     <string name="inicio_mascotas_detalle">Manchas · En tratamiento\nLuna · Revisión finalizada\nRocky · Atención pendiente</string>
@@ -149,6 +176,9 @@ Pulsa + para agregar una mascota.</string>
     <string name="diagnosticos_sin_registros">Aún no hay diagnósticos registrados.
 Pulsa + para agregar un diagnóstico.</string>
     <string name="diagnosticos_sin_coincidencias">No se encontraron diagnósticos con esa búsqueda.</string>
+    <string name="clientes_sin_registros">Aún no hay clientes registrados.
+Pulsa + para agregar un cliente.</string>
+    <string name="clientes_sin_coincidencias">No se encontraron clientes con esa búsqueda.</string>
     <string name="mascotas_sin_coincidencias">No se encontraron mascotas con esa búsqueda.</string>
     <string name="sexo_macho">Macho</string>
     <string name="sexo_hembra">Hembra</string>

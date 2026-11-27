@@ -6,7 +6,11 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", null, 3){
+class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", null, 6){
+    private val sesion = context.applicationContext.getSharedPreferences("sesion_clinica", Context.MODE_PRIVATE)
+
+    private fun idSesion(): String = resolverIdPersonalDeSesion(sesion.getInt("id_personal", -1)).toString()
+
     override fun onCreate(db: SQLiteDatabase){
         val sql="""
             CREATE TABLE personal (
@@ -31,6 +35,50 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         if (oldVersion < 3) {
             crearTablasClinicas(db)
         }
+        if (oldVersion < 5) {
+            migrarPersonalDiagnosticos(db)
+        }
+        if (oldVersion < 6 && !columnaExiste(db, "clientes", "id_personal")) {
+            db.execSQL("ALTER TABLE clientes ADD COLUMN id_personal INTEGER NOT NULL DEFAULT 0")
+        }
+    }
+
+    private fun columnaExiste(db: SQLiteDatabase, tabla: String, columna: String): Boolean {
+        db.rawQuery("PRAGMA table_info($tabla)", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                if (cursor.getString(cursor.getColumnIndexOrThrow("name")) == columna) return true
+            }
+        }
+        return false
+    }
+
+    fun asignarRegistrosSinDueno(idPersonal: Int) {
+        if (idPersonal <= 0) return
+        try {
+            val valores = ContentValues().apply { put("id_personal", resolverIdPersonalDeSesion(idPersonal)) }
+            writableDatabase.update("clientes", valores, "id_personal = 0", null)
+        } catch (_: android.database.SQLException) {
+        }
+    }
+
+    private fun migrarPersonalDiagnosticos(db: SQLiteDatabase) {
+        val tieneIdPersonal = db.rawQuery("PRAGMA table_info(diagnosticos)", null).use { cursor ->
+            var existe = false
+            while (cursor.moveToNext()) {
+                if (cursor.getString(cursor.getColumnIndexOrThrow("name")) == "id_personal") existe = true
+            }
+            existe
+        }
+        if (!tieneIdPersonal) return
+        db.execSQL("ALTER TABLE diagnosticos RENAME TO diagnosticos_anterior")
+        crearTablasClinicas(db)
+        db.execSQL("""
+            INSERT INTO diagnosticos
+            (id_diagnostico, id_mascota, personal, tipo, sintomas, temperatura, peso, diagnostico, gravedad, fecha, hora, estado)
+            SELECT id_diagnostico, id_mascota, 'Veterinario', tipo, sintomas, temperatura, peso, diagnostico, gravedad, fecha, hora, estado
+            FROM diagnosticos_anterior
+        """.trimIndent())
+        db.execSQL("DROP TABLE diagnosticos_anterior")
     }
     //FUNCION PARA REGISTRAR EN TABLA PERSONAL
     fun registrarPersonal(
@@ -102,7 +150,8 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
                 apellidos TEXT NOT NULL,
                 direccion TEXT NOT NULL,
                 telefono TEXT NOT NULL,
-                correo TEXT NOT NULL
+                correo TEXT NOT NULL,
+                id_personal INTEGER NOT NULL DEFAULT 0
             )
         """.trimIndent())
     }
@@ -115,6 +164,7 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         valores.put("direccion", direccion)
         valores.put("telefono", telefono)
         valores.put("correo", correo)
+        valores.put("id_personal", idSesion().toInt())
         return try {
             writableDatabase.insertOrThrow("clientes", null, valores)
         } catch (e: android.database.SQLException) {
@@ -131,13 +181,14 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         valores.put("telefono", telefono)
         valores.put("correo", correo)
         return try {
-            writableDatabase.update("clientes", valores, "id_cliente = ?", arrayOf(id.toString())) == 1
+            writableDatabase.update("clientes", valores, "id_cliente = ? AND id_personal = ?", arrayOf(id.toString(), idSesion())) == 1
         } catch (e: android.database.SQLException) {
             false
         }
     }
 
     fun eliminarCliente(id: Long): Boolean {
+        val dueno = idSesion()
         val db = writableDatabase
         return try {
             db.beginTransaction()
@@ -147,7 +198,7 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
                 arrayOf(id.toString())
             )
             db.delete("mascotas", "id_cliente = ?", arrayOf(id.toString()))
-            val eliminado = db.delete("clientes", "id_cliente = ?", arrayOf(id.toString())) == 1
+            val eliminado = db.delete("clientes", "id_cliente = ? AND id_personal = ?", arrayOf(id.toString(), dueno)) == 1
             if (eliminado) db.setTransactionSuccessful()
             eliminado
         } catch (e: android.database.SQLException) {
@@ -158,7 +209,25 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
     }
 
     fun contarClientes(): Long {
-        return android.database.DatabaseUtils.queryNumEntries(readableDatabase, "clientes")
+        return android.database.DatabaseUtils.queryNumEntries(readableDatabase, "clientes", "id_personal = ?", arrayOf(idSesion()))
+    }
+
+    fun contarMascotas(): Long {
+        return android.database.DatabaseUtils.queryNumEntries(
+            readableDatabase, "mascotas", "id_cliente IN (SELECT id_cliente FROM clientes WHERE id_personal = ?)", arrayOf(idSesion())
+        )
+    }
+
+    fun contarDiagnosticos(): Long {
+        return android.database.DatabaseUtils.queryNumEntries(
+            readableDatabase, "diagnosticos", "id_mascota IN (SELECT m.id_mascota FROM mascotas m JOIN clientes c ON c.id_cliente = m.id_cliente WHERE c.id_personal = ?)", arrayOf(idSesion())
+        )
+    }
+
+    fun contarDiagnosticosPendientes(): Long {
+        return android.database.DatabaseUtils.queryNumEntries(
+            readableDatabase, "diagnosticos", "estado != ? AND id_mascota IN (SELECT m.id_mascota FROM mascotas m JOIN clientes c ON c.id_cliente = m.id_cliente WHERE c.id_personal = ?)", arrayOf("Finalizado", idSesion())
+        )
     }
 
     fun obtenerClientes(): Cursor {
@@ -169,12 +238,12 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         val texto = busqueda.trim()
         val sql = """
             SELECT * FROM clientes
-            WHERE ? = '' OR CAST(id_cliente AS TEXT) = ?
+            WHERE id_personal = ? AND (? = '' OR CAST(id_cliente AS TEXT) = ?
                 OR instr(lower(nombre || ' ' || apellidos), lower(?)) > 0
-                OR instr(telefono, ?) > 0 OR instr(lower(correo), lower(?)) > 0
+                OR instr(telefono, ?) > 0 OR instr(lower(correo), lower(?)) > 0)
             ORDER BY id_cliente DESC
         """.trimIndent()
-        return readableDatabase.rawQuery(sql, arrayOf(texto, texto, texto, texto, texto))
+        return readableDatabase.rawQuery(sql, arrayOf(idSesion(), texto, texto, texto, texto, texto))
     }
 
     private fun crearTablasClinicas(db: SQLiteDatabase) {
@@ -196,7 +265,7 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
             CREATE TABLE IF NOT EXISTS diagnosticos (
                 id_diagnostico INTEGER PRIMARY KEY AUTOINCREMENT,
                 id_mascota INTEGER NOT NULL,
-                id_personal INTEGER NOT NULL,
+                personal TEXT NOT NULL,
                 tipo TEXT NOT NULL,
                 sintomas TEXT NOT NULL,
                 temperatura TEXT NOT NULL,
@@ -213,7 +282,7 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
     fun registrarMascota(id_cliente: Int, nombre: String, especie: String, raza: String, fecha_nacimiento: String, sexo: String, color: String, chip: String, esterilizado: String): Long {
         return try {
             val db = writableDatabase
-            db.rawQuery("SELECT 1 FROM clientes WHERE id_cliente = ?", arrayOf(id_cliente.toString())).use {
+            db.rawQuery("SELECT 1 FROM clientes WHERE id_cliente = ? AND id_personal = ?", arrayOf(id_cliente.toString(), idSesion())).use {
                 if (!it.moveToFirst()) return -1L
             }
             val valores = ContentValues()
@@ -234,7 +303,7 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
 
     fun obtenerListaClientes(): List<Cliente> {
         val lista = mutableListOf<Cliente>()
-        readableDatabase.rawQuery("SELECT * FROM clientes ORDER BY id_cliente ASC", null).use { cursor ->
+        readableDatabase.rawQuery("SELECT * FROM clientes WHERE id_personal = ? ORDER BY id_cliente ASC", arrayOf(idSesion())).use { cursor ->
             while (cursor.moveToNext()) {
                 lista.add(Cliente(
                     cursor.getInt(cursor.getColumnIndexOrThrow("id_cliente")),
@@ -251,7 +320,7 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
 
     fun obtenerMascotas(): List<Mascota> {
         val lista = mutableListOf<Mascota>()
-        readableDatabase.rawQuery("SELECT * FROM mascotas ORDER BY id_mascota DESC", null).use { cursor ->
+        readableDatabase.rawQuery("SELECT * FROM mascotas WHERE id_cliente IN (SELECT id_cliente FROM clientes WHERE id_personal = ?) ORDER BY id_mascota DESC", arrayOf(idSesion())).use { cursor ->
             while (cursor.moveToNext()) {
                 lista.add(Mascota(
                     cursor.getInt(cursor.getColumnIndexOrThrow("id_mascota")),
@@ -304,15 +373,15 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
-    fun registrarDiagnostico(id_mascota: Int, id_personal: Int, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Long {
+    fun registrarDiagnostico(id_mascota: Int, personal: String, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Long {
         return try {
             val db = writableDatabase
-            db.rawQuery("SELECT 1 FROM mascotas WHERE id_mascota = ?", arrayOf(id_mascota.toString())).use {
+            db.rawQuery("SELECT 1 FROM mascotas WHERE id_mascota = ? AND id_cliente IN (SELECT id_cliente FROM clientes WHERE id_personal = ?)", arrayOf(id_mascota.toString(), idSesion())).use {
                 if (!it.moveToFirst()) return -1L
             }
             val valores = ContentValues()
             valores.put("id_mascota", id_mascota)
-            valores.put("id_personal", id_personal)
+            valores.put("personal", personal)
             valores.put("tipo", tipo)
             valores.put("sintomas", sintomas)
             valores.put("temperatura", temperatura)
@@ -328,28 +397,9 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         }
     }
 
-    fun obtenerListaPersonal(): List<Personal> {
-        asegurarUsuarioPorDefecto()
-        val lista = mutableListOf<Personal>()
-        readableDatabase.rawQuery("SELECT * FROM personal ORDER BY id_personal ASC", null).use { cursor ->
-            while (cursor.moveToNext()) {
-                lista.add(Personal(
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_personal")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("apellidos")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("telefono")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("correo")),
-                    cursor.getString(cursor.getColumnIndexOrThrow("usuario"))
-                ))
-            }
-        }
-        return lista
-    }
-
     fun obtenerDiagnosticos(): List<Diagnostico> {
         val lista = mutableListOf<Diagnostico>()
-        readableDatabase.rawQuery("SELECT * FROM diagnosticos ORDER BY id_diagnostico DESC", null).use { cursor ->
+        readableDatabase.rawQuery("SELECT * FROM diagnosticos WHERE id_mascota IN (SELECT m.id_mascota FROM mascotas m JOIN clientes c ON c.id_cliente = m.id_cliente WHERE c.id_personal = ?) ORDER BY id_diagnostico DESC", arrayOf(idSesion())).use { cursor ->
             while (cursor.moveToNext()) {
                 lista.add(Diagnostico(
                     cursor.getInt(cursor.getColumnIndexOrThrow("id_diagnostico")),
@@ -360,7 +410,7 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
                     cursor.getString(cursor.getColumnIndexOrThrow("peso")),
                     cursor.getString(cursor.getColumnIndexOrThrow("gravedad")),
                     cursor.getString(cursor.getColumnIndexOrThrow("fecha")),
-                    cursor.getInt(cursor.getColumnIndexOrThrow("id_personal")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("personal")),
                     cursor.getString(cursor.getColumnIndexOrThrow("diagnostico")),
                     cursor.getString(cursor.getColumnIndexOrThrow("hora")),
                     cursor.getString(cursor.getColumnIndexOrThrow("estado"))
@@ -370,10 +420,10 @@ class DatabaseHelper (context: Context): SQLiteOpenHelper(context, "ClinicaDB", 
         return lista
     }
 
-    fun actualizarDiagnostico(id_diagnostico: Int, id_mascota: Int, id_personal: Int, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Boolean {
+    fun actualizarDiagnostico(id_diagnostico: Int, id_mascota: Int, personal: String, tipo: String, sintomas: String, temperatura: String, peso: String, diagnostico: String, gravedad: String, fecha: String, hora: String, estado: String): Boolean {
         val valores = ContentValues().apply {
             put("id_mascota", id_mascota)
-            put("id_personal", id_personal)
+            put("personal", personal)
             put("tipo", tipo)
             put("sintomas", sintomas)
             put("temperatura", temperatura)
